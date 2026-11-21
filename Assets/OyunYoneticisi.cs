@@ -221,6 +221,7 @@ public class OyunYoneticisi : MonoBehaviour
     [Header("Ekstra Butonlar")]
     public GameObject rusvetButonuObjesi;
     public GameObject bagisButonuObjesi;
+    public GameObject anaMenuCikisButonuObjesi;
 
     [Header("Seçenek Butonları")]
     public GameObject hediyeButonu;  // 1: Hediye/SMS Butonu (Button_Hediye)
@@ -506,6 +507,57 @@ public class OyunYoneticisi : MonoBehaviour
                     mkTmp.enableAutoSizing = true;
                     mkTmp.fontSizeMin = 9f;
                     mkTmp.fontSizeMax = 12.5f;
+                }
+            }
+
+            // Sağ altta Market butonunun hemen altında "Ana Menüye Çık" butonu
+            if (anaMenuCikisButonuObjesi == null)
+            {
+                Transform cikisT = kurbanPaneli.transform.Find("Button_AnaMenuCikis");
+                if (cikisT != null)
+                {
+                    anaMenuCikisButonuObjesi = cikisT.gameObject;
+                }
+                else
+                {
+                    anaMenuCikisButonuObjesi = new GameObject("Button_AnaMenuCikis", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                    anaMenuCikisButonuObjesi.transform.SetParent(kurbanPaneli.transform, false);
+
+                    anaMenuCikisButonuObjesi.GetComponent<Image>().color = new Color(0.58f, 0.14f, 0.16f, 1f);
+
+                    GameObject cTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                    cTxtGo.transform.SetParent(anaMenuCikisButonuObjesi.transform, false);
+                    var ctRt = cTxtGo.GetComponent<RectTransform>();
+                    ctRt.anchorMin = Vector2.zero;
+                    ctRt.anchorMax = Vector2.one;
+                    ctRt.offsetMin = new Vector2(4f, 2f);
+                    ctRt.offsetMax = new Vector2(-4f, -2f);
+
+                    var ctTmp = cTxtGo.GetComponent<TextMeshProUGUI>();
+                    ctTmp.enableAutoSizing = true;
+                    ctTmp.fontSizeMin = 9f;
+                    ctTmp.fontSizeMax = 12.5f;
+                    ctTmp.alignment = TextAlignmentOptions.Center;
+                    ctTmp.color = Color.white;
+                    ctTmp.text = "<b>Ana Menüye Çık</b>";
+                }
+            }
+            if (anaMenuCikisButonuObjesi != null)
+            {
+                var cRt = anaMenuCikisButonuObjesi.GetComponent<RectTransform>();
+                if (cRt != null)
+                {
+                    cRt.anchorMin = new Vector2(0.5f, 0.5f);
+                    cRt.anchorMax = new Vector2(0.5f, 0.5f);
+                    cRt.pivot = new Vector2(0.5f, 0.5f);
+                    cRt.anchoredPosition = new Vector2(280f, -152f);
+                    cRt.sizeDelta = new Vector2(190f, 28f);
+                }
+                Button cb = anaMenuCikisButonuObjesi.GetComponent<Button>();
+                if (cb != null)
+                {
+                    cb.onClick = new Button.ButtonClickedEvent();
+                    cb.onClick.AddListener(AnaMenuyeDon);
                 }
             }
         }
