@@ -232,6 +232,9 @@ public partial class OyunYoneticisi : MonoBehaviour
     public int sesDegistiriciKalanKurban = 0;  // En fazla 3 kurbanlık kullanım hakkı
     public const int MAX_GELISTIRME_HAKKI = 3;
     private string sonGelistirmeBildirimi = "";
+    private GameObject yetersizBakiyeUyariObjesi;
+    private TMP_Text yetersizBakiyeUyariText;
+    private Coroutine yetersizBakiyeCoroutine;
 
     [Header("Ekstra Butonlar")]
     public GameObject rusvetButonuObjesi;
@@ -1157,6 +1160,8 @@ public partial class OyunYoneticisi : MonoBehaviour
     public void OyunuBaslat()
     {
         StopAllCoroutines();
+        yetersizBakiyeCoroutine = null;
+        if (yetersizBakiyeUyariObjesi != null) yetersizBakiyeUyariObjesi.SetActive(false);
         para = 0f;
         mutluluk = 100f;
         riskSeviyesi = 0f;
@@ -3766,9 +3771,11 @@ public partial class OyunYoneticisi : MonoBehaviour
             KacakBahisPaneliniGuncelle();
             EnvanterGuncelle();
         }
-        else if (kacakBahisDurumText != null)
+        else
         {
-            kacakBahisDurumText.text = "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> Sunucu almak için <b>" + (int)BAHIS_SUNUCU_FIYAT + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
+            if (kacakBahisDurumText != null)
+                kacakBahisDurumText.text = "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> Sunucu almak için <b>" + ((int)BAHIS_SUNUCU_FIYAT).ToString("N0") + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
+            YetersizBakiyeUyarisiGoster(BAHIS_SUNUCU_FIYAT);
         }
     }
 
@@ -3783,9 +3790,11 @@ public partial class OyunYoneticisi : MonoBehaviour
             KacakBahisPaneliniGuncelle();
             EnvanterGuncelle();
         }
-        else if (kacakBahisDurumText != null)
+        else
         {
-            kacakBahisDurumText.text = "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> Ekipman almak için <b>" + (int)BAHIS_EKIPMAN_FIYAT + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
+            if (kacakBahisDurumText != null)
+                kacakBahisDurumText.text = "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> Ekipman almak için <b>" + ((int)BAHIS_EKIPMAN_FIYAT).ToString("N0") + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
+            YetersizBakiyeUyarisiGoster(BAHIS_EKIPMAN_FIYAT);
         }
     }
 
@@ -3801,9 +3810,11 @@ public partial class OyunYoneticisi : MonoBehaviour
             KacakBahisPaneliniGuncelle();
             EnvanterGuncelle();
         }
-        else if (kacakBahisDurumText != null)
+        else
         {
-            kacakBahisDurumText.text = "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> Reklam anlaşmaları için <b>" + (int)BAHIS_REKLAM_FIYAT + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
+            if (kacakBahisDurumText != null)
+                kacakBahisDurumText.text = "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> Reklam anlaşmaları için <b>" + ((int)BAHIS_REKLAM_FIYAT).ToString("N0") + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
+            YetersizBakiyeUyarisiGoster(BAHIS_REKLAM_FIYAT);
         }
     }
 
@@ -4116,6 +4127,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         }
         else
         {
+            YetersizBakiyeUyarisiGoster(evKira);
             Debug.Log("Ev kiralamak için 20.000 TL gerekiyor!");
         }
     }
@@ -4147,6 +4159,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         }
         else
         {
+            YetersizBakiyeUyarisiGoster(arabaFiyat);
             Debug.Log("Araba satın almak için 1.000.000 TL gerekiyor!");
         }
     }
@@ -4198,6 +4211,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         }
         else
         {
+            YetersizBakiyeUyarisiGoster(vpnFiyat);
             Debug.Log("VPN için paranız yetersiz! Gereken: " + (int)vpnFiyat + " TL");
         }
     }
@@ -4222,8 +4236,88 @@ public partial class OyunYoneticisi : MonoBehaviour
         }
         else
         {
+            YetersizBakiyeUyarisiGoster(sesDegistiriciFiyat);
             Debug.Log("Ses Değiştirici için paranız yetersiz! Gereken: " + (int)sesDegistiriciFiyat + " TL");
         }
+    }
+
+    public void YetersizBakiyeUyarisiGoster(float gerekenMiktar)
+    {
+        if (oyunIciGrubu == null) return;
+
+        if (yetersizBakiyeUyariObjesi == null)
+        {
+            Transform mevcut = oyunIciGrubu.transform.Find("Yetersiz_Bakiye_Uyari");
+            if (mevcut != null)
+            {
+                yetersizBakiyeUyariObjesi = mevcut.gameObject;
+                yetersizBakiyeUyariText = mevcut.GetComponentInChildren<TMP_Text>(true);
+            }
+            else
+            {
+                yetersizBakiyeUyariObjesi = new GameObject("Yetersiz_Bakiye_Uyari", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                yetersizBakiyeUyariObjesi.transform.SetParent(oyunIciGrubu.transform, false);
+
+                var rt = yetersizBakiyeUyariObjesi.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.5f, 0.5f);
+                rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = new Vector2(0f, -185f);
+                rt.sizeDelta = new Vector2(560f, 38f);
+
+                var bg = yetersizBakiyeUyariObjesi.GetComponent<Image>();
+                bg.color = new Color(0.55f, 0.08f, 0.10f, 0.96f);
+                bg.raycastTarget = false;
+
+                GameObject txtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                txtGo.transform.SetParent(yetersizBakiyeUyariObjesi.transform, false);
+
+                var trt = txtGo.GetComponent<RectTransform>();
+                trt.anchorMin = Vector2.zero;
+                trt.anchorMax = Vector2.one;
+                trt.offsetMin = new Vector2(12f, 4f);
+                trt.offsetMax = new Vector2(-12f, -4f);
+
+                var tmp = txtGo.GetComponent<TextMeshProUGUI>();
+                tmp.enableAutoSizing = true;
+                tmp.fontSizeMin = 10f;
+                tmp.fontSizeMax = 15f;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.color = new Color(1f, 0.90f, 0.90f, 1f);
+                tmp.raycastTarget = false;
+                yetersizBakiyeUyariText = tmp;
+            }
+        }
+
+        if (yetersizBakiyeUyariText != null)
+        {
+            yetersizBakiyeUyariText.text =
+                "<b>Yetersiz bakiye! Gereken: " + ((int)gerekenMiktar).ToString("N0") +
+                " TL, Mevcut: " + ((int)para).ToString("N0") + " TL</b>";
+        }
+
+        yetersizBakiyeUyariObjesi.SetActive(true);
+        yetersizBakiyeUyariObjesi.transform.SetAsLastSibling();
+
+        if (yetersizBakiyeCoroutine != null)
+        {
+            StopCoroutine(yetersizBakiyeCoroutine);
+            yetersizBakiyeCoroutine = null;
+        }
+        if (Application.isPlaying)
+        {
+            yetersizBakiyeCoroutine = StartCoroutine(YetersizBakiyeUyariGizleRoutine());
+        }
+    }
+
+    private IEnumerator YetersizBakiyeUyariGizleRoutine()
+    {
+        yield return new WaitForSeconds(2f);
+        if (yetersizBakiyeUyariObjesi != null)
+        {
+            yetersizBakiyeUyariObjesi.SetActive(false);
+        }
+        yetersizBakiyeCoroutine = null;
     }
 
     public void MarketAcKapat(bool ac)
@@ -4501,6 +4595,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         float sporUcreti = SporFiyati();
         if (para < sporUcreti)
         {
+            YetersizBakiyeUyarisiGoster(sporUcreti);
             Debug.Log("Spora gitmek için " + (int)sporUcreti + " TL gerekiyor!");
             return;
         }
@@ -4539,6 +4634,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         float enerjiUcreti = EnerjiIcecegiFiyati();
         if (para < enerjiUcreti)
         {
+            YetersizBakiyeUyarisiGoster(enerjiUcreti);
             Debug.Log("Enerji içeceği için " + (int)enerjiUcreti + " TL gerekiyor!");
             return;
         }
@@ -4775,6 +4871,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         }
         else
         {
+            YetersizBakiyeUyarisiGoster(rusvetBedeli);
             Debug.Log("Rüşvet verecek paran yok! Gereken: " + (int)rusvetBedeli + " TL");
         }
     }
@@ -4796,6 +4893,11 @@ public partial class OyunYoneticisi : MonoBehaviour
             UIGuncelle(true);
 
             Debug.Log("Bağış yapıldı, imaj tazelendi ve vicdan rahatladı.");
+        }
+        else
+        {
+            YetersizBakiyeUyarisiGoster(bagisBedeli);
+            Debug.Log("Bağış yapmak için paran yok! Gereken: " + (int)bagisBedeli + " TL");
         }
     }
 
@@ -8431,6 +8533,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         float gereken = YATIRIM_FONU_ADIM_TUTARLARI[yatirimFonuAdimIndex];
         if (para < gereken)
         {
+            YetersizBakiyeUyarisiGoster(gereken);
             if (yatirimFonuDurumText != null)
             {
                 yatirimFonuDurumText.text =
@@ -9619,16 +9722,20 @@ public partial class OyunYoneticisi : MonoBehaviour
                 UcuncuSeviyeAkisiniYonet();
             }
         }
-        else if (diyalogText != null)
+        else
         {
-            float eksik = santajIstenenMiktar - para;
-            int kalanGun = Mathf.Max(0, santajSonGun - suankiGun);
-            diyalogText.text =
-                "<color=#FF5555><b>[YETERSİZ BAKİYE — ŞANTAJ ÖDENEMEDİ!]</b></color>\n" +
-                "İstenen Tutar: <b>" + ((int)santajIstenenMiktar).ToString("N0") + " TL</b> | " +
-                "Eksik: <b>" + ((int)eksik).ToString("N0") + " TL</b> | " +
-                "Kalan Süre: <b>" + kalanGun + " Gün</b>\n" +
-                "<i>Süre dolmadan dolandırıcılık yaparak kalan tutarı biriktir!</i>";
+            YetersizBakiyeUyarisiGoster(santajIstenenMiktar);
+            if (diyalogText != null)
+            {
+                float eksik = santajIstenenMiktar - para;
+                int kalanGun = Mathf.Max(0, santajSonGun - suankiGun);
+                diyalogText.text =
+                    "<color=#FF5555><b>[YETERSİZ BAKİYE — ŞANTAJ ÖDENEMEDİ!]</b></color>\n" +
+                    "İstenen Tutar: <b>" + ((int)santajIstenenMiktar).ToString("N0") + " TL</b> | " +
+                    "Eksik: <b>" + ((int)eksik).ToString("N0") + " TL</b> | " +
+                    "Kalan Süre: <b>" + kalanGun + " Gün</b>\n" +
+                    "<i>Süre dolmadan dolandırıcılık yaparak kalan tutarı biriktir!</i>";
+            }
         }
     }
 

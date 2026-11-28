@@ -1101,6 +1101,7 @@ public partial class OyunYoneticisi
         float maliyet = PonziKarPayiMaliyeti();
         if (para < maliyet)
         {
+            YetersizBakiyeUyarisiGoster(maliyet);
             PonziPaneliniGuncelle("<color=#FF5555><b>[YETERSİZ BAKİYE!] Kâr payı dağıtmak için " + ((int)maliyet).ToString("N0") + " TL gerekiyor!</b></color>");
             return;
         }
