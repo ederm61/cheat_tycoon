@@ -317,6 +317,7 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         // Oyun başlar başlamaz ana menüyü aç
         if (anaMenuGrubu != null) anaMenuGrubu.SetActive(true);
+        AnaMenuKayitArayuzunuGuncelle();
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (rehberGrubu != null) rehberGrubu.SetActive(false);
         if (yakalandinPaneli != null) yakalandinPaneli.SetActive(false);
@@ -1276,6 +1277,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (opMerkezi != null) opMerkezi.gameObject.SetActive(true);
         }
         if (kurbanPaneli != null) kurbanPaneli.SetActive(true);
+        if (anaMenuCikisButonuObjesi != null) anaMenuCikisButonuObjesi.SetActive(true);
         if (rusvetButonuObjesi != null) rusvetButonuObjesi.SetActive(true);
         if (bagisButonuObjesi != null) bagisButonuObjesi.SetActive(true);
         if (rusvetText != null) rusvetText.gameObject.SetActive(true);
@@ -1623,6 +1625,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         FinalPanelleriniGizle();
 
         if (kurbanPaneli != null) kurbanPaneli.SetActive(true);
+        if (anaMenuCikisButonuObjesi != null) anaMenuCikisButonuObjesi.SetActive(true);
         if (rusvetButonuObjesi != null) rusvetButonuObjesi.SetActive(true);
         if (bagisButonuObjesi != null) bagisButonuObjesi.SetActive(true);
         if (rusvetText != null) rusvetText.gameObject.SetActive(true);
@@ -1636,9 +1639,12 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         // Vurduran Tezcan aşaması çoktan geçtiyse ekranda eski "VURDURAN TEZCAN İLE ANLAŞILDI" yazısının takılı kalmasını önle!
         if (suankiKurban == null && diyalogText != null && diyalogText.text.Contains("VURDURAN TEZCAN") &&
-            (ucuncuSeviyeAktif || dorduncuSeviyeAktif || besinciSeviyeAktif || altinciSeviyeAktif || yedinciSeviyeAktif || tamamlananKurbanListesiSayisi > 0))
+            (ucuncuSeviyeAktif || dorduncuSeviyeAktif || besinciSeviyeAktif || altinciSeviyeAktif || yedinciSeviyeAktif || sekizinciSeviyeAktif || dokuzuncuSeviyeAktif || onuncuSeviyeAktif || tamamlananKurbanListesiSayisi > 0))
         {
-            if (yedinciSeviyeAktif)
+            string ileriBaslik = IleriSeviyeBaslikMetni();
+            if (!string.IsNullOrEmpty(ileriBaslik))
+                diyalogText.text = ileriBaslik;
+            else if (yedinciSeviyeAktif)
                 diyalogText.text = "<b><color=#FFD700>* 7. SEVİYE - GÜN " + suankiGun + " (" + CaylakKisaAdi() + ") *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden ekip operasyonlarına devam et.";
             else if (altinciSeviyeAktif)
                 diyalogText.text = "<b><color=#00FFAA>* 6. SEVİYE - GÜN " + suankiGun + " *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçerek devam et.";
@@ -2110,7 +2116,12 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 string bildirim = !string.IsNullOrEmpty(sonGelistirmeBildirimi) ? sonGelistirmeBildirimi + "\n" : "";
                 sonGelistirmeBildirimi = "";
-                if (yedinciSeviyeAktif)
+                string ileriBaslik = IleriSeviyeBaslikMetni();
+                if (!string.IsNullOrEmpty(ileriBaslik))
+                {
+                    diyalogText.text = bildirim + ileriBaslik;
+                }
+                else if (yedinciSeviyeAktif)
                 {
                     diyalogText.text = bildirim +
                         "<b><color=#FFD700>* 7. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
@@ -4743,9 +4754,10 @@ public partial class OyunYoneticisi : MonoBehaviour
         );
     }
 
-    private void OyunBittiEkraniGoster(string baslik, string aciklama)
+    private void OyunBittiEkraniGoster(string baslik, string aciklama, bool finalSonuMu = false)
     {
         oyunBittiMi = true;
+        if (finalSonuMu && !testModuAktif) KayitSil();
 
         // Ekranda kalan diğer tüm buton ve panelleri tamamen gizle
         if (kurbanPaneli != null) kurbanPaneli.SetActive(false);
@@ -4870,6 +4882,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     btnText.text = baslik.Contains("TEBRİKLER") ? "TEKRAR OYNA" : "YENİDEN DENE";
                 }
             }
+            GameOverDevamEtButonunuGuncelle(finalSonuMu);
         }
     }
 
@@ -10315,8 +10328,10 @@ public partial class OyunYoneticisi : MonoBehaviour
     {
         StopAllCoroutines();
         if (ersanSecilSonucPaneli != null) ersanSecilSonucPaneli.SetActive(false);
+        if (yakalandinPaneli != null) yakalandinPaneli.SetActive(false);
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (anaMenuGrubu != null) anaMenuGrubu.SetActive(true);
+        AnaMenuKayitArayuzunuGuncelle();
     }
 
     // Sahnedeki eski butonlar için geriye dönük uyumluluk

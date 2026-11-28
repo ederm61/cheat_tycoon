@@ -647,7 +647,8 @@ public partial class OyunYoneticisi
             OyunBittiEkraniGoster(
                 "TEBRİKLER! FİNAL — YURT DIŞINA KAÇTIN!",
                 "Teslim oldun ancak %" + (int)sayginlik + " seviyesindeki yüksek Saygınlığın ve kurumsal itibarın sayesinde mahkeme tutuksuz yargılanmana karar verdi!\n" +
-                "İlk fırsatta tüm servetinle yurt dışına kaçtın ve yakalanmadan yeni bir hayata başladın.\n\nOyun Bitti — Özgürsün!"
+                "İlk fırsatta tüm servetinle yurt dışına kaçtın ve yakalanmadan yeni bir hayata başladın.\n\nOyun Bitti — Özgürsün!",
+                true
             );
         }
         else
@@ -655,7 +656,8 @@ public partial class OyunYoneticisi
             OyunBittiEkraniGoster(
                 "FİNAL — MÜEBBET HAPİS!",
                 "Defne'nin emniyete sunduğu eksiksiz belgelerle hakim karşısına çıktın.\n" +
-                "Saygınlığın %" + (int)sayginlik + " seviyesinde kaldığı (%80'in altında) için hiçbir kamuoyu veya kurumsal koruma sağlayamadın ve doğrudan MÜEBBET HAPİS cezasına çarptırıldın!\n\nOyun Bitti!"
+                "Saygınlığın %" + (int)sayginlik + " seviyesinde kaldığı (%80'in altında) için hiçbir kamuoyu veya kurumsal koruma sağlayamadın ve doğrudan MÜEBBET HAPİS cezasına çarptırıldın!\n\nOyun Bitti!",
+                true
             );
         }
     }
@@ -668,7 +670,8 @@ public partial class OyunYoneticisi
         OyunBittiEkraniGoster(
             "FİNAL — İHANET VE ÖLÜM!",
             "Konuşmayı reddettiğin için Defne senden ayrıldı ve hayatından tamamen çıktı.\n\n" +
-            "Aynı gece yanında çalıştırdığın çaylağın (" + caylak + ") silahla ofisine girdi: \"Başından beri bu paranın tamamı benim hakkımdı!\" dedi, seni orada öldürdü ve tüm servetini alıp yurt dışına kaçtı.\n\nOyun Bitti!"
+            "Aynı gece yanında çalıştırdığın çaylağın (" + caylak + ") silahla ofisine girdi: \"Başından beri bu paranın tamamı benim hakkımdı!\" dedi, seni orada öldürdü ve tüm servetini alıp yurt dışına kaçtı.\n\nOyun Bitti!",
+            true
         );
     }
 

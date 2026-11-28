@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 [Serializable]
 public class OyunKayitVerisi
@@ -132,6 +134,10 @@ public partial class OyunYoneticisi
     private const string KAYIT_DOSYA_ADI = "save.json";
 
     private bool testModuAktif = false;
+    private Button anaMenuOynaButonu;
+    private GameObject devamEtMenuButonuObjesi;
+    private GameObject yeniOyunOnayPaneli;
+    private GameObject gameOverDevamEtButonuObjesi;
 
     public string KayitDosyaYolu()
     {
@@ -664,6 +670,379 @@ public partial class OyunYoneticisi
             for (int i = 0; i < kopya; i++) sonuc[i] = kaynak[i];
         }
         return sonuc;
+    }
+
+    // --- ANA MENÜ DEVAM ET / YENİ OYUN ONAYI & GAME OVER DEVAM ET ---
+    public void AnaMenuKayitArayuzunuGuncelle()
+    {
+        if (anaMenuGrubu == null) return;
+
+        if (yeniOyunOnayPaneli != null) yeniOyunOnayPaneli.SetActive(false);
+
+        Button oynaBtn = null;
+        Button[] menuButonlari = anaMenuGrubu.GetComponentsInChildren<Button>(true);
+        foreach (var b in menuButonlari)
+        {
+            if (b != null && b.name == "Oyna_Button")
+            {
+                oynaBtn = b;
+                break;
+            }
+        }
+        if (oynaBtn == null)
+        {
+            Debug.LogWarning("[Menü] Oyna_Button bulunamadı!");
+            return;
+        }
+        anaMenuOynaButonu = oynaBtn;
+
+        // Oyna_Button tıklanabilirliğini garantiye al ve Yeni Oyun onay akışına bağla
+        oynaBtn.interactable = true;
+        if (oynaBtn.targetGraphic != null) oynaBtn.targetGraphic.raycastTarget = true;
+        oynaBtn.onClick = new Button.ButtonClickedEvent();
+        oynaBtn.onClick.AddListener(AnaMenuYeniOyunButonunaBasildi);
+
+        int kayitSv, kayitGun;
+        bool kayitVar = KayitOzetiOku(out kayitSv, out kayitGun);
+
+        ButonMetniniAyarla(oynaBtn.gameObject, kayitVar ? "Yeni Oyun" : "Oyuna Başla");
+
+        if (devamEtMenuButonuObjesi == null)
+        {
+            Transform mevcut = oynaBtn.transform.parent != null
+                ? oynaBtn.transform.parent.Find("Button_DevamEt")
+                : null;
+            if (mevcut != null)
+            {
+                devamEtMenuButonuObjesi = mevcut.gameObject;
+            }
+            else
+            {
+                devamEtMenuButonuObjesi = Instantiate(oynaBtn.gameObject, oynaBtn.transform.parent);
+                devamEtMenuButonuObjesi.name = "Button_DevamEt";
+
+                for (int c = devamEtMenuButonuObjesi.transform.childCount - 1; c >= 0; c--)
+                {
+                    Transform ch = devamEtMenuButonuObjesi.transform.GetChild(c);
+                    if (ch.GetComponent<TMP_Text>() == null && ch.GetComponent<Text>() == null)
+                    {
+                        Destroy(ch.gameObject);
+                    }
+                }
+
+                RectTransform oynaRt = oynaBtn.GetComponent<RectTransform>();
+                RectTransform devRt = devamEtMenuButonuObjesi.GetComponent<RectTransform>();
+                if (oynaRt != null && devRt != null)
+                {
+                    devRt.anchorMin = oynaRt.anchorMin;
+                    devRt.anchorMax = oynaRt.anchorMax;
+                    devRt.pivot = oynaRt.pivot;
+                    devRt.sizeDelta = oynaRt.sizeDelta;
+                    float yukseklik = oynaRt.sizeDelta.y > 0f ? oynaRt.sizeDelta.y : 30f;
+                    devRt.anchoredPosition = new Vector2(oynaRt.anchoredPosition.x, oynaRt.anchoredPosition.y + yukseklik + 10f);
+                }
+            }
+        }
+
+        if (devamEtMenuButonuObjesi != null)
+        {
+            Button devBtn = devamEtMenuButonuObjesi.GetComponent<Button>();
+            if (devBtn != null)
+            {
+                devBtn.onClick = new Button.ButtonClickedEvent();
+                devBtn.onClick.AddListener(AnaMenuDevamEtButonunaBasildi);
+            }
+
+            if (kayitVar)
+            {
+                ButonMetniniAyarla(devamEtMenuButonuObjesi, "Devam Et (Sv " + kayitSv + " · Gün " + kayitGun + ")");
+                TMP_Text devTmp = devamEtMenuButonuObjesi.GetComponentInChildren<TMP_Text>(true);
+                if (devTmp != null)
+                {
+                    devTmp.enableAutoSizing = true;
+                    devTmp.fontSizeMin = 10f;
+                    devTmp.fontSizeMax = 18f;
+                    devTmp.raycastTarget = false;
+                }
+                Text devLeg = devamEtMenuButonuObjesi.GetComponentInChildren<Text>(true);
+                if (devLeg != null) devLeg.raycastTarget = false;
+            }
+            devamEtMenuButonuObjesi.SetActive(kayitVar);
+        }
+
+        if (rehberGrubu != null)
+        {
+            rehberGrubu.transform.SetAsLastSibling();
+        }
+    }
+
+    private void ButonMetniniAyarla(GameObject btnGo, string metin)
+    {
+        if (btnGo == null) return;
+        TMP_Text tmp = btnGo.GetComponentInChildren<TMP_Text>(true);
+        if (tmp != null)
+        {
+            tmp.text = metin;
+            return;
+        }
+        Text legacy = btnGo.GetComponentInChildren<Text>(true);
+        if (legacy != null)
+        {
+            legacy.text = metin;
+        }
+    }
+
+    public void AnaMenuYeniOyunButonunaBasildi()
+    {
+        bool kayitVar = KayitVarMi();
+        Debug.Log("[Menü] Yeni Oyun tıklandı (KayitVarMi=" + kayitVar + ")");
+        if (kayitVar)
+        {
+            YeniOyunOnayPaneliniAc();
+        }
+        else
+        {
+            OyunuBaslat();
+        }
+    }
+
+    public void AnaMenuDevamEtButonunaBasildi()
+    {
+        if (!KayittanDevamEt())
+        {
+            Debug.LogWarning("[Kayıt] Devam Et başarısız: kayıt okunamadı veya bozuk. Ana menüde kalındı.");
+            AnaMenuyeDon();
+        }
+    }
+
+    public void GameOverSonKayittanDevamEt()
+    {
+        if (!KayittanDevamEt())
+        {
+            Debug.LogWarning("[Kayıt] Son Kayıttan Devam Et başarısız: kayıt okunamadı veya bozuk. Ana menüye dönülüyor.");
+            AnaMenuyeDon();
+        }
+    }
+
+    private void YeniOyunOnayPaneliniAc()
+    {
+        if (anaMenuGrubu == null)
+        {
+            Debug.LogWarning("[Menü] YeniOyunOnayPaneliniAc: anaMenuGrubu null!");
+            return;
+        }
+
+        // Ana_Menu kendisi Canvas değil, altında 3 ayrı Canvas var -> Oyna_Button'un ait olduğu Canvas'ı bul!
+        Canvas hedefCanvas = anaMenuOynaButonu != null ? anaMenuOynaButonu.GetComponentInParent<Canvas>() : null;
+        if (hedefCanvas == null) hedefCanvas = anaMenuGrubu.GetComponentInChildren<Canvas>(true);
+        if (hedefCanvas == null) hedefCanvas = FindFirstObjectByType<Canvas>();
+
+        if (hedefCanvas == null)
+        {
+            Debug.LogWarning("[Menü] YeniOyunOnayPaneliniAc: Uygun Canvas bulunamadı!");
+            return;
+        }
+
+        Transform onayParent = hedefCanvas.rootCanvas != null ? hedefCanvas.rootCanvas.transform : hedefCanvas.transform;
+
+        if (yeniOyunOnayPaneli == null)
+        {
+            Transform mevcut = onayParent.Find("Yeni_Oyun_Onay_Paneli");
+            if (mevcut != null)
+            {
+                yeniOyunOnayPaneli = mevcut.gameObject;
+            }
+            else
+            {
+                // Tam ekran yarı saydam engelleyici + overrideSorting=999 (Ana_Menu altındaki tüm 3 Canvas'ın en üstünde görünür ve tıklamaları engeller)
+                yeniOyunOnayPaneli = new GameObject("Yeni_Oyun_Onay_Paneli", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Canvas), typeof(GraphicRaycaster));
+                yeniOyunOnayPaneli.transform.SetParent(onayParent, false);
+
+                var modalCanvas = yeniOyunOnayPaneli.GetComponent<Canvas>();
+                modalCanvas.overrideSorting = true;
+                modalCanvas.sortingOrder = 999;
+
+                var overlayRt = yeniOyunOnayPaneli.GetComponent<RectTransform>();
+                overlayRt.anchorMin = Vector2.zero;
+                overlayRt.anchorMax = Vector2.one;
+                overlayRt.offsetMin = Vector2.zero;
+                overlayRt.offsetMax = Vector2.zero;
+                overlayRt.localScale = Vector3.one;
+
+                var overlayImg = yeniOyunOnayPaneli.GetComponent<Image>();
+                overlayImg.color = new Color(0f, 0f, 0f, 0.72f);
+                overlayImg.raycastTarget = true;
+
+                // Ortadaki onay kutusu
+                GameObject kutuGo = new GameObject("Onay_Kutusu", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                kutuGo.transform.SetParent(yeniOyunOnayPaneli.transform, false);
+                var kRt = kutuGo.GetComponent<RectTransform>();
+                kRt.anchorMin = new Vector2(0.5f, 0.5f);
+                kRt.anchorMax = new Vector2(0.5f, 0.5f);
+                kRt.pivot = new Vector2(0.5f, 0.5f);
+                kRt.anchoredPosition = Vector2.zero;
+                kRt.sizeDelta = new Vector2(440f, 185f);
+                kutuGo.GetComponent<Image>().color = new Color(0.10f, 0.12f, 0.18f, 0.99f);
+
+                // Metin
+                GameObject txtGo = new GameObject("Soru_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                txtGo.transform.SetParent(kutuGo.transform, false);
+                var tRt = txtGo.GetComponent<RectTransform>();
+                tRt.anchorMin = new Vector2(0.5f, 0.5f);
+                tRt.anchorMax = new Vector2(0.5f, 0.5f);
+                tRt.pivot = new Vector2(0.5f, 0.5f);
+                tRt.anchoredPosition = new Vector2(0f, 34f);
+                tRt.sizeDelta = new Vector2(400f, 76f);
+
+                var tmp = txtGo.GetComponent<TextMeshProUGUI>();
+                tmp.enableAutoSizing = true;
+                tmp.fontSizeMin = 13f;
+                tmp.fontSizeMax = 20f;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.color = Color.white;
+                tmp.text = "<b>Mevcut kayıt silinecek, emin misin?</b>";
+
+                // Evet Butonu
+                GameObject evetGo = new GameObject("Btn_OnayEvet", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                evetGo.transform.SetParent(kutuGo.transform, false);
+                var eRt = evetGo.GetComponent<RectTransform>();
+                eRt.anchorMin = new Vector2(0.5f, 0.5f);
+                eRt.anchorMax = new Vector2(0.5f, 0.5f);
+                eRt.pivot = new Vector2(0.5f, 0.5f);
+                eRt.anchoredPosition = new Vector2(-95f, -46f);
+                eRt.sizeDelta = new Vector2(160f, 42f);
+                evetGo.GetComponent<Image>().color = new Color(0.75f, 0.16f, 0.16f, 1f);
+
+                GameObject etGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                etGo.transform.SetParent(evetGo.transform, false);
+                var etRt = etGo.GetComponent<RectTransform>();
+                etRt.anchorMin = Vector2.zero;
+                etRt.anchorMax = Vector2.one;
+                etRt.offsetMin = Vector2.zero;
+                etRt.offsetMax = Vector2.zero;
+                var etTmp = etGo.GetComponent<TextMeshProUGUI>();
+                etTmp.alignment = TextAlignmentOptions.Center;
+                etTmp.fontSize = 16f;
+                etTmp.color = Color.white;
+                etTmp.text = "<b>Evet</b>";
+
+                evetGo.GetComponent<Button>().onClick.AddListener(YeniOyunOnayla);
+
+                // Hayır Butonu
+                GameObject hayirGo = new GameObject("Btn_OnayHayir", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                hayirGo.transform.SetParent(kutuGo.transform, false);
+                var hRt = hayirGo.GetComponent<RectTransform>();
+                hRt.anchorMin = new Vector2(0.5f, 0.5f);
+                hRt.anchorMax = new Vector2(0.5f, 0.5f);
+                hRt.pivot = new Vector2(0.5f, 0.5f);
+                hRt.anchoredPosition = new Vector2(95f, -46f);
+                hRt.sizeDelta = new Vector2(160f, 42f);
+                hayirGo.GetComponent<Image>().color = new Color(0.24f, 0.30f, 0.42f, 1f);
+
+                GameObject htGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                htGo.transform.SetParent(hayirGo.transform, false);
+                var htRt = htGo.GetComponent<RectTransform>();
+                htRt.anchorMin = Vector2.zero;
+                htRt.anchorMax = Vector2.one;
+                htRt.offsetMin = Vector2.zero;
+                htRt.offsetMax = Vector2.zero;
+                var htTmp = htGo.GetComponent<TextMeshProUGUI>();
+                htTmp.alignment = TextAlignmentOptions.Center;
+                htTmp.fontSize = 16f;
+                htTmp.color = Color.white;
+                htTmp.text = "<b>Hayır</b>";
+
+                hayirGo.GetComponent<Button>().onClick.AddListener(YeniOyunIptal);
+            }
+        }
+
+        yeniOyunOnayPaneli.SetActive(true);
+        yeniOyunOnayPaneli.transform.SetAsLastSibling();
+    }
+
+    private void YeniOyunOnayla()
+    {
+        if (yeniOyunOnayPaneli != null) yeniOyunOnayPaneli.SetActive(false);
+        KayitSil();
+        OyunuBaslat();
+    }
+
+    private void YeniOyunIptal()
+    {
+        if (yeniOyunOnayPaneli != null) yeniOyunOnayPaneli.SetActive(false);
+    }
+
+    private void GameOverDevamEtButonunuGuncelle(bool finalSonuMu)
+    {
+        if (yakalandinPaneli == null) return;
+
+        if (gameOverDevamEtButonuObjesi == null)
+        {
+            Transform mevcut = yakalandinPaneli.transform.Find("Button_SonKayittanDevam");
+            if (mevcut != null)
+            {
+                gameOverDevamEtButonuObjesi = mevcut.gameObject;
+            }
+            else
+            {
+                Transform yenidenBtn = yakalandinPaneli.transform.Find("Button_YenidenBaslat");
+                if (yenidenBtn != null)
+                {
+                    gameOverDevamEtButonuObjesi = Instantiate(yenidenBtn.gameObject, yakalandinPaneli.transform);
+                    gameOverDevamEtButonuObjesi.name = "Button_SonKayittanDevam";
+
+                    RectTransform yRt = yenidenBtn.GetComponent<RectTransform>();
+                    RectTransform dRt = gameOverDevamEtButonuObjesi.GetComponent<RectTransform>();
+                    if (yRt != null && dRt != null)
+                    {
+                        dRt.anchorMin = yRt.anchorMin;
+                        dRt.anchorMax = yRt.anchorMax;
+                        dRt.pivot = yRt.pivot;
+                        dRt.sizeDelta = yRt.sizeDelta;
+                        dRt.localScale = yRt.localScale;
+                        float yukseklik = yRt.sizeDelta.y > 0f ? yRt.sizeDelta.y : 50f;
+                        dRt.anchoredPosition = new Vector2(yRt.anchoredPosition.x, yRt.anchoredPosition.y - yukseklik - 12f);
+                    }
+                }
+                else
+                {
+                    gameOverDevamEtButonuObjesi = new GameObject("Button_SonKayittanDevam", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                    gameOverDevamEtButonuObjesi.transform.SetParent(yakalandinPaneli.transform, false);
+                    var dRt = gameOverDevamEtButonuObjesi.GetComponent<RectTransform>();
+                    dRt.anchorMin = new Vector2(0.5f, 0.5f);
+                    dRt.anchorMax = new Vector2(0.5f, 0.5f);
+                    dRt.pivot = new Vector2(0.5f, 0.5f);
+                    dRt.anchoredPosition = new Vector2(0f, -142f);
+                    dRt.sizeDelta = new Vector2(220f, 50f);
+
+                    GameObject tGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+                    tGo.transform.SetParent(gameOverDevamEtButonuObjesi.transform, false);
+                    var tRt = tGo.GetComponent<RectTransform>();
+                    tRt.anchorMin = Vector2.zero;
+                    tRt.anchorMax = Vector2.one;
+                    tRt.offsetMin = Vector2.zero;
+                    tRt.offsetMax = Vector2.zero;
+                    var leg = tGo.GetComponent<Text>();
+                    leg.alignment = TextAnchor.MiddleCenter;
+                    leg.color = Color.black;
+                    leg.fontSize = 14;
+                }
+            }
+        }
+
+        if (gameOverDevamEtButonuObjesi != null)
+        {
+            Button btn = gameOverDevamEtButonuObjesi.GetComponent<Button>();
+            if (btn != null)
+            {
+                btn.onClick = new Button.ButtonClickedEvent();
+                btn.onClick.AddListener(GameOverSonKayittanDevamEt);
+            }
+            ButonMetniniAyarla(gameOverDevamEtButonuObjesi, "SON KAYITTAN DEVAM ET");
+            bool goster = !finalSonuMu && KayitVarMi();
+            gameOverDevamEtButonuObjesi.SetActive(goster);
+            if (goster) gameOverDevamEtButonuObjesi.transform.SetAsLastSibling();
+        }
     }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
