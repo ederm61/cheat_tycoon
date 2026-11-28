@@ -330,7 +330,7 @@ public partial class OyunYoneticisi
                 var bTmp = bGo.GetComponent<TextMeshProUGUI>();
                 bTmp.enableAutoSizing = true; bTmp.fontSizeMin = 14f; bTmp.fontSizeMax = 22f;
                 bTmp.alignment = TextAlignmentOptions.Center; bTmp.color = new Color(1f, 0.55f, 0.78f, 1f);
-                bTmp.text = "<b>★ FİNAL KARARI — DEFNE SENİNLE KONUŞMAK İSTİYOR ★</b>";
+                bTmp.text = "<b>* FİNAL KARARI — DEFNE SENİNLE KONUŞMAK İSTİYOR *</b>";
 
                 GameObject iGo = new GameObject("Icerik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 iGo.transform.SetParent(finalDefneSecimPaneli.transform, false);
@@ -571,7 +571,7 @@ public partial class OyunYoneticisi
         onuncuSeviyeAktif = true;
         onuncuSeviyeTamamlananKurban = 0;
         sonGelistirmeBildirimi +=
-            "<color=#FF5555><b>★ 10. SEVİYE (FİNAL) BAŞLADI! ★</b></color>\n" +
+            "<color=#FF5555><b>* 10. SEVİYE (FİNAL) BAŞLADI! *</b></color>\n" +
             "Canlı TV yayını bitti! Kalan Saygınlığın: <b>%" + (int)sayginlik + "</b> (Finalde %80 ve üzeri kritik olacak!).\n" +
             "• <b>15 kurban</b> daha dolandırdığında büyük final yüzleşmesi başlayacak (Gün mantığı ve Defne takibi devam ediyor)!\n";
 
@@ -675,6 +675,7 @@ public partial class OyunYoneticisi
     public void TestDokuzuncuSeviyeTvAtla()
     {
         TestSekizinciSeviyePonziAtla();
+        testModuAktif = true;
         StopAllCoroutines();
         if (ponziPaneli != null) ponziPaneli.SetActive(false);
         ponziHedefTamamlandi = true;
@@ -691,6 +692,7 @@ public partial class OyunYoneticisi
     public void TestOnuncuSeviyeFinalAtla()
     {
         TestDokuzuncuSeviyeTvAtla();
+        testModuAktif = true;
         StopAllCoroutines();
         FinalPanelleriniGizle();
         tvProgramiGosterildi = true;

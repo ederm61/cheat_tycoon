@@ -196,7 +196,7 @@ public partial class OyunYoneticisi
                 bTmp.alignment = TextAlignmentOptions.Center;
                 bTmp.color = Color.white;
                 bTmp.text =
-                    "<b><color=#FFD700>★ YENİ DÖNEM — SAYGINLIK SİSTEMİ AÇILIYOR ★</color></b>\n" +
+                    "<b><color=#FFD700>* YENİ DÖNEM — SAYGINLIK SİSTEMİ AÇILIYOR *</color></b>\n" +
                     "Artık iyi bir dolandırıcıdan çok daha fazlasını, saygın bir iş adamı olmayı istiyorsun. Bunun için önünde iki seçenek var: Kendi holdingini kur veya bir futbol kulübü satın al.\n" +
                     "<size=11><color=#00FFAA>(Saygınlık parametresi eklenecek: Saygınlık arttıkça Risk barı saygınlığın 0.25 oranında düşer!)</color></size>";
 
@@ -303,11 +303,12 @@ public partial class OyunYoneticisi
             ? "<b>Kendi Holdingini Kurdun!</b> (+25 Saygınlık, Risk -" + ilkRiskDususu.ToString("0.0") + " düştü! Her gün +50.000 TL net temettü & +4 Saygınlık, ancak -%5 Mutluluk)."
             : "<b>Bir Futbol Kulübü Satın Aldın!</b> (+35 Saygınlık, Risk -" + ilkRiskDususu.ToString("0.0") + " düştü! Her gün +6 Saygınlık & +%10 Mutluluk & 2 günde 1 maç geliri, ancak -55.000 TL maaş gideri & +%20 işlem riski).";
 
-        sonGelistirmeBildirimi += "<color=#FFD700><b>★ [SAYGINLIK SİSTEMİ AKTİF!] ★</b></color> " + yolMesaji + "\n";
+        sonGelistirmeBildirimi += "<color=#FFD700><b>* [SAYGINLIK SİSTEMİ AKTİF!] *</b></color> " + yolMesaji + "\n";
 
         if (sayginlikSecimPaneli != null) sayginlikSecimPaneli.SetActive(false);
         MarketButonlariniGuncelle();
         UIGuncelle(true);
+        if (!sekizinciSeviyeAktif) OyunuKaydet();
         UcuncuSeviyeAkisiniYonet();
     }
 
@@ -316,6 +317,7 @@ public partial class OyunYoneticisi
     public void TestSayginlikSecimAtla()
     {
         TestSporVeEnerjiAtla();
+        testModuAktif = true;
         StopAllCoroutines();
         if (seviyeGecisPaneli != null) seviyeGecisPaneli.SetActive(false);
         altinciSeviyeTamamlananKurban = 6;
