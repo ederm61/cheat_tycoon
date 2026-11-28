@@ -32,6 +32,7 @@ public static class Tema
     public const string HEX_TEHLIKE = "#FF4D4D";
     public const string HEX_BILGI   = "#33E0E0";
     public const string HEX_DEFNE   = "#FF88CC";
+    public const float  TARAMA_ALFA = 0.025f;
 
     private const string FONT_REGULAR_AD = "IBMPlexMono-Regular SDF";
     private const string FONT_BOLD_AD    = "IBMPlexMono-Bold SDF";

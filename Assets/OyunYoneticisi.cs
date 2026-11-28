@@ -24,6 +24,15 @@ public partial class OyunYoneticisi : MonoBehaviour
     private Slider mutlulukBari;
     private TextMeshProUGUI mutlulukYuzdeText;
     private TextMeshProUGUI gunAltEtiketText;
+    [Header("Tema 2.0 Atmosfer")]
+    public bool atmosferAcik = true;
+    private const string PREF_ATMOSFER_ACIK = "atmosfer_acik";
+    private GameObject diyalogCerceveObjesi;
+    private TextMeshProUGUI diyalogSekmeText;
+    private TextMeshProUGUI diyalogImlecText;
+    private GameObject atmosferKatmaniObjesi;
+    private int sonImlecFazi = -1;
+    private int sonSekmeId = -1;
 
     [Header("Paneller")]
     public GameObject kurbanPaneli;
@@ -329,6 +338,8 @@ public partial class OyunYoneticisi : MonoBehaviour
         RiskYuzdeVeMutlulukBariniHazirla();
         Tema.BarStili(riskSlideri, riskSeviyesi, false);
         Tema.BarStili(mutlulukBari, mutluluk, true);
+        atmosferAcik = PlayerPrefs.GetInt(PREF_ATMOSFER_ACIK, 1) == 1;
+        Tema2Adim3Hazirla();
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (rehberGrubu != null) rehberGrubu.SetActive(false);
         if (yakalandinPaneli != null) yakalandinPaneli.SetActive(false);
@@ -1296,7 +1307,8 @@ public partial class OyunYoneticisi : MonoBehaviour
             Transform opMerkezi = oyunIciGrubu.transform.Find("Operasyon_Merkezi");
             if (opMerkezi != null) opMerkezi.gameObject.SetActive(true);
             Tema.SahneyeKenarlikEkle(anaMenuGrubu, oyunIciGrubu, rehberGrubu);
-        Tema.SahneyeButonStiliUygula(anaMenuGrubu, oyunIciGrubu, rehberGrubu);
+            Tema.SahneyeButonStiliUygula(anaMenuGrubu, oyunIciGrubu, rehberGrubu);
+            Tema2Adim3Hazirla();
         }
         if (kurbanPaneli != null) kurbanPaneli.SetActive(true);
         if (anaMenuCikisButonuObjesi != null) anaMenuCikisButonuObjesi.SetActive(true);
@@ -1362,17 +1374,215 @@ public partial class OyunYoneticisi : MonoBehaviour
 
     void Update()
     {
+        if (atmosferKatmaniObjesi != null && atmosferKatmaniObjesi.activeSelf != atmosferAcik)
+        {
+            atmosferKatmaniObjesi.SetActive(atmosferAcik);
+        }
+
         if (oyunBittiMi || (anaMenuGrubu != null && anaMenuGrubu.activeSelf)) return;
 
         mutluluk = Mathf.Clamp(mutluluk, 0, 100);
         riskSeviyesi = Mathf.Clamp(riskSeviyesi, 0, 100);
 
         UIGuncelle(false);
+        Tema2Adim3Guncelle();
 
         // Mutluluk %0 kontrolü (Delirdin!)
         if (mutluluk <= 0)
         {
             DelirdinSonu();
+        }
+    }
+
+    public void AtmosferDurumunuAyarla(bool acik)
+    {
+        atmosferAcik = acik;
+        PlayerPrefs.SetInt(PREF_ATMOSFER_ACIK, acik ? 1 : 0);
+        PlayerPrefs.Save();
+        if (atmosferKatmaniObjesi != null)
+            atmosferKatmaniObjesi.SetActive(atmosferAcik);
+    }
+
+    private void Tema2Adim3Hazirla()
+    {
+        // 1) Diyalog kutusu köşeli çerçevesi (Kurban_Bilgisi kardeşi, 1 alt sibling; Kurban_Bilgisi konum/boyutuna dokunmaz)
+        if (kurbanPaneli != null && diyalogText != null)
+        {
+            Transform mevcutDiy = kurbanPaneli.transform.Find("Diyalog_Cerceve_ArkaPlan");
+            if (mevcutDiy != null)
+            {
+                diyalogCerceveObjesi = mevcutDiy.gameObject;
+            }
+            else
+            {
+                diyalogCerceveObjesi = new GameObject("Diyalog_Cerceve_ArkaPlan", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                diyalogCerceveObjesi.transform.SetParent(kurbanPaneli.transform, false);
+            }
+
+            RectTransform dRt = diyalogCerceveObjesi.GetComponent<RectTransform>();
+            dRt.anchorMin = new Vector2(0.5f, 0.5f);
+            dRt.anchorMax = new Vector2(0.5f, 0.5f);
+            dRt.pivot = new Vector2(0.5f, 0.5f);
+            dRt.anchoredPosition = new Vector2(-15f, 42f);
+            dRt.sizeDelta = new Vector2(390f, 168f);
+
+            Tema.PanelStili2(diyalogCerceveObjesi, Tema.Kenarlik);
+            Image dBg = diyalogCerceveObjesi.GetComponent<Image>();
+            if (dBg != null)
+            {
+                dBg.color = Tema.Zemin;
+                dBg.raycastTarget = false;
+            }
+
+            int diyIdx = diyalogText.transform.GetSiblingIndex();
+            int cerIdx = diyalogCerceveObjesi.transform.GetSiblingIndex();
+            if (cerIdx > diyIdx)
+                diyalogCerceveObjesi.transform.SetSiblingIndex(diyIdx);
+
+            // Üst sekme etiketi: "DIALOG_SESSION // ID: XX"
+            Transform sekmeT = diyalogCerceveObjesi.transform.Find("Diyalog_Sekme_Text");
+            GameObject sekmeGo = sekmeT != null ? sekmeT.gameObject : new GameObject("Diyalog_Sekme_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            if (sekmeT == null) sekmeGo.transform.SetParent(diyalogCerceveObjesi.transform, false);
+            RectTransform sRt = sekmeGo.GetComponent<RectTransform>();
+            sRt.anchorMin = new Vector2(0.5f, 0.5f);
+            sRt.anchorMax = new Vector2(0.5f, 0.5f);
+            sRt.pivot = new Vector2(0.5f, 0.5f);
+            sRt.anchoredPosition = new Vector2(0f, 91f);
+            sRt.sizeDelta = new Vector2(366f, 14f);
+            diyalogSekmeText = sekmeGo.GetComponent<TextMeshProUGUI>();
+            Tema.MetinStili(diyalogSekmeText, false);
+            diyalogSekmeText.color = Tema.SolukYazi;
+            diyalogSekmeText.enableAutoSizing = true;
+            diyalogSekmeText.fontSizeMin = 7.5f;
+            diyalogSekmeText.fontSizeMax = 9f;
+            diyalogSekmeText.alignment = TextAlignmentOptions.Left;
+            diyalogSekmeText.raycastTarget = false;
+            sonSekmeId = -1;
+
+            // Alt-sol yanıp sönen imleç: "> _" (Kurban_Bilgisi metnini asla değiştirmez)
+            Transform imlecT = diyalogCerceveObjesi.transform.Find("Diyalog_Imlec_Text");
+            GameObject imlecGo = imlecT != null ? imlecT.gameObject : new GameObject("Diyalog_Imlec_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            if (imlecT == null) imlecGo.transform.SetParent(diyalogCerceveObjesi.transform, false);
+            RectTransform iRt = imlecGo.GetComponent<RectTransform>();
+            iRt.anchorMin = new Vector2(0.5f, 0.5f);
+            iRt.anchorMax = new Vector2(0.5f, 0.5f);
+            iRt.pivot = new Vector2(0.5f, 0.5f);
+            iRt.anchoredPosition = new Vector2(-166f, -77f);
+            iRt.sizeDelta = new Vector2(42f, 12f);
+            diyalogImlecText = imlecGo.GetComponent<TextMeshProUGUI>();
+            Tema.MetinStili(diyalogImlecText, true);
+            diyalogImlecText.color = Tema.AnaYazi;
+            diyalogImlecText.fontSize = 9f;
+            diyalogImlecText.alignment = TextAlignmentOptions.Left;
+            diyalogImlecText.raycastTarget = false;
+            diyalogImlecText.text = "> _";
+            sonImlecFazi = -1;
+        }
+
+        // 2) Karar kartı üst-sol köşe etiketleri: [01], [02], [03]
+        KartNumaraEtiketiEkle(hediyeButonu, "[01]");
+        KartNumaraEtiketiEkle(bankaButonu, "[02]");
+        KartNumaraEtiketiEkle(polisButonu, "[03]");
+
+        // 3) Atmosfer katmanı (Oyun_Panel en üst sibling, tam ekran, raycastTarget=false)
+        if (oyunIciGrubu != null)
+        {
+            Transform mevcutAtm = oyunIciGrubu.transform.Find("Atmosfer_Katmani");
+            if (mevcutAtm != null)
+            {
+                atmosferKatmaniObjesi = mevcutAtm.gameObject;
+            }
+            else
+            {
+                atmosferKatmaniObjesi = new GameObject("Atmosfer_Katmani", typeof(RectTransform));
+                atmosferKatmaniObjesi.transform.SetParent(oyunIciGrubu.transform, false);
+                RectTransform aRt = atmosferKatmaniObjesi.GetComponent<RectTransform>();
+                aRt.anchorMin = Vector2.zero;
+                aRt.anchorMax = Vector2.one;
+                aRt.offsetMin = Vector2.zero;
+                aRt.offsetMax = Vector2.zero;
+
+                GameObject scanGo = new GameObject("Tarama_Cizgileri", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                scanGo.transform.SetParent(atmosferKatmaniObjesi.transform, false);
+                RectTransform scRt = scanGo.GetComponent<RectTransform>();
+                scRt.anchorMin = Vector2.zero; scRt.anchorMax = Vector2.one;
+                scRt.offsetMin = Vector2.zero; scRt.offsetMax = Vector2.zero;
+                Image scImg = scanGo.GetComponent<Image>();
+                scImg.sprite = TemaSprite.TaramaCizgisiSprite;
+                scImg.type = Image.Type.Tiled;
+                scImg.color = new Color(Tema.AnaYazi.r, Tema.AnaYazi.g, Tema.AnaYazi.b, Tema.TARAMA_ALFA);
+                scImg.raycastTarget = false;
+
+                GameObject vigGo = new GameObject("Vinyet", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                vigGo.transform.SetParent(atmosferKatmaniObjesi.transform, false);
+                RectTransform vRt = vigGo.GetComponent<RectTransform>();
+                vRt.anchorMin = Vector2.zero; vRt.anchorMax = Vector2.one;
+                vRt.offsetMin = Vector2.zero; vRt.offsetMax = Vector2.zero;
+                Image vImg = vigGo.GetComponent<Image>();
+                vImg.sprite = TemaSprite.VinyetSprite;
+                vImg.type = Image.Type.Simple;
+                vImg.color = Color.white;
+                vImg.raycastTarget = false;
+            }
+
+            atmosferKatmaniObjesi.transform.SetAsLastSibling();
+            atmosferKatmaniObjesi.SetActive(atmosferAcik);
+        }
+    }
+
+    private void KartNumaraEtiketiEkle(GameObject butonGo, string etiket)
+    {
+        if (butonGo == null) return;
+        Transform mevcut = butonGo.transform.Find("Kart_No_Etiket");
+        GameObject go = mevcut != null ? mevcut.gameObject : new GameObject("Kart_No_Etiket", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        if (mevcut == null) go.transform.SetParent(butonGo.transform, false);
+
+        RectTransform rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0f, 1f);
+        rt.anchorMax = new Vector2(0f, 1f);
+        rt.pivot = new Vector2(0f, 1f);
+        rt.anchoredPosition = new Vector2(6f, -4f);
+        rt.sizeDelta = new Vector2(36f, 14f);
+
+        TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
+        Tema.MetinStili(tmp, false);
+        tmp.color = Tema.SolukYazi;
+        tmp.fontSize = 8f;
+        tmp.alignment = TextAlignmentOptions.TopLeft;
+        tmp.raycastTarget = false;
+        tmp.text = etiket;
+    }
+
+    private void Tema2Adim3Guncelle()
+    {
+        bool diyalogGorunur = diyalogText != null
+            && diyalogText.gameObject.activeInHierarchy
+            && !string.IsNullOrEmpty(diyalogText.text);
+
+        if (diyalogSekmeText != null)
+        {
+            int guncelId = Mathf.Max(1, suankiKurbanSirasi + 1);
+            if (guncelId != sonSekmeId)
+            {
+                sonSekmeId = guncelId;
+                diyalogSekmeText.text = "DIALOG_SESSION // ID: " + guncelId.ToString("00");
+            }
+        }
+
+        if (diyalogImlecText != null)
+        {
+            if (diyalogImlecText.gameObject.activeSelf != diyalogGorunur)
+                diyalogImlecText.gameObject.SetActive(diyalogGorunur);
+
+            if (diyalogGorunur)
+            {
+                int faz = ((int)(Time.unscaledTime * 2f)) % 2;
+                if (faz != sonImlecFazi)
+                {
+                    sonImlecFazi = faz;
+                    diyalogImlecText.text = faz == 0 ? "> _" : ">  ";
+                }
+            }
         }
     }
 
