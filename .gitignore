@@ -108,3 +108,6 @@ InitTestScene*.unity*
 # Unity Editor automatic scene recovery backups
 /[Aa]ssets/_Recovery/
 /[Aa]ssets/_Recovery.meta
+
+# Local backup files
+*.bak
