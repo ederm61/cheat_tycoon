@@ -1457,79 +1457,79 @@ public partial class OyunYoneticisi : MonoBehaviour
             string ekipmanStr = "<b>Ekipman:</b> ";
             if (!vpnAlindi && !sesDegistiriciAlindi && !evAlindi && !arabaAlindi)
             {
-                ekipmanStr += "<color=#B0B8C8>Yok</color>";
+                ekipmanStr += "<color=#2E9E4F>Yok</color>";
             }
             else
             {
-                if (vpnAlindi) ekipmanStr += "<color=#00FFFF>VPN (" + vpnKalanKurban + "/3)</color> ";
-                if (sesDegistiriciAlindi) ekipmanStr += "<color=#FFD700>Ses (" + sesDegistiriciKalanKurban + "/3)</color> ";
-                if (evAlindi) ekipmanStr += "<color=#88FF88>[Ev +]</color> ";
-                if (arabaAlindi) ekipmanStr += "<color=#FF88FF>[Araba +]</color>";
+                if (vpnAlindi) ekipmanStr += "<color=#33E0E0>VPN (" + vpnKalanKurban + "/3)</color> ";
+                if (sesDegistiriciAlindi) ekipmanStr += "<color=#FFB000>Ses (" + sesDegistiriciKalanKurban + "/3)</color> ";
+                if (evAlindi) ekipmanStr += "<color=#33FF66>[Ev +]</color> ";
+                if (arabaAlindi) ekipmanStr += "<color=#FFB000>[Araba +]</color>";
             }
 
             if (yedinciSeviyeAktif)
             {
-                ekipmanStr += "\n<b>7. Seviye:</b> <color=#00FFFF>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
+                ekipmanStr += "\n<b>7. Seviye:</b> <color=#33E0E0>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
                 if (secilenCaylakIndex > 0)
-                    ekipmanStr += "\n<b>Çaylak:</b> <color=#FFD700>" + CaylakKisaAdi() + "</color>";
+                    ekipmanStr += "\n<b>Çaylak:</b> <color=#FFB000>" + CaylakKisaAdi() + "</color>";
                 if (sayginlikSistemiAktif)
                     ekipmanStr += SayginlikHudMetni();
                 if (kizArkadasTavlandi)
                 {
-                    string supheRenk = defneSuphe > 50f ? "#FF6666" : (defneSuphe > 30f ? "#FFAA00" : "#00FF88");
+                    string supheRenk = defneSuphe > 50f ? "#FF4D4D" : (defneSuphe > 30f ? "#FFB000" : "#33FF66");
                     ekipmanStr += "\n<b>Defne:</b> <color=#FF88CC>Mutluluk %" + (int)defneMutluluk + "</color> | <color=" + supheRenk + ">Şüphe %" + (int)defneSuphe + "</color>";
                 }
             }
             else if (altinciSeviyeAktif)
             {
-                ekipmanStr += "\n<b>6. Seviye:</b> <color=#00FFFF>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
+                ekipmanStr += "\n<b>6. Seviye:</b> <color=#33E0E0>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
                 if (kizArkadasTavlandi)
                 {
-                    string supheRenk = defneSuphe > 50f ? "#FF6666" : (defneSuphe > 30f ? "#FFAA00" : "#00FF88");
+                    string supheRenk = defneSuphe > 50f ? "#FF4D4D" : (defneSuphe > 30f ? "#FFB000" : "#33FF66");
                     ekipmanStr += "\n<b>Defne:</b> <color=#FF88CC>Mutluluk %" + (int)defneMutluluk + "</color> | <color=" + supheRenk + ">Şüphe %" + (int)defneSuphe + "</color>";
                 }
             }
             else if (besinciSeviyeAktif)
             {
                 string riskHedef = besinciSeviyeToparlanmaTamamlandi
-                    ? "<color=#00FF88>Toparlandı (Risk <= %30 +)</color>"
-                    : "<color=#FF5555>Riski %30'a Düşür (Şu an: %" + (int)riskSeviyesi + ")</color>";
-                ekipmanStr += "\n<b>5. Seviye:</b> <color=#00FFFF>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
+                    ? "<color=#33FF66>Toparlandı (Risk <= %30 +)</color>"
+                    : "<color=#FF4D4D>Riski %30'a Düşür (Şu an: %" + (int)riskSeviyesi + ")</color>";
+                ekipmanStr += "\n<b>5. Seviye:</b> <color=#33E0E0>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
                 ekipmanStr += "\n<b>Emniyet Denetimi:</b> " + riskHedef;
                 if (kizArkadasTavlandi)
                 {
-                    string supheRenk = defneSuphe > 50f ? "#FF6666" : (defneSuphe > 30f ? "#FFAA00" : "#00FF88");
+                    string supheRenk = defneSuphe > 50f ? "#FF4D4D" : (defneSuphe > 30f ? "#FFB000" : "#33FF66");
                     ekipmanStr += "\n<b>Defne:</b> <color=#FF88CC>Mutluluk %" + (int)defneMutluluk + "</color> | <color=" + supheRenk + ">Şüphe %" + (int)defneSuphe + "</color>";
                 }
                 if (isimsizSantajBasladi && !isimsizSantajOdendi)
                 {
                     int kalanGun = Mathf.Max(0, santajSonGun - suankiGun);
-                    ekipmanStr += "\n<b><color=#FF6666>Şantaj:</color></b> <color=#FFD700>" + ((int)santajIstenenMiktar).ToString("N0") + " TL (" + kalanGun + " Gün)</color>";
+                    ekipmanStr += "\n<b><color=#FF4D4D>Şantaj:</color></b> <color=#FFB000>" + ((int)santajIstenenMiktar).ToString("N0") + " TL (" + kalanGun + " Gün)</color>";
                 }
             }
             else if (dorduncuSeviyeAktif)
             {
-                ekipmanStr += "\n<b>4. Seviye:</b> <color=#00FFFF>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
-                ekipmanStr += "\n<b>Yatırım Fonu:</b> <color=#00FF88>" + yatirimFonuAdimIndex + "/10 Adım (" + (int)fonaYatirilanToplamPara + " TL)</color>";
+                ekipmanStr += "\n<b>4. Seviye:</b> <color=#33E0E0>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
+                ekipmanStr += "\n<b>Yatırım Fonu:</b> <color=#33FF66>" + yatirimFonuAdimIndex + "/10 Adım (" + (int)fonaYatirilanToplamPara + " TL)</color>";
             }
             else if (ucuncuSeviyeAktif)
             {
-                ekipmanStr += "\n<b>Gün:</b> <color=#00FFFF>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban)</color>";
+                ekipmanStr += "\n<b>Gün:</b> <color=#33E0E0>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban)</color>";
                 if (!bahaddinUmanAradi)
                 {
-                    ekipmanStr += "\n<b>Hedef Servet:</b> <color=#FFD700>" + (int)para + " / " + (int)BAHADDIN_UMAN_PARA_ESIGI + " TL</color>";
+                    ekipmanStr += "\n<b>Hedef Servet:</b> <color=#FFB000>" + (int)para + " / " + (int)BAHADDIN_UMAN_PARA_ESIGI + " TL</color>";
                 }
                 else if (bahaddinUmanAnlasmali && !bahaddinUmanOldu)
                 {
                     int kalanGun = Mathf.Max(0, 4 - (suankiGun - sonMafyaGorusmeGunu));
-                    ekipmanStr += "\n<b>Mafya Görüşmesi:</b> <color=#FF7777>" + (kalanGun == 0 ? "Bugün!" : kalanGun + " Gün Kaldı") + "</color>";
+                    ekipmanStr += "\n<b>Mafya Görüşmesi:</b> <color=#FF4D4D>" + (kalanGun == 0 ? "Bugün!" : kalanGun + " Gün Kaldı") + "</color>";
                 }
             }
             else if (ikinciSeviyeAktif)
             {
                 int aktifSayi = AktifSlotSayisi();
                 yorgunluk = Mathf.Round((aktifSayi / (float)MAX_ESZAMANLI_HEDEF) * 100f);
-                string yorgunlukRenk = aktifSayi >= MAX_ESZAMANLI_HEDEF ? "#FF5555" : (aktifSayi == 2 ? "#FFAA00" : "#00FF88");
+                string yorgunlukRenk = aktifSayi >= MAX_ESZAMANLI_HEDEF ? "#FF4D4D" : (aktifSayi == 2 ? "#FFB000" : "#33FF66");
                 ekipmanStr += "\n<b>Yorgunluk:</b> <color=" + yorgunlukRenk + ">%" + (int)yorgunluk + " (" + aktifSayi + "/3 Hat)</color>";
             }
 
@@ -1537,12 +1537,12 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 int adimSayisi = (bahisSunucuAlindi ? 1 : 0) + (bahisEkipmanAlindi ? 1 : 0) + (bahisReklamAlindi ? 1 : 0);
                 ekipmanStr += kacakBahisSitesiKuruldu
-                    ? "\n<b>Bahis Sitesi:</b> <color=#00FF88>Aktif (+" + (int)bahisPasifGelirMiktari + " TL)</color>"
-                    : "\n<b>Bahis Görevi:</b> <color=#FFD700>" + adimSayisi + "/3 Adım</color>";
+                    ? "\n<b>Bahis Sitesi:</b> <color=#33FF66>Aktif (+" + (int)bahisPasifGelirMiktari + " TL)</color>"
+                    : "\n<b>Bahis Görevi:</b> <color=#FFB000>" + adimSayisi + "/3 Adım</color>";
             }
             else if (kacakBahisCoktu)
             {
-                ekipmanStr += "\n<b>Bahis Sitesi:</b> <color=#FF5555>Çöktü (Kapalı)</color>";
+                ekipmanStr += "\n<b>Bahis Sitesi:</b> <color=#FF4D4D>Çöktü (Kapalı)</color>";
             }
 
             ekipmanDurumText.text = ekipmanStr;
@@ -1558,11 +1558,11 @@ public partial class OyunYoneticisi : MonoBehaviour
                 if (isimsizSantajBasladi && !isimsizSantajOdendi)
                 {
                     int kalanGun = Mathf.Max(0, santajSonGun - suankiGun);
-                    gunSayaciText.text = "<b>GÜN " + suankiGun + "</b>  <color=#FF6666>| Şantaj: " + kalanGun + " Gün</color>";
+                    gunSayaciText.text = "<b>GÜN " + suankiGun + "</b>  <color=#FF4D4D>| Şantaj: " + kalanGun + " Gün</color>";
                 }
                 else
                 {
-                    gunSayaciText.text = "<b>GÜN " + suankiGun + "</b>  <color=#00FFAA>(" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
+                    gunSayaciText.text = "<b>GÜN " + suankiGun + "</b>  <color=#33FF66>(" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
                 }
             }
         }
@@ -1679,17 +1679,17 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (!string.IsNullOrEmpty(ileriBaslik))
                 diyalogText.text = ileriBaslik;
             else if (yedinciSeviyeAktif)
-                diyalogText.text = "<b><color=#FFD700>* 7. SEVİYE - GÜN " + suankiGun + " (" + CaylakKisaAdi() + ") *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden ekip operasyonlarına devam et.";
+                diyalogText.text = "<b><color=#FFB000>* 7. SEVİYE - GÜN " + suankiGun + " (" + CaylakKisaAdi() + ") *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden ekip operasyonlarına devam et.";
             else if (altinciSeviyeAktif)
-                diyalogText.text = "<b><color=#00FFAA>* 6. SEVİYE - GÜN " + suankiGun + " *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçerek devam et.";
+                diyalogText.text = "<b><color=#33FF66>* 6. SEVİYE - GÜN " + suankiGun + " *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçerek devam et.";
             else if (besinciSeviyeAktif)
-                diyalogText.text = "<b><color=#FFD700>* 5. SEVİYE - GÜN " + suankiGun + " *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçerek devam et.";
+                diyalogText.text = "<b><color=#FFB000>* 5. SEVİYE - GÜN " + suankiGun + " *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçerek devam et.";
             else if (dorduncuSeviyeAktif)
-                diyalogText.text = "<b><color=#00FFAA>* 4. SEVİYE - GÜN " + suankiGun + " *</color></b>\nSağdaki <b>Yatırım Fonu</b> butonundan ilerle veya <b>[+ Hat 1/2/3]</b> ile hedef seç.";
+                diyalogText.text = "<b><color=#33FF66>* 4. SEVİYE - GÜN " + suankiGun + " *</color></b>\nSağdaki <b>Yatırım Fonu</b> butonundan ilerle veya <b>[+ Hat 1/2/3]</b> ile hedef seç.";
             else if (ucuncuSeviyeAktif)
-                diyalogText.text = "<b><color=#FFD700>* 3. SEVİYE - GÜN " + suankiGun + " *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçerek devam et.";
+                diyalogText.text = "<b><color=#FFB000>* 3. SEVİYE - GÜN " + suankiGun + " *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçerek devam et.";
             else
-                diyalogText.text = "<b><color=#FFD700>* KURBAN LİSTESİ (" + tamamlananKurbanListesiSayisi + "/" + TOPLAM_KURBAN_LISTESI_HEDEFI + ") *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seç.";
+                diyalogText.text = "<b><color=#FFB000>* KURBAN LİSTESİ (" + tamamlananKurbanListesiSayisi + "/" + TOPLAM_KURBAN_LISTESI_HEDEFI + ") *</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seç.";
         }
     }
 
@@ -1787,10 +1787,10 @@ public partial class OyunYoneticisi : MonoBehaviour
             string bildirim = !string.IsNullOrEmpty(sonGelistirmeBildirimi) ? sonGelistirmeBildirimi + "\n" : "";
             sonGelistirmeBildirimi = "";
             diyalogText.text = bildirim +
-                "<b><color=#FFD700>* 2. SEVİYE: ÇOKLU HEDEF & YORGUNLUK SİSTEMİ AÇILDI! *</color></b>\n\n" +
+                "<b><color=#FFB000>* 2. SEVİYE: ÇOKLU HEDEF & YORGUNLUK SİSTEMİ AÇILDI! *</color></b>\n\n" +
                 "Artık tek tek değil, <b>aynı anda birden fazla kişiyi (Hat 1, Hat 2, Hat 3)</b> idare edebilirsin!\n" +
                 "• Karakterinin enerjisi aynı anda <b>en fazla 3 kişiyi (%100 Yorgunluk)</b> yürütebilir.\n" +
-                "• Yukarıdaki <b>[+ Hat 1/2/3]</b> sekmelerine veya sağ alttaki <b><color=#00FFAA>Envanter</color></b> butonuna tıklayarak listeden aynı anda 3 kişiye kadar hedef ekle!";
+                "• Yukarıdaki <b>[+ Hat 1/2/3]</b> sekmelerine veya sağ alttaki <b><color=#33FF66>Envanter</color></b> butonuna tıklayarak listeden aynı anda 3 kişiye kadar hedef ekle!";
         }
         UIGuncelle(true);
     }
@@ -1884,7 +1884,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 seviyeGecisText = seviyeGecisPaneli.GetComponentInChildren<TMP_Text>();
 
             if (seviyeGecisText != null)
-                seviyeGecisText.text = "<b>GÜN " + bitenGun + " BİTTİ</b>\n<size=26><color=#00FFAA>GÜN " + yeniGun + " BAŞLIYOR...</color></size>";
+                seviyeGecisText.text = "<b>GÜN " + bitenGun + " BİTTİ</b>\n<size=26><color=#33FF66>GÜN " + yeniGun + " BAŞLIYOR...</color></size>";
 
             if (seviyeGecisCanvasGroup != null)
             {
@@ -2026,18 +2026,18 @@ public partial class OyunYoneticisi : MonoBehaviour
     {
         if (onuncuSeviyeAktif)
         {
-            return "<b><color=#FF5555>* 10. SEVİYE (FİNAL) - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) | Final İlerlemesi: " + onuncuSeviyeTamamlananKurban + "/15 *</color></b>\n" +
-                   "<b>Mevcut Saygınlık:</b> <color=#00FFAA>%" + (int)sayginlik + "</color> (Finalde tutuksuz yargılanma eşiği: <b>%80</b>)\n\n" +
+            return "<b><color=#FF4D4D>* 10. SEVİYE (FİNAL) - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) | Final İlerlemesi: " + onuncuSeviyeTamamlananKurban + "/15 *</color></b>\n" +
+                   "<b>Mevcut Saygınlık:</b> <color=#33FF66>%" + (int)sayginlik + "</color> (Finalde tutuksuz yargılanma eşiği: <b>%80</b>)\n\n" +
                    "• Yukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden operasyonlara devam et.";
         }
         if (dokuzuncuSeviyeAktif)
         {
-            return "<b><color=#00FFFF>* 9. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) | Saygınlık: %" + (int)sayginlik + " (TV Daveti: >%90) *</color></b>\n\n" +
+            return "<b><color=#33E0E0>* 9. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) | Saygınlık: %" + (int)sayginlik + " (TV Daveti: >%90) *</color></b>\n\n" +
                    "• Yukarıdaki <b>[+ Hat 1/2/3]</b> barından kurban dolandır ve <b>Bağış</b> yaparak saygınlığını %90'ın üzerine çıkar!";
         }
         if (sekizinciSeviyeAktif)
         {
-            return "<b><color=#CC88FF>* 8. SEVİYE (PONZİ) - GÜN " + suankiGun + " *</color></b>\n\n" +
+            return "<b><color=#FFB000>* 8. SEVİYE (PONZİ) - GÜN " + suankiGun + " *</color></b>\n\n" +
                    "• Sağdaki <b>Ponzi Sistemi</b> butonundan yatırımcı görüşmelerine devam et (Hedef: <b>" + ((int)ponziHedefPara).ToString("N0") + " TL</b>).";
         }
         return null;
@@ -2158,15 +2158,15 @@ public partial class OyunYoneticisi : MonoBehaviour
                 else if (yedinciSeviyeAktif)
                 {
                     diyalogText.text = bildirim +
-                        "<b><color=#FFD700>* 7. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
-                        "<b>Aktif Çaylak Senaryosu:</b> <color=#00FFAA>" + CaylakKisaAdi() + "</color>\n\n" +
+                        "<b><color=#FFB000>* 7. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
+                        "<b>Aktif Çaylak Senaryosu:</b> <color=#33FF66>" + CaylakKisaAdi() + "</color>\n\n" +
                         "• Yukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden ekip operasyonlarına devam et.\n" +
                         "• Seçtiğin çaylağın avantaj ve dezavantajlarına göre riskini, gelirini ve Defne ile ilişkini dengede tut!";
                 }
                 else if (altinciSeviyeAktif)
                 {
                     diyalogText.text = bildirim +
-                        "<b><color=#00FFAA>* 6. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
+                        "<b><color=#33FF66>* 6. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
                         "İsimsiz şantaj dosyasını imha ettin ve 5. Seviyeyi geride bıraktın!\n\n" +
                         "• Yukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden operasyonlara devam et.\n" +
                         "• Defne'nin <b>Mutluluk</b> ve <b>Şüphe</b> barlarını da düzenli kontrol etmeyi unutma!";
@@ -2174,10 +2174,10 @@ public partial class OyunYoneticisi : MonoBehaviour
                 else if (besinciSeviyeAktif)
                 {
                     string durumSatiri = besinciSeviyeToparlanmaTamamlandi
-                        ? "<color=#00FF88><b>[TOPARLANMA TAMAMLANDI +]</b> Risk barını %30'a düşürerek durumu kontrol altına aldın!</color>"
-                        : "<color=#FF6666><b>[EMNİYET DENETİMİ YÜKSEK]</b> Hedef: Risk barını %30'a düşür! (Şu an: %" + (int)riskSeviyesi + " | Mutluluk: %" + (int)mutluluk + ")</color>";
+                        ? "<color=#33FF66><b>[TOPARLANMA TAMAMLANDI +]</b> Risk barını %30'a düşürerek durumu kontrol altına aldın!</color>"
+                        : "<color=#FF4D4D><b>[EMNİYET DENETİMİ YÜKSEK]</b> Hedef: Risk barını %30'a düşür! (Şu an: %" + (int)riskSeviyesi + " | Mutluluk: %" + (int)mutluluk + ")</color>";
                     diyalogText.text = bildirim +
-                        "<b><color=#FFD700>* 5. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
+                        "<b><color=#FFB000>* 5. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
                         durumSatiri + "\n\n" +
                         "• Artan denetimler yüzünden <b>Bağış (30.000 TL)</b> ve <b>Rüşvet (50.000 TL)</b> maliyetleri yükseldi.\n" +
                         "• Risk barını <b>%30'a düşürene kadar</b> yukarıdaki <b>[+ Hat 1/2/3]</b> veya <b>Envanter -> Kurban Listesi</b>'nden dikkatli ve ince ayarla dolandırıcılığa devam et!";
@@ -2185,17 +2185,17 @@ public partial class OyunYoneticisi : MonoBehaviour
                 else if (dorduncuSeviyeAktif)
                 {
                     diyalogText.text = bildirim +
-                        "<b><color=#00FFAA>* 4. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
-                        "<b>Ersan Seçil Yatırım Fonu Görevi:</b> <color=#FFD700>" + yatirimFonuAdimIndex + "/10 Adım Tamamlandı (Yatırılan: " + (int)fonaYatirilanToplamPara + " TL)</color>\n\n" +
-                        "• Sağdaki <b><color=#00FFAA>Yatırım Fonu (Ersan Seçil)</color></b> butonundan 10 adımlı fona düzenli para yatır!\n" +
+                        "<b><color=#33FF66>* 4. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
+                        "<b>Ersan Seçil Yatırım Fonu Görevi:</b> <color=#FFB000>" + yatirimFonuAdimIndex + "/10 Adım Tamamlandı (Yatırılan: " + (int)fonaYatirilanToplamPara + " TL)</color>\n\n" +
+                        "• Sağdaki <b><color=#33FF66>Yatırım Fonu (Ersan Seçil)</color></b> butonundan 10 adımlı fona düzenli para yatır!\n" +
                         "• Para biriktirmek için yukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedefleri dolandırmaya devam et.";
                 }
                 else
                 {
                     int kalanGun = Mathf.Max(0, 4 - (suankiGun - sonMafyaGorusmeGunu));
                     diyalogText.text = bildirim +
-                        "<b><color=#FFD700>* 3. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
-                        "<b>Bahaddin Uman Sonraki Görüşme:</b> <color=#FF7777>" + kalanGun + " Gün Kaldı</color> | <b>4. Seviye Eşiği:</b> <color=#00FF88>" + (int)para + " / 1.500.000 TL</color>\n\n" +
+                        "<b><color=#FFB000>* 3. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) *</color></b>\n" +
+                        "<b>Bahaddin Uman Sonraki Görüşme:</b> <color=#FF4D4D>" + kalanGun + " Gün Kaldı</color> | <b>4. Seviye Eşiği:</b> <color=#33FF66>" + (int)para + " / 1.500.000 TL</color>\n\n" +
                         "• Yukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçip kurbanlar arasında serbestçe geçiş yap!\n" +
                         "• Hedef seçtiğinde sol üstteki <b>[Kurban Fotoğrafı]</b> butonuna tıklayarak detaylı dosyasını inceleyebilirsin.";
                 }
@@ -2285,23 +2285,23 @@ public partial class OyunYoneticisi : MonoBehaviour
                 if (kurbanListesiModuAktif)
                 {
                     diyalogText.text = bildirim +
-                        "<b><color=#FFD700>* KURBAN LİSTESİ (" + tamamlananKurbanListesiSayisi + "/" + TOPLAM_KURBAN_LISTESI_HEDEFI + " Kurban Tamamlandı) *</color></b>\n" +
+                        "<b><color=#FFB000>* KURBAN LİSTESİ (" + tamamlananKurbanListesiSayisi + "/" + TOPLAM_KURBAN_LISTESI_HEDEFI + " Kurban Tamamlandı) *</color></b>\n" +
                         "<b>Aktif Yorgunluk:</b> %" + (int)yorgunluk + " (Kapasite: " + AktifSlotSayisi() + "/3 Kişi)\n\n" +
                         "• Her dolandırılan kurbanın yerine listede <b>1 defa yeni bir kurban</b> gelir. Toplam <b>20 kurban</b> tamamlandığında <b>3. Seviye</b> açılır!\n" +
-                        "• Yukarıdaki <b>[+ Hat 1/2/3]</b> butonlarına veya sağ alttaki <b><color=#00FFAA>Envanter -> Kurban Listesi</color></b> butonuna tıklayarak hedef seç!";
+                        "• Yukarıdaki <b>[+ Hat 1/2/3]</b> butonlarına veya sağ alttaki <b><color=#33FF66>Envanter -> Kurban Listesi</color></b> butonuna tıklayarak hedef seç!";
                 }
                 else if (ikinciSeviyeAktif)
                 {
                     diyalogText.text = bildirim +
-                        "<b><color=#FFD700>* 2. SEVİYE: ÇOKLU HAT YÖNETİMİ (" + TamamlananKolayKurbanSayisi() + "/10 Tamamlandı) *</color></b>\n" +
+                        "<b><color=#FFB000>* 2. SEVİYE: ÇOKLU HAT YÖNETİMİ (" + TamamlananKolayKurbanSayisi() + "/10 Tamamlandı) *</color></b>\n" +
                         "<b>Aktif Yorgunluk:</b> %" + (int)yorgunluk + " (Kapasite: " + AktifSlotSayisi() + "/3 Kişi)\n\n" +
-                        "Yukarıdaki <b>[+ Hat 1/2/3]</b> butonlarına veya sağ alttaki <b><color=#00FFAA>Envanter</color></b> butonuna tıklayarak aynı anda 3 kişiye kadar hedef seç!";
+                        "Yukarıdaki <b>[+ Hat 1/2/3]</b> butonlarına veya sağ alttaki <b><color=#33FF66>Envanter</color></b> butonuna tıklayarak aynı anda 3 kişiye kadar hedef seç!";
                 }
                 else
                 {
                     diyalogText.text = bildirim +
-                        "<b><color=#00FFFF>* HEDEF SEÇİMİ BEKLENİYOR (" + TamamlananKolayKurbanSayisi() + "/10) *</color></b>\n\n" +
-                        "Sağ alttaki <b><color=#00FFAA>Envanter</color></b> butonuna tıkla ve <b>10 Kişilik Listeden</b> istediğin herhangi bir hedefi seç!";
+                        "<b><color=#33E0E0>* HEDEF SEÇİMİ BEKLENİYOR (" + TamamlananKolayKurbanSayisi() + "/10) *</color></b>\n\n" +
+                        "Sağ alttaki <b><color=#33FF66>Envanter</color></b> butonuna tıkla ve <b>10 Kişilik Listeden</b> istediğin herhangi bir hedefi seç!";
                 }
             }
             UIGuncelle(true);
@@ -2339,8 +2339,8 @@ public partial class OyunYoneticisi : MonoBehaviour
 
             if (diyalogText != null)
             {
-                string hedefAnalizi = "<b><color=#FFD700>HEDEF ANALİZİ:</color></b> " + suankiKurban.hikayeNotu +
-                                      "\n\n<b><color=#FFFFFF>" + suankiKurban.kurbanTanimi + ":</color></b> " +
+                string hedefAnalizi = "<b><color=#FFB000>HEDEF ANALİZİ:</color></b> " + suankiKurban.hikayeNotu +
+                                      "\n\n<b><color=#33FF66>" + suankiKurban.kurbanTanimi + ":</color></b> " +
                                       "\n<i>\"" + suankiKurban.baslangicCumlesi + "\"</i>";
 
                 if (!string.IsNullOrEmpty(sonGelistirmeBildirimi))
@@ -2382,9 +2382,9 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         if (diyalogText != null)
         {
-            string kilitAcildi = "<color=#00FFAA><b>[YENİ ÖZELLİK AÇILDI]</b> VPN artık Markette satın alınabilir!</color>\n\n";
-            string hedefAnalizi = "<b><color=#FFD700>SEÇİLEN HEDEF ANALİZİ:</color></b> " + suankiKurban.hikayeNotu +
-                                  "\n\n<b><color=#FFFFFF>" + suankiKurban.kurbanTanimi + ":</color></b> " +
+            string kilitAcildi = "<color=#33FF66><b>[YENİ ÖZELLİK AÇILDI]</b> VPN artık Markette satın alınabilir!</color>\n\n";
+            string hedefAnalizi = "<b><color=#FFB000>SEÇİLEN HEDEF ANALİZİ:</color></b> " + suankiKurban.hikayeNotu +
+                                  "\n\n<b><color=#33FF66>" + suankiKurban.kurbanTanimi + ":</color></b> " +
                                   "\n<i>\"" + suankiKurban.baslangicCumlesi + "\"</i>";
 
             diyalogText.text = kilitAcildi + hedefAnalizi;
@@ -2417,9 +2417,9 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         if (diyalogText != null)
         {
-            diyalogText.text = "<b><color=#00FFAA>[6. HEDEF - ÇOK AŞAMALI OPERASYON]</color></b>\n" +
-                               "<b><color=#FFD700>AŞAMA 1/3 (İlk Temas):</color></b> " + altinciKurban.hikayeNotu + "\n\n" +
-                               "<b><color=#FFFFFF>" + altinciKurban.kurbanTanimi + ":</color></b>\n" +
+            diyalogText.text = "<b><color=#33FF66>[6. HEDEF - ÇOK AŞAMALI OPERASYON]</color></b>\n" +
+                               "<b><color=#FFB000>AŞAMA 1/3 (İlk Temas):</color></b> " + altinciKurban.hikayeNotu + "\n\n" +
+                               "<b><color=#33FF66>" + altinciKurban.kurbanTanimi + ":</color></b>\n" +
                                "<i>\"" + asama0.kurbanCumlesi + "\"</i>";
         }
 
@@ -2558,8 +2558,8 @@ public partial class OyunYoneticisi : MonoBehaviour
                 if (diyalogText != null)
                 {
                     diyalogText.text = "<b>" + altinciKurban.kurbanTanimi + ":</b> \"" + asama.basariliTepki + "\"\n\n" +
-                                       "<color=#00FF88><b>[+ AŞAMA " + cokAdimliAsamaIndex + "/3 BAŞARILI!]</b></color>\n\n" +
-                                       "<b><color=#FFD700>AŞAMA " + (cokAdimliAsamaIndex + 1) + "/3:</color></b>\n" +
+                                       "<color=#33FF66><b>[+ AŞAMA " + cokAdimliAsamaIndex + "/3 BAŞARILI!]</b></color>\n\n" +
+                                       "<b><color=#FFB000>AŞAMA " + (cokAdimliAsamaIndex + 1) + "/3:</color></b>\n" +
                                        "<b>" + altinciKurban.kurbanTanimi + ":</b> <i>\"" + sonrakiAsama.kurbanCumlesi + "\"</i>";
                 }
 
@@ -2574,7 +2574,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 if (diyalogText != null)
                 {
                     diyalogText.text = "<b>" + altinciKurban.kurbanTanimi + ":</b> \"" + asama.basariliTepki + "\"\n\n" +
-                                       "<color=#00FF00><b>* 3 AŞAMA DA BAŞARILI! SERVET BEY TAMAMEN İKNA OLDU *</b></color>\n" +
+                                       "<color=#33FF66><b>* 3 AŞAMA DA BAŞARILI! SERVET BEY TAMAMEN İKNA OLDU *</b></color>\n" +
                                        "<i>Hedefin güvenini kazandın. Şimdi aktarılacak emanet fonu tutarını belirle!</i>";
                 }
 
@@ -2593,7 +2593,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (diyalogText != null)
             {
                 diyalogText.text = "<b>" + altinciKurban.kurbanTanimi + ":</b> \"" + asama.basarisizTepki + "\"\n\n" +
-                                   "<color=#FF6666><b>[HATA! YANLIŞ CEVAP - SERVET BEY ŞÜPHELENDİ VE TELEFONU KAPATTI!]</b></color>";
+                                   "<color=#FF4D4D><b>[HATA! YANLIŞ CEVAP - SERVET BEY ŞÜPHELENDİ VE TELEFONU KAPATTI!]</b></color>";
             }
 
             if (devamEtButonu != null) devamEtButonu.SetActive(true);
@@ -2869,14 +2869,14 @@ public partial class OyunYoneticisi : MonoBehaviour
                 float oyuncuPayi = istenenMiktar * oyuncuOrani;
                 float mafyaPayi = istenenMiktar - oyuncuPayi;
                 netEklenecekGelir = oyuncuPayi;
-                mafyaPayNotu = "\n<color=#FF7777><b>[BAHADDİN UMAN PAYI (%" + (100 - mafyaPazarlikYuzdesi) + ")]: -" + (int)mafyaPayi + " TL | SİZİN PAYINIZ (%" + mafyaPazarlikYuzdesi + "): +" + (int)oyuncuPayi + " TL</b></color>";
+                mafyaPayNotu = "\n<color=#FF4D4D><b>[BAHADDİN UMAN PAYI (%" + (100 - mafyaPazarlikYuzdesi) + ")]: -" + (int)mafyaPayi + " TL | SİZİN PAYINIZ (%" + mafyaPazarlikYuzdesi + "): +" + (int)oyuncuPayi + " TL</b></color>";
                 if (istenenMiktar < mafyaHedefTutar)
                 {
-                    mafyaPayNotu += "\n<color=#FFAA00><i>(Söz verdiğin " + (int)mafyaHedefTutar + " TL'nin altında kaldın, Bahaddin Uman bu seferlik göz yumdu!)</i></color>";
+                    mafyaPayNotu += "\n<color=#FFB000><i>(Söz verdiğin " + (int)mafyaHedefTutar + " TL'nin altında kaldın, Bahaddin Uman bu seferlik göz yumdu!)</i></color>";
                 }
                 else
                 {
-                    mafyaPayNotu += "\n<color=#00FF88><i>(Bahaddin Uman'a verdiğin " + (int)mafyaHedefTutar + " TL sözünü fazlasıyla tuttun!)</i></color>";
+                    mafyaPayNotu += "\n<color=#33FF66><i>(Bahaddin Uman'a verdiğin " + (int)mafyaHedefTutar + " TL sözünü fazlasıyla tuttun!)</i></color>";
                 }
             }
 
@@ -2887,7 +2887,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (kacakBahisSitesiKuruldu && !kacakBahisCoktu)
             {
                 para += bahisPasifGelirMiktari;
-                pasifGelirNotu = "\n<color=#00FFAA><b>* [KAÇAK BAHİS SİTESİ PASİF GELİRİ]: + " + (int)bahisPasifGelirMiktari + " TL EKSTRA KASAYA EKLENDİ! *</b></color>";
+                pasifGelirNotu = "\n<color=#33FF66><b>* [KAÇAK BAHİS SİTESİ PASİF GELİRİ]: + " + (int)bahisPasifGelirMiktari + " TL EKSTRA KASAYA EKLENDİ! *</b></color>";
                 UIGuncelle(true);
             }
 
@@ -2901,12 +2901,12 @@ public partial class OyunYoneticisi : MonoBehaviour
                     ? netEklenecekGelir * (1f - komisyonOrani)
                     : netEklenecekGelir;
                 string komisyonNotu = (gizemliAdamAnlasmasiYapildi && !(ucuncuSeviyeAktif && mafyaGoreviAktif))
-                    ? "\n<color=#FFD700><i>(Gizemli Adam %20 Komisyonu: -" + (int)(netEklenecekGelir * komisyonOrani) + " TL)</i></color>"
+                    ? "\n<color=#FFB000><i>(Gizemli Adam %20 Komisyonu: -" + (int)(netEklenecekGelir * komisyonOrani) + " TL)</i></color>"
                     : "";
 
                 diyalogText.text = "<b>" + suankiKurban.kurbanTanimi + ":</b> \"" + kurbanCevap + "\"\n\n" +
                                    "<b>SİZ:</b> " + operasyonMesaji + "\n\n" +
-                                   "<color=#00FF00><b>+ " + (int)netKazanilan + " TL KASAYA EKLENDİ!</b></color>" + komisyonNotu + mafyaPayNotu + pasifGelirNotu;
+                                   "<color=#33FF66><b>+ " + (int)netKazanilan + " TL KASAYA EKLENDİ!</b></color>" + komisyonNotu + mafyaPayNotu + pasifGelirNotu;
             }
         }
         else
@@ -2920,7 +2920,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 diyalogText.text = "<b>" + suankiKurban.kurbanTanimi + ":</b> \"Bu kadar parayı bir anda veremem, siz beni mi dolandırmaya çalışıyorsunuz?! Kapatıyorum!\"\n\n" +
                                    "<b>SİZ:</b> " + operasyonMesaji + "\n\n" +
-                                   "<color=#FF6666><b>KURBAN ŞÜPHELENDİ! PARA ALINAMADI, RİSK ARTTI!</b></color>";
+                                   "<color=#FF4D4D><b>KURBAN ŞÜPHELENDİ! PARA ALINAMADI, RİSK ARTTI!</b></color>";
             }
 
             if (riskSeviyesi > 50f)
@@ -2995,7 +2995,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     KurbanVerisi yeniKurban = BenzersizYeniKurbanUret();
                     kolayKurbanlar[bitenIdx] = yeniKurban;
                     kolayKurbanTamamlandi[bitenIdx] = false;
-                    sonGelistirmeBildirimi += "<color=#00FFAA><b>[KURBAN LİSTESİ GÜNCELLENDİ]</b> " + (bitenIdx + 1) + ". sıraya yeni kurban eklendi: <b>" + yeniKurban.kurbanTanimi + "</b></color>\n";
+                    sonGelistirmeBildirimi += "<color=#33FF66><b>[KURBAN LİSTESİ GÜNCELLENDİ]</b> " + (bitenIdx + 1) + ". sıraya yeni kurban eklendi: <b>" + yeniKurban.kurbanTanimi + "</b></color>\n";
                 }
                 else if (kurbanListesiModuAktif)
                 {
@@ -3008,7 +3008,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                         kurbanListesiYedekGeldi[bitenIdx] = true;
                         kolayKurbanlar[bitenIdx] = kurbanListesiYedek10[bitenIdx];
                         kolayKurbanTamamlandi[bitenIdx] = false;
-                        sonGelistirmeBildirimi += "<color=#00FFAA><b>[KURBAN LİSTESİ GÜNCELLENDİ (" + tamamlananKurbanListesiSayisi + "/20)]</b> " + (bitenIdx + 1) + ". sıradaki kurbanın yerine yeni hedef eklendi: <b>" + kolayKurbanlar[bitenIdx].kurbanTanimi + "</b></color>\n";
+                        sonGelistirmeBildirimi += "<color=#33FF66><b>[KURBAN LİSTESİ GÜNCELLENDİ (" + tamamlananKurbanListesiSayisi + "/20)]</b> " + (bitenIdx + 1) + ". sıradaki kurbanın yerine yeni hedef eklendi: <b>" + kolayKurbanlar[bitenIdx].kurbanTanimi + "</b></color>\n";
                     }
                     else
                     {
@@ -3098,11 +3098,11 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 vpnKalanKurban = 0;
                 vpnAlindi = false;
-                bildirim += "<color=#FF5555><b>[UYARI]</b> VPN süresi doldu (3 kurban tamamlandı)! Yeni VPN almanız gerekiyor.</color>\n";
+                bildirim += "<color=#FF4D4D><b>[UYARI]</b> VPN süresi doldu (3 kurban tamamlandı)! Yeni VPN almanız gerekiyor.</color>\n";
             }
             else
             {
-                bildirim += "<color=#00FFFF><b>[BİLGİ]</b> VPN Kalan Hak: " + vpnKalanKurban + "/3</color>\n";
+                bildirim += "<color=#33E0E0><b>[BİLGİ]</b> VPN Kalan Hak: " + vpnKalanKurban + "/3</color>\n";
             }
         }
 
@@ -3113,11 +3113,11 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 sesDegistiriciKalanKurban = 0;
                 sesDegistiriciAlindi = false;
-                bildirim += "<color=#FF5555><b>[UYARI]</b> Ses Değiştirici süresi doldu (3 kurban tamamlandı)! Yenisini almanız gerekiyor.</color>\n";
+                bildirim += "<color=#FF4D4D><b>[UYARI]</b> Ses Değiştirici süresi doldu (3 kurban tamamlandı)! Yenisini almanız gerekiyor.</color>\n";
             }
             else
             {
-                bildirim += "<color=#FFD700><b>[BİLGİ]</b> Ses Değiştirici Kalan Hak: " + sesDegistiriciKalanKurban + "/3</color>\n";
+                bildirim += "<color=#FFB000><b>[BİLGİ]</b> Ses Değiştirici Kalan Hak: " + sesDegistiriciKalanKurban + "/3</color>\n";
             }
         }
 
@@ -3161,7 +3161,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             else if (secilenCaylakIndex == 3 && Random.Range(0f, 100f) < 18f)
             {
                 finalRisk += 12f; // Emre (Hızlı): %18 ihtimalle acemi hatası -> +12 ekstra risk!
-                sonGelistirmeBildirimi += "<color=#FFAA00><b>[EMRE ACEMİ HATASI]</b> Emre operasyonda küçük bir iz bıraktı (+12 Risk)!</color>\n";
+                sonGelistirmeBildirimi += "<color=#FFB000><b>[EMRE ACEMİ HATASI]</b> Emre operasyonda küçük bir iz bıraktı (+12 Risk)!</color>\n";
             }
         }
         SayginlikRiskEtkisiUygula(ref finalRisk);
@@ -3245,9 +3245,9 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         if (diyalogText != null)
         {
-            string duyuru = "<color=#00FFFF><b>* YENİ ÖZELLİK: ENVANTER ÖZELLİĞİ AÇILDI! *</b></color>\n" +
-                            "<color=#00FFAA><b>[ANLAŞMA SAĞLANDI!]</b></color> 10 kişilik hedef listesi Envanterine eklendi (Kazancın %20'si komisyona gider).\n" +
-                            "<color=#FFD700><b>* LÜKS MARKET AÇILDI! Marketten Ev ve Araba satın alabilirsin! *</b></color>\n\n";
+            string duyuru = "<color=#33E0E0><b>* YENİ ÖZELLİK: ENVANTER ÖZELLİĞİ AÇILDI! *</b></color>\n" +
+                            "<color=#33FF66><b>[ANLAŞMA SAĞLANDI!]</b></color> 10 kişilik hedef listesi Envanterine eklendi (Kazancın %20'si komisyona gider).\n" +
+                            "<color=#FFB000><b>* LÜKS MARKET AÇILDI! Marketten Ev ve Araba satın alabilirsin! *</b></color>\n\n";
             diyalogText.text = duyuru + diyalogText.text;
         }
     }
@@ -3430,8 +3430,8 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             vurduranTezcanAciklamaText.text =
                 "Son 5 hedefi de bitirdikten sonra kapın sertçe çalındı!\n" +
-                "Karşında şehrin namlı eşkiyası <b><color=#FF5555>Vurduran Tezcan</color></b> ve adamları duruyor:\n\n" +
-                "<i>\"Şehirde büyük vurgun yapmışsın, kuşlar bize her şeyi ötüyor! Seni rahat bırakmamız için şu an elinde olan paranın yarısını (<b><color=#FFD700>" + yarisi + " TL</color></b>) hemen masaya koyacaksın!\"</i>";
+                "Karşında şehrin namlı eşkiyası <b><color=#FF4D4D>Vurduran Tezcan</color></b> ve adamları duruyor:\n\n" +
+                "<i>\"Şehirde büyük vurgun yapmışsın, kuşlar bize her şeyi ötüyor! Seni rahat bırakmamız için şu an elinde olan paranın yarısını (<b><color=#FFB000>" + yarisi + " TL</color></b>) hemen masaya koyacaksın!\"</i>";
         }
 
         if (vurduranTezcanPaneli != null)
@@ -3461,11 +3461,11 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (diyalogText != null)
         {
             diyalogText.text =
-                "<b><color=#00FF88>[VURDURAN TEZCAN İLE ANLAŞILDI - KALDIĞIN YERDEN DEVAM EDİYORSUN!]</color></b>\n" +
+                "<b><color=#33FF66>[VURDURAN TEZCAN İLE ANLAŞILDI - KALDIĞIN YERDEN DEVAM EDİYORSUN!]</color></b>\n" +
                 "Eldeki paranın yarısını (<b>-" + (int)kesilenMiktar + " TL</b>) Vurduran Tezcan'a verdin. Tezcan seni rahat bıraktı!\n\n" +
-                "<b><color=#00FFFF>* YENİ KURBAN LİSTESİ HAZIRLANDI (0/20 Kurban) *</color></b>\n" +
+                "<b><color=#33E0E0>* YENİ KURBAN LİSTESİ HAZIRLANDI (0/20 Kurban) *</color></b>\n" +
                 "• Gizemli adamın verdiği liste bittiği için Envanterdeki listenin adı artık <b>Kurban Listesi</b> oldu! Her biten kurbanın yerine 1 defa yenisi gelir (Toplam 20 kurban sonunda <b>3. Seviye</b> açılır).\n" +
-                "• Sağdaki <b><color=#FF88FF>Kaçak Bahis Sitesi</color></b> butonundan siteni kurup <b>+5.000 TL pasif gelir</b> kazanabilirsin!";
+                "• Sağdaki <b><color=#FFB000>Kaçak Bahis Sitesi</color></b> butonundan siteni kurup <b>+5.000 TL pasif gelir</b> kazanabilirsin!";
         }
         UIGuncelle(true);
     }
@@ -3489,11 +3489,11 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (diyalogText != null)
         {
             diyalogText.text =
-                "<b><color=#FF6666>[VURDURAN TEZCAN'IN ADAMLARI SENİ DARP ETTİ VE TÜM PARANI ALDI!]</color></b>\n" +
+                "<b><color=#FF4D4D>[VURDURAN TEZCAN'IN ADAMLARI SENİ DARP ETTİ VE TÜM PARANI ALDI!]</color></b>\n" +
                 "Teklifi reddettiğin için Tezcan'ın adamları seni darp etti ve kasandaki tüm paran sıfırlandı (<b>0 TL</b>)!\n\n" +
-                "<b><color=#00FFFF>* YENİ KURBAN LİSTESİ HAZIRLANDI (0/20 Kurban) *</color></b>\n" +
+                "<b><color=#33E0E0>* YENİ KURBAN LİSTESİ HAZIRLANDI (0/20 Kurban) *</color></b>\n" +
                 "• Gizemli adamın listesi bittiği için Envanterdeki listenin adı artık <b>Kurban Listesi</b> oldu! Her biten kurbanın yerine 1 defa yenisi gelir (Toplam 20 kurban sonunda <b>3. Seviye</b> açılır).\n" +
-                "• Sağdaki <b><color=#FF88FF>Kaçak Bahis Sitesi</color></b> butonundan siteni kurup <b>+5.000 TL pasif gelir</b> elde etmek için <b>[+ Hat 1/2/3]</b> veya <b>Envanter</b>'den hedef seç!";
+                "• Sağdaki <b><color=#FFB000>Kaçak Bahis Sitesi</color></b> butonundan siteni kurup <b>+5.000 TL pasif gelir</b> elde etmek için <b>[+ Hat 1/2/3]</b> veya <b>Envanter</b>'den hedef seç!";
         }
         UIGuncelle(true);
     }
@@ -3767,15 +3767,15 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (kacakBahisSitesiKuruldu)
             {
                 kacakBahisDurumText.text =
-                    "<b><color=#00FF88>* TEBRİKLER! KAÇAK BAHİS SİTESİ AKTİF VE ÇALIŞIYOR! *</color></b>\n" +
-                    "Mevcut Kasan: <b><color=#FFD700>" + (int)para + " TL</color></b> | Pasif Gelir: <b><color=#00FFAA>Her Dolandırıcılık İşleminde +" + (int)bahisPasifGelirMiktari + " TL</color></b>\n" +
+                    "<b><color=#33FF66>* TEBRİKLER! KAÇAK BAHİS SİTESİ AKTİF VE ÇALIŞIYOR! *</color></b>\n" +
+                    "Mevcut Kasan: <b><color=#FFB000>" + (int)para + " TL</color></b> | Pasif Gelir: <b><color=#33FF66>Her Dolandırıcılık İşleminde +" + (int)bahisPasifGelirMiktari + " TL</color></b>\n" +
                     "<i>Artık tamamladığın her hedeften sonra ekstra +" + (int)bahisPasifGelirMiktari + " TL bahis geliri otomatik olarak kasana eklenir!</i>";
             }
             else
             {
                 int tamamlananAdim = (bahisSunucuAlindi ? 1 : 0) + (bahisEkipmanAlindi ? 1 : 0) + (bahisReklamAlindi ? 1 : 0);
                 kacakBahisDurumText.text =
-                    "<b>Görev İlerlemesi: <color=#FFD700>" + tamamlananAdim + "/3 Adım Tamamlandı</color></b> | Mevcut Kasan: <b><color=#00FF88>" + (int)para + " TL</color></b>\n" +
+                    "<b>Görev İlerlemesi: <color=#FFB000>" + tamamlananAdim + "/3 Adım Tamamlandı</color></b> | Mevcut Kasan: <b><color=#33FF66>" + (int)para + " TL</color></b>\n" +
                     "Siteyi kurmak için sırasıyla <b>1. Sunucu -> 2. Ekipman -> 3. Reklam Anlaşmalarını</b> tamamla.\n" +
                     "<i>Para biriktirmek için geri dönüp hedefleri dolandırmaya devam et! Site kurulunca her işlemde <b>+" + (int)bahisPasifGelirMiktari + " TL pasif gelir</b> verir.</i>";
             }
@@ -3796,7 +3796,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 bahisSunucuBtn.interactable = true;
                 if (img1 != null) img1.color = para >= BAHIS_SUNUCU_FIYAT ? new Color(0.18f, 0.48f, 0.28f, 1f) : new Color(0.25f, 0.25f, 0.35f, 1f);
-                if (t1 != null) t1.text = "<b>ADIM 1/3: Yurt Dışı Bahis Sunucusu Satın Al (" + (int)BAHIS_SUNUCU_FIYAT + " TL)</b>" + (para < BAHIS_SUNUCU_FIYAT ? " <color=#FF7777>[Para Biriktir]</color>" : " <color=#00FFAA>[SATIN AL]</color>");
+                if (t1 != null) t1.text = "<b>ADIM 1/3: Yurt Dışı Bahis Sunucusu Satın Al (" + (int)BAHIS_SUNUCU_FIYAT + " TL)</b>" + (para < BAHIS_SUNUCU_FIYAT ? " <color=#FF4D4D>[Para Biriktir]</color>" : " <color=#33FF66>[SATIN AL]</color>");
             }
         }
 
@@ -3815,13 +3815,13 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 bahisEkipmanBtn.interactable = false;
                 if (img2 != null) img2.color = new Color(0.18f, 0.18f, 0.22f, 0.85f);
-                if (t2 != null) t2.text = "<color=#B0B8C8><b>ADIM 2/3: Bahis Altyapı Ekipmanları Al (" + (int)BAHIS_EKIPMAN_FIYAT + " TL) [Önce 1. Adımı Tamamla]</b></color>";
+                if (t2 != null) t2.text = "<color=#2E9E4F><b>ADIM 2/3: Bahis Altyapı Ekipmanları Al (" + (int)BAHIS_EKIPMAN_FIYAT + " TL) [Önce 1. Adımı Tamamla]</b></color>";
             }
             else
             {
                 bahisEkipmanBtn.interactable = true;
                 if (img2 != null) img2.color = para >= BAHIS_EKIPMAN_FIYAT ? new Color(0.18f, 0.48f, 0.28f, 1f) : new Color(0.25f, 0.25f, 0.35f, 1f);
-                if (t2 != null) t2.text = "<b>ADIM 2/3: Bahis Altyapı Ekipmanları Satın Al (" + (int)BAHIS_EKIPMAN_FIYAT + " TL)</b>" + (para < BAHIS_EKIPMAN_FIYAT ? " <color=#FF7777>[Para Biriktir]</color>" : " <color=#00FFAA>[SATIN AL]</color>");
+                if (t2 != null) t2.text = "<b>ADIM 2/3: Bahis Altyapı Ekipmanları Satın Al (" + (int)BAHIS_EKIPMAN_FIYAT + " TL)</b>" + (para < BAHIS_EKIPMAN_FIYAT ? " <color=#FF4D4D>[Para Biriktir]</color>" : " <color=#33FF66>[SATIN AL]</color>");
             }
         }
 
@@ -3840,13 +3840,13 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 bahisReklamBtn.interactable = false;
                 if (img3 != null) img3.color = new Color(0.18f, 0.18f, 0.22f, 0.85f);
-                if (t3 != null) t3.text = "<color=#B0B8C8><b>ADIM 3/3: Reklam Anlaşmalarını Tamamla (" + (int)BAHIS_REKLAM_FIYAT + " TL) [Önce 2. Adımı Tamamla]</b></color>";
+                if (t3 != null) t3.text = "<color=#2E9E4F><b>ADIM 3/3: Reklam Anlaşmalarını Tamamla (" + (int)BAHIS_REKLAM_FIYAT + " TL) [Önce 2. Adımı Tamamla]</b></color>";
             }
             else
             {
                 bahisReklamBtn.interactable = true;
                 if (img3 != null) img3.color = para >= BAHIS_REKLAM_FIYAT ? new Color(0.18f, 0.48f, 0.28f, 1f) : new Color(0.25f, 0.25f, 0.35f, 1f);
-                if (t3 != null) t3.text = "<b>ADIM 3/3: Reklam Anlaşmalarını Tamamla ve Siteyi Kur (" + (int)BAHIS_REKLAM_FIYAT + " TL)</b>" + (para < BAHIS_REKLAM_FIYAT ? " <color=#FF7777>[Para Biriktir]</color>" : " <color=#00FFAA>[TAMAMLA]</color>");
+                if (t3 != null) t3.text = "<b>ADIM 3/3: Reklam Anlaşmalarını Tamamla ve Siteyi Kur (" + (int)BAHIS_REKLAM_FIYAT + " TL)</b>" + (para < BAHIS_REKLAM_FIYAT ? " <color=#FF4D4D>[Para Biriktir]</color>" : " <color=#33FF66>[TAMAMLA]</color>");
             }
         }
     }
@@ -3865,7 +3865,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         else
         {
             if (kacakBahisDurumText != null)
-                kacakBahisDurumText.text = "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> Sunucu almak için <b>" + ((int)BAHIS_SUNUCU_FIYAT).ToString("N0") + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
+                kacakBahisDurumText.text = "<color=#FF4D4D><b>[YETERSİZ BAKİYE!]</b> Sunucu almak için <b>" + ((int)BAHIS_SUNUCU_FIYAT).ToString("N0") + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
             YetersizBakiyeUyarisiGoster(BAHIS_SUNUCU_FIYAT);
         }
     }
@@ -3884,7 +3884,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         else
         {
             if (kacakBahisDurumText != null)
-                kacakBahisDurumText.text = "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> Ekipman almak için <b>" + ((int)BAHIS_EKIPMAN_FIYAT).ToString("N0") + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
+                kacakBahisDurumText.text = "<color=#FF4D4D><b>[YETERSİZ BAKİYE!]</b> Ekipman almak için <b>" + ((int)BAHIS_EKIPMAN_FIYAT).ToString("N0") + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
             YetersizBakiyeUyarisiGoster(BAHIS_EKIPMAN_FIYAT);
         }
     }
@@ -3904,7 +3904,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         else
         {
             if (kacakBahisDurumText != null)
-                kacakBahisDurumText.text = "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> Reklam anlaşmaları için <b>" + ((int)BAHIS_REKLAM_FIYAT).ToString("N0") + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
+                kacakBahisDurumText.text = "<color=#FF4D4D><b>[YETERSİZ BAKİYE!]</b> Reklam anlaşmaları için <b>" + ((int)BAHIS_REKLAM_FIYAT).ToString("N0") + " TL</b> gerekiyor! Geri dönüp dolandırıcılık yaparak para biriktir.</color>";
             YetersizBakiyeUyarisiGoster(BAHIS_REKLAM_FIYAT);
         }
     }
@@ -3932,52 +3932,52 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (envanterIcerikText != null)
         {
             string vpnDurum = vpnAlindi
-                ? "<color=#00FF88>Aktif (" + vpnKalanKurban + "/3 Hak Kaldı)</color>"
-                : "<color=#B0B8C8>Yok (Marketten Alınabilir)</color>";
+                ? "<color=#33FF66>Aktif (" + vpnKalanKurban + "/3 Hak Kaldı)</color>"
+                : "<color=#2E9E4F>Yok (Marketten Alınabilir)</color>";
 
             string sesDurum = sesDegistiriciAlindi
-                ? "<color=#00FF88>Aktif (" + sesDegistiriciKalanKurban + "/3 Hak Kaldı)</color>"
-                : "<color=#B0B8C8>Yok (Marketten Alınabilir)</color>";
+                ? "<color=#33FF66>Aktif (" + sesDegistiriciKalanKurban + "/3 Hak Kaldı)</color>"
+                : "<color=#2E9E4F>Yok (Marketten Alınabilir)</color>";
 
             string evDurum = evAlindi
-                ? "<color=#00FF88>Kiralandı + (3 Günde 1 +%10 Mutluluk)</color>"
-                : "<color=#B0B8C8>Yok (Lüks Market: 20.000 TL | 3 Günde 1 +%10)</color>";
+                ? "<color=#33FF66>Kiralandı + (3 Günde 1 +%10 Mutluluk)</color>"
+                : "<color=#2E9E4F>Yok (Lüks Market: 20.000 TL | 3 Günde 1 +%10)</color>";
 
             string arabaDurum = arabaAlindi
-                ? "<color=#00FF88>Satın Alındı + (3 Günde 1 +%20 Mutluluk)</color>"
-                : "<color=#B0B8C8>Yok (Lüks Market: 1.000.000 TL | 3 Günde 1 +%20)</color>";
+                ? "<color=#33FF66>Satın Alındı + (3 Günde 1 +%20 Mutluluk)</color>"
+                : "<color=#2E9E4F>Yok (Lüks Market: 1.000.000 TL | 3 Günde 1 +%20)</color>";
 
             string listeBaslik = kurbanListesiModuAktif
-                ? "<b><color=#FFCC00>* Kurban Listesi:</color></b> "
-                : "<b><color=#FFCC00>* Gizemli Adamın Listesi:</color></b> ";
+                ? "<b><color=#FFB000>* Kurban Listesi:</color></b> "
+                : "<b><color=#FFB000>* Gizemli Adamın Listesi:</color></b> ";
 
             string listeDurum = !gizemliAdamAnlasmasiYapildi
-                ? "<color=#B0B8C8>Yok</color>"
+                ? "<color=#2E9E4F>Yok</color>"
                 : (kurbanListesiModuAktif
-                    ? "<color=#FFD700>Aktif + (" + tamamlananKurbanListesiSayisi + "/" + TOPLAM_KURBAN_LISTESI_HEDEFI + " Kurban Tamamlandı - Aşağıdan Seç)</color>"
-                    : "<color=#FFD700>Envanterde Mevcut + (Aşağıdaki butondan 10 ismi gör ve seç)</color>");
+                    ? "<color=#FFB000>Aktif + (" + tamamlananKurbanListesiSayisi + "/" + TOPLAM_KURBAN_LISTESI_HEDEFI + " Kurban Tamamlandı - Aşağıdan Seç)</color>"
+                    : "<color=#FFB000>Envanterde Mevcut + (Aşağıdaki butondan 10 ismi gör ve seç)</color>");
 
             string bahisDurum = kacakBahisCoktu
-                ? "<color=#FF5555>Çöktü! (4. Seviyede Kapatıldı - Pasif Gelir Bitti)</color>"
+                ? "<color=#FF4D4D>Çöktü! (4. Seviyede Kapatıldı - Pasif Gelir Bitti)</color>"
                 : (!kacakBahisOzelligiAcildi
-                    ? "<color=#B0B8C8>Kilitli (Vurduran Tezcan Sonrası Açılır)</color>"
+                    ? "<color=#2E9E4F>Kilitli (Vurduran Tezcan Sonrası Açılır)</color>"
                     : (kacakBahisSitesiKuruldu
-                        ? "<color=#00FF88>Kuruldu + (Her İşlemde +" + (int)bahisPasifGelirMiktari + " TL Pasif Gelir)</color>"
-                        : "<color=#FFD700>Kurulum Aşamasında (" + ((bahisSunucuAlindi ? 1 : 0) + (bahisEkipmanAlindi ? 1 : 0) + (bahisReklamAlindi ? 1 : 0)) + "/3 Adım)</color>"));
+                        ? "<color=#33FF66>Kuruldu + (Her İşlemde +" + (int)bahisPasifGelirMiktari + " TL Pasif Gelir)</color>"
+                        : "<color=#FFB000>Kurulum Aşamasında (" + ((bahisSunucuAlindi ? 1 : 0) + (bahisEkipmanAlindi ? 1 : 0) + (bahisReklamAlindi ? 1 : 0)) + "/3 Adım)</color>"));
 
             string fonSatiri = yatirimFonuAcildi
-                ? "\n\n<b><color=#00FFAA>Yatırım Fonu (Ersan Seçil):</color></b> " +
+                ? "\n\n<b><color=#33FF66>Yatırım Fonu (Ersan Seçil):</color></b> " +
                   (dorduncuSeviyeBitti
-                      ? "<color=#FF5555>Ersan Seçil Yurt Dışına Kaçtı! (Tüm Para Kaybedildi)</color>"
-                      : "<color=#FFD700>" + yatirimFonuAdimIndex + "/10 Adım Tamamlandı (Toplam Yatırılan: " + (int)fonaYatirilanToplamPara + " TL)</color>")
+                      ? "<color=#FF4D4D>Ersan Seçil Yurt Dışına Kaçtı! (Tüm Para Kaybedildi)</color>"
+                      : "<color=#FFB000>" + yatirimFonuAdimIndex + "/10 Adım Tamamlandı (Toplam Yatırılan: " + (int)fonaYatirilanToplamPara + " TL)</color>")
                 : "";
 
             envanterIcerikText.text =
-                "<b><color=#00FFFF>VPN:</color></b> " + vpnDurum + "\n\n" +
-                "<b><color=#FFD700>Ses Değiştirici:</color></b> " + sesDurum + "\n\n" +
-                "<b><color=#88FF88>Lüks Ev (Rezidans):</color></b> " + evDurum + "\n\n" +
-                "<b><color=#FF88FF>Süper Spor Araba:</color></b> " + arabaDurum + "\n\n" +
-                "<b><color=#E088FF>Kaçak Bahis Sitesi:</color></b> " + bahisDurum + fonSatiri + "\n\n" +
+                "<b><color=#33E0E0>VPN:</color></b> " + vpnDurum + "\n\n" +
+                "<b><color=#FFB000>Ses Değiştirici:</color></b> " + sesDurum + "\n\n" +
+                "<b><color=#33FF66>Lüks Ev (Rezidans):</color></b> " + evDurum + "\n\n" +
+                "<b><color=#FFB000>Süper Spor Araba:</color></b> " + arabaDurum + "\n\n" +
+                "<b><color=#FFB000>Kaçak Bahis Sitesi:</color></b> " + bahisDurum + fonSatiri + "\n\n" +
                 listeBaslik + listeDurum;
         }
 
@@ -4030,25 +4030,25 @@ public partial class OyunYoneticisi : MonoBehaviour
                     {
                         if (ucuncuSeviyeAktif && bahaddinUmanAnlasmali)
                         {
-                            bTmp.text = "<b><size=18><color=#00FFAA>KURBAN LİSTESİ (GÜN " + suankiGun + " | " + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban)</color> <color=#FFD700>[Her Bitenin Yerine Yeni Kurban Gelir]</color></size></b>";
+                            bTmp.text = "<b><size=18><color=#33FF66>KURBAN LİSTESİ (GÜN " + suankiGun + " | " + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban)</color> <color=#FFB000>[Her Bitenin Yerine Yeni Kurban Gelir]</color></size></b>";
                         }
                         else if (kurbanListesiModuAktif)
                         {
                             int aktifSayi = AktifSlotSayisi();
                             float yorg = Mathf.Round((aktifSayi / (float)MAX_ESZAMANLI_HEDEF) * 100f);
-                            string yRenk = aktifSayi >= MAX_ESZAMANLI_HEDEF ? "#FF5555" : "#00FFAA";
-                            bTmp.text = "<b><size=18><color=#00FFAA>KURBAN LİSTESİ (" + tamamlananKurbanListesiSayisi + "/" + TOPLAM_KURBAN_LISTESI_HEDEFI + " Tamamlandı)</color> <color=" + yRenk + ">[Aktif Hat: " + aktifSayi + "/3 | Yorgunluk: %" + (int)yorg + "]</color></size></b>";
+                            string yRenk = aktifSayi >= MAX_ESZAMANLI_HEDEF ? "#FF4D4D" : "#33FF66";
+                            bTmp.text = "<b><size=18><color=#33FF66>KURBAN LİSTESİ (" + tamamlananKurbanListesiSayisi + "/" + TOPLAM_KURBAN_LISTESI_HEDEFI + " Tamamlandı)</color> <color=" + yRenk + ">[Aktif Hat: " + aktifSayi + "/3 | Yorgunluk: %" + (int)yorg + "]</color></size></b>";
                         }
                         else if (ikinciSeviyeAktif)
                         {
                             int aktifSayi = AktifSlotSayisi();
                             float yorg = Mathf.Round((aktifSayi / (float)MAX_ESZAMANLI_HEDEF) * 100f);
-                            string yRenk = aktifSayi >= MAX_ESZAMANLI_HEDEF ? "#FF5555" : "#00FFAA";
-                            bTmp.text = "<b><size=18><color=#00FFAA>2. SEVİYE: ÇOKLU HEDEF LİSTESİ</color> <color=" + yRenk + ">[Aktif Hat: " + aktifSayi + "/3 | Yorgunluk: %" + (int)yorg + "]</color></size></b>";
+                            string yRenk = aktifSayi >= MAX_ESZAMANLI_HEDEF ? "#FF4D4D" : "#33FF66";
+                            bTmp.text = "<b><size=18><color=#33FF66>2. SEVİYE: ÇOKLU HEDEF LİSTESİ</color> <color=" + yRenk + ">[Aktif Hat: " + aktifSayi + "/3 | Yorgunluk: %" + (int)yorg + "]</color></size></b>";
                         }
                         else
                         {
-                            bTmp.text = "<b><size=21><color=#00FFAA>10 KİŞİLİK HEDEF LİSTESİ (İstediğin İsme Tıklayarak Seç)</color></size></b>";
+                            bTmp.text = "<b><size=21><color=#33FF66>10 KİŞİLİK HEDEF LİSTESİ (İstediğin İsme Tıklayarak Seç)</color></size></b>";
                         }
                     }
                 }
@@ -4066,28 +4066,28 @@ public partial class OyunYoneticisi : MonoBehaviour
                         int aktifHatNo = cokluBarAktif ? HedefHangiSlotta(i) : -1;
                         bool hafizadaVar = (cokluBarAktif && hedefHafizasi != null && i < hedefHafizasi.Length && hedefHafizasi[i] != null && hedefHafizasi[i].doluMu);
                         bool yedekGelmis = (kurbanListesiModuAktif && !ucuncuSeviyeAktif && kurbanListesiYedekGeldi != null && i < kurbanListesiYedekGeldi.Length && kurbanListesiYedekGeldi[i]);
-                        string yeniEtiketi = (yedekGelmis && !bitti) ? " <color=#00FF88>[YENİ]</color>" : "";
+                        string yeniEtiketi = (yedekGelmis && !bitti) ? " <color=#33FF66>[YENİ]</color>" : "";
 
                         if (b != null) b.interactable = !bitti;
                         if (t != null)
                         {
                             if (bitti)
                             {
-                                t.text = "<color=#B0B8C8>" + (i + 1) + ". " + kolayKurbanlar[i].kurbanTanimi + " [+ Tamamlandı]</color>";
+                                t.text = "<color=#2E9E4F>" + (i + 1) + ". " + kolayKurbanlar[i].kurbanTanimi + " [+ Tamamlandı]</color>";
                             }
                             else if (aktifHatNo >= 0)
                             {
                                 int adim = aktifSlotlar[aktifHatNo].cokAdimliAsamaIndex + 1;
-                                t.text = "<b><color=#00FFFF>" + (i + 1) + ". " + kolayKurbanlar[i].kurbanTanimi + " [* Hat " + (aktifHatNo + 1) + " - Adım " + adim + "/5]</color></b>";
+                                t.text = "<b><color=#33E0E0>" + (i + 1) + ". " + kolayKurbanlar[i].kurbanTanimi + " [* Hat " + (aktifHatNo + 1) + " - Adım " + adim + "/5]</color></b>";
                             }
                             else if (hafizadaVar)
                             {
                                 int adim = hedefHafizasi[i].cokAdimliAsamaIndex + 1;
-                                t.text = "<b><color=#FFA500>" + (i + 1) + ". " + kolayKurbanlar[i].kurbanTanimi + " [|| Kaldığı Yer: Adım " + adim + "/5]</color></b>";
+                                t.text = "<b><color=#FFB000>" + (i + 1) + ". " + kolayKurbanlar[i].kurbanTanimi + " [|| Kaldığı Yer: Adım " + adim + "/5]</color></b>";
                             }
                             else
                             {
-                                t.text = "<b><color=#FFD700>" + (i + 1) + ".</color> " + kolayKurbanlar[i].kurbanTanimi + yeniEtiketi + "</b>";
+                                t.text = "<b><color=#FFB000>" + (i + 1) + ".</color> " + kolayKurbanlar[i].kurbanTanimi + yeniEtiketi + "</b>";
                             }
                         }
                     }
@@ -4153,11 +4153,11 @@ public partial class OyunYoneticisi : MonoBehaviour
 
                 // Bahaddin Uman sonrasında zayıf nokta doğrudan yazılmaz; kullanıcı sol üstteki fotoğrafa tıklayıp kendisi analiz eder!
                 string ipucuSatiri = bahaddinUmanAnlasmali
-                    ? "<size=11><color=#00FFAA><i>[Bilgi almak için sol üstteki Kurban Fotoğrafına tıkla ve istihbarat dosyasını incele]</i></color></size>\n\n"
-                    : "<size=12><color=#CCCCCC><i>" + k.hikayeNotu + "</i></color></size>\n\n";
+                    ? "<size=11><color=#33FF66><i>[Bilgi almak için sol üstteki Kurban Fotoğrafına tıkla ve istihbarat dosyasını incele]</i></color></size>\n\n"
+                    : "<size=12><color=#2E9E4F><i>" + k.hikayeNotu + "</i></color></size>\n\n";
 
                 aktifSlotlar[hedefSlot].diyalogMetni =
-                    "<b><color=#00FFAA>[HAT " + (hedefSlot + 1) + " | ADIM 1/5]</color> <color=#FFD700>" + k.kurbanTanimi + "</color></b>\n" +
+                    "<b><color=#33FF66>[HAT " + (hedefSlot + 1) + " | ADIM 1/5]</color> <color=#FFB000>" + k.kurbanTanimi + "</color></b>\n" +
                     ipucuSatiri +
                     "<b>" + k.kurbanTanimi + ":</b> <i>\"" + ilkCumle + "\"</i>";
 
@@ -4183,9 +4183,9 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         if (diyalogText != null)
         {
-            diyalogText.text = "<b><color=#00FFAA>[LİSTEDEN SEÇİLEN HEDEF: #" + (index + 1) + "]</color></b>\n" +
-                               "<b><color=#FFD700>HEDEF ANALİZİ:</color></b> " + suankiKurban.hikayeNotu +
-                               "\n\n<b><color=#FFFFFF>" + suankiKurban.kurbanTanimi + ":</color></b> " +
+            diyalogText.text = "<b><color=#33FF66>[LİSTEDEN SEÇİLEN HEDEF: #" + (index + 1) + "]</color></b>\n" +
+                               "<b><color=#FFB000>HEDEF ANALİZİ:</color></b> " + suankiKurban.hikayeNotu +
+                               "\n\n<b><color=#33FF66>" + suankiKurban.kurbanTanimi + ":</color></b> " +
                                "\n<i>\"" + suankiKurban.baslangicCumlesi + "\"</i>";
         }
     }
@@ -4273,7 +4273,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         }
 
         string kaynak = (evAlindi && arabaAlindi) ? "Ev (+%10) ve Spor Araba (+%20)" : (evAlindi ? "Ev (+%10)" : "Spor Araba (+%20)");
-        sonGelistirmeBildirimi += "<color=#00FF88><b>[3 GÜNLÜK LÜKS MUTLULUK BONUSU]</b></color> " + kaynak + " sayesinde <b>Mutluluk +%" + (int)toplamArtis + "</b>" + defneEki + " arttı!\n";
+        sonGelistirmeBildirimi += "<color=#33FF66><b>[3 GÜNLÜK LÜKS MUTLULUK BONUSU]</b></color> " + kaynak + " sayesinde <b>Mutluluk +%" + (int)toplamArtis + "</b>" + defneEki + " arttı!\n";
     }
 
     public void VpnAl()
@@ -4477,8 +4477,8 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (lbTxt != null)
             {
                 lbTxt.text = luksMarketAcildi
-                    ? "<b><color=#FFD700>* LÜKS MARKET *</color></b>"
-                    : "<b><color=#B0B8C8>--- LÜKS MARKET (Servet Bey'den Sonra Açılır) ---</color></b>";
+                    ? "<b><color=#FFB000>* LÜKS MARKET *</color></b>"
+                    : "<b><color=#2E9E4F>--- LÜKS MARKET (Servet Bey'den Sonra Açılır) ---</color></b>";
             }
         }
 
@@ -4697,7 +4697,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         int yeniGunlukLimit = 1 + (toplamSporSayisi / 4);
 
         sonGelistirmeBildirimi +=
-            "<color=#00FF88><b>[SPORA GİDİLDİ!]</b></color> Mutluluğun <b>+%10</b> arttı (Toplam Spor: <b>" + toplamSporSayisi + "</b> | Günlük Defne Etkinlik Hakkı: <b>" + yeniGunlukLimit + "</b>). <i>(Spor yaptığın için gün bitti!)</i>\n";
+            "<color=#33FF66><b>[SPORA GİDİLDİ!]</b></color> Mutluluğun <b>+%10</b> arttı (Toplam Spor: <b>" + toplamSporSayisi + "</b> | Günlük Defne Etkinlik Hakkı: <b>" + yeniGunlukLimit + "</b>). <i>(Spor yaptığın için gün bitti!)</i>\n";
 
         if (marketPaneli != null) marketPaneli.SetActive(false);
         UIGuncelle(true);
@@ -4735,7 +4735,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         mutluluk = Mathf.Clamp(mutluluk - 10f, 0f, 100f);
 
         sonGelistirmeBildirimi +=
-            "<color=#FFAA00><b>[ENERJİ İÇECEĞİ İÇİLDİ!]</b></color> Sadece <b>bugün için +1 Defne etkinliği</b> kazandın (Bugünkü Toplam Hak: <b>" + GunlukDefneEventLimiti() + "</b>), ancak <b>Mutluluk -%10</b> düştü! <i>(Ertesi gün normale döner.)</i>\n";
+            "<color=#FFB000><b>[ENERJİ İÇECEĞİ İÇİLDİ!]</b></color> Sadece <b>bugün için +1 Defne etkinliği</b> kazandın (Bugünkü Toplam Hak: <b>" + GunlukDefneEventLimiti() + "</b>), ancak <b>Mutluluk -%10</b> düştü! <i>(Ertesi gün normale döner.)</i>\n";
 
         UIGuncelle(true);
         MarketButonlariniGuncelle();
@@ -6397,9 +6397,9 @@ public partial class OyunYoneticisi : MonoBehaviour
                 var sonrakiAsama = asamalar[slot.cokAdimliAsamaIndex];
 
                 slot.diyalogMetni =
-                    "<b><color=#00FF88>[+ HAT " + (suankiSeciliSlot + 1) + " - ADIM " + (adimIdx + 1) + "/5 BAŞARILI!]</color></b>\n" +
+                    "<b><color=#33FF66>[+ HAT " + (suankiSeciliSlot + 1) + " - ADIM " + (adimIdx + 1) + "/5 BAŞARILI!]</color></b>\n" +
                     "<b>" + slot.kurban.kurbanTanimi + ":</b> \"" + asama.basariliTepki + "\"\n\n" +
-                    "<b><color=#FFD700>[ADIM " + (slot.cokAdimliAsamaIndex + 1) + "/5]:</color></b>\n" +
+                    "<b><color=#FFB000>[ADIM " + (slot.cokAdimliAsamaIndex + 1) + "/5]:</color></b>\n" +
                     "<b>" + slot.kurban.kurbanTanimi + ":</b> <i>\"" + sonrakiAsama.kurbanCumlesi + "\"</i>";
 
                 if (diyalogText != null) diyalogText.text = slot.diyalogMetni;
@@ -6418,7 +6418,7 @@ public partial class OyunYoneticisi : MonoBehaviour
 
                 slot.diyalogMetni =
                     "<b>" + slot.kurban.kurbanTanimi + ":</b> \"" + asama.basariliTepki + "\"\n\n" +
-                    "<color=#00FF00><b>* 5/5 ADIM TAMAMLANDI! HEDEF TAMAMEN İKNA OLDU *</b></color>\n" +
+                    "<color=#33FF66><b>* 5/5 ADIM TAMAMLANDI! HEDEF TAMAMEN İKNA OLDU *</b></color>\n" +
                     "<i>Şimdi talep edilecek tutarı belirle ve operasyonu tamamla!</i>";
 
                 if (diyalogText != null) diyalogText.text = slot.diyalogMetni;
@@ -6441,7 +6441,7 @@ public partial class OyunYoneticisi : MonoBehaviour
 
             slot.diyalogMetni =
                 "<b>" + slot.kurban.kurbanTanimi + ":</b> \"" + asama.basarisizTepki + "\"\n\n" +
-                "<color=#FF6666><b>[HATA! ADIM " + (adimIdx + 1) + "/5 BAŞARISIZ - HEDEF ŞÜPHELENDİ VE HATTI KAPATTI!]</b></color>";
+                "<color=#FF4D4D><b>[HATA! ADIM " + (adimIdx + 1) + "/5 BAŞARISIZ - HEDEF ŞÜPHELENDİ VE HATTI KAPATTI!]</b></color>";
 
             if (diyalogText != null) diyalogText.text = slot.diyalogMetni;
             if (devamEtButonu != null) devamEtButonu.SetActive(true);
@@ -6673,13 +6673,13 @@ public partial class OyunYoneticisi : MonoBehaviour
                 string kisaAd = slot.kurban.kurbanTanimi.Split('(')[0].Trim();
                 if (tmp != null)
                 {
-                    tmp.text = (secili ? "<b><color=#FFD700>* " : "<b>") + "H" + (i + 1) + ": " + kisaAd + durumEk + (secili ? "</color></b>" : "</b>");
+                    tmp.text = (secili ? "<b><color=#FFB000>* " : "<b>") + "H" + (i + 1) + ": " + kisaAd + durumEk + (secili ? "</color></b>" : "</b>");
                 }
             }
             else
             {
                 if (img != null) img.color = new Color(0.18f, 0.20f, 0.26f, 0.9f);
-                if (tmp != null) tmp.text = "<color=#A0E0FF><b>+ Hat " + (i + 1) + " (Hedef Seç)</b></color>";
+                if (tmp != null) tmp.text = "<color=#33E0E0><b>+ Hat " + (i + 1) + " (Hedef Seç)</b></color>";
             }
         }
     }
@@ -6902,7 +6902,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 aTmp.color = Color.white;
                 aTmp.text =
                     "Büyük servetin yeraltı dünyasının kulağına gitti! Gizli numaradan telefonun çalıyor...\n" +
-                    "Arayan şehrin en büyük mafya babası <b><color=#FF6666>BAHADDİN UMAN</color></b>:\n\n" +
+                    "Arayan şehrin en büyük mafya babası <b><color=#FF4D4D>BAHADDİN UMAN</color></b>:\n\n" +
                     "<i>\"Adın bütün şehirde yankılanıyor delikanlı. Büyük masaya oturma vaktin geldi. Bu akşam malikaneme gelip benimle görüşeceksin. Sakın teklifimi geri çevireyim deme!\"</i>";
 
                 // Kabul Et
@@ -7290,7 +7290,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (tmp != null)
         {
             string kisaAd = suankiKurban.kurbanTanimi.Split('(')[0].Trim();
-            tmp.text = "<b><color=#FFD700>[FOTOĞRAF]</color>\n\n" + kisaAd + "\n\n<color=#00FFAA>[Detaylı Bilgi]</color></b>";
+            tmp.text = "<b><color=#FFB000>[FOTOĞRAF]</color>\n\n" + kisaAd + "\n\n<color=#33FF66>[Detaylı Bilgi]</color></b>";
         }
     }
 
@@ -7697,9 +7697,9 @@ public partial class OyunYoneticisi : MonoBehaviour
                 if (bTmp != null)
                 {
                     string hedefBilgi = !bahaddinUmanAradi
-                        ? " | <color=#FFD700>Bahaddin Uman Eşiği: " + (int)para + " / " + (int)BAHADDIN_UMAN_PARA_ESIGI + " TL</color>"
-                        : " | <color=#FF7777>Sonraki Mafya Görüşmesine: " + Mathf.Max(0, 4 - (suankiGun - sonMafyaGorusmeGunu)) + " Gün</color>";
-                    bTmp.text = "<b><color=#00FFAA>3. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban)</color>" + hedefBilgi + "\n<size=14>Aşağıdaki 2 Hedeften Birini Seç (5'li Diyalog):</size></b>";
+                        ? " | <color=#FFB000>Bahaddin Uman Eşiği: " + (int)para + " / " + (int)BAHADDIN_UMAN_PARA_ESIGI + " TL</color>"
+                        : " | <color=#FF4D4D>Sonraki Mafya Görüşmesine: " + Mathf.Max(0, 4 - (suankiGun - sonMafyaGorusmeGunu)) + " Gün</color>";
+                    bTmp.text = "<b><color=#33FF66>3. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban)</color>" + hedefBilgi + "\n<size=14>Aşağıdaki 2 Hedeften Birini Seç (5'li Diyalog):</size></b>";
                 }
             }
 
@@ -7713,10 +7713,10 @@ public partial class OyunYoneticisi : MonoBehaviour
                     {
                         var k = ikiliSecenekAdaylari[i];
                         kt.text =
-                            "<b><color=#FFD700>" + k.kurbanTanimi + "</color></b>\n\n" +
-                            "<color=#DDDDDD>" + k.hikayeNotu + "</color>\n\n" +
-                            "<color=#00FF88><b>Tahmini Bütçe: ~" + (int)k.temelOdul + " TL</b></color>\n" +
-                            "<color=#00FFFF><i>[Seçmek İçin Tıkla]</i></color>";
+                            "<b><color=#FFB000>" + k.kurbanTanimi + "</color></b>\n\n" +
+                            "<color=#2E9E4F>" + k.hikayeNotu + "</color>\n\n" +
+                            "<color=#33FF66><b>Tahmini Bütçe: ~" + (int)k.temelOdul + " TL</b></color>\n" +
+                            "<color=#33E0E0><i>[Seçmek İçin Tıkla]</i></color>";
                     }
                 }
             }
@@ -7754,17 +7754,17 @@ public partial class OyunYoneticisi : MonoBehaviour
         ButonYazilariniAyarla(asama0.secenek1Yazi, asama0.secenek2Yazi, asama0.secenek3Yazi);
 
         string etiket = mafyaGoreviMi
-            ? "<color=#FF5555><b>[BAHADDİN UMAN GÖREVİ | HEDEF: " + (int)mafyaHedefTutar + " TL | PAYIN: %" + mafyaPazarlikYuzdesi + "]</b></color>\n"
-            : "<color=#00FFAA><b>[3. SEVİYE - GÜN " + suankiGun + " (" + (gunIcindeTamamlananKurban + 1) + "/" + GUNLUK_KURBAN_LIMITI + ") | ADIM 1/5]</b></color>\n";
+            ? "<color=#FF4D4D><b>[BAHADDİN UMAN GÖREVİ | HEDEF: " + (int)mafyaHedefTutar + " TL | PAYIN: %" + mafyaPazarlikYuzdesi + "]</b></color>\n"
+            : "<color=#33FF66><b>[3. SEVİYE - GÜN " + suankiGun + " (" + (gunIcindeTamamlananKurban + 1) + "/" + GUNLUK_KURBAN_LIMITI + ") | ADIM 1/5]</b></color>\n";
 
         string analizSatiri = bahaddinUmanAnlasmali
-            ? "<size=11><color=#00FFAA><i>[Detaylı istihbarat için sol üstteki Kurban Fotoğrafına tıkla ve zayıf noktayı kendin analiz et!]</i></color></size>\n\n"
-            : "<size=11><color=#CCCCCC><i>" + hedef.hikayeNotu + "</i></color></size>\n\n";
+            ? "<size=11><color=#33FF66><i>[Detaylı istihbarat için sol üstteki Kurban Fotoğrafına tıkla ve zayıf noktayı kendin analiz et!]</i></color></size>\n\n"
+            : "<size=11><color=#2E9E4F><i>" + hedef.hikayeNotu + "</i></color></size>\n\n";
 
         if (diyalogText != null)
         {
             diyalogText.text = etiket +
-                "<b><color=#FFD700>" + hedef.kurbanTanimi + "</color></b>\n" +
+                "<b><color=#FFB000>" + hedef.kurbanTanimi + "</color></b>\n" +
                 analizSatiri +
                 "<b>" + hedef.kurbanTanimi + ":</b> <i>\"" + asama0.kurbanCumlesi + "\"</i>";
         }
@@ -7793,9 +7793,9 @@ public partial class OyunYoneticisi : MonoBehaviour
                 if (diyalogText != null)
                 {
                     diyalogText.text =
-                        "<b><color=#00FF88>[+ GÜN " + suankiGun + " - ADIM " + (adimIdx + 1) + "/5 BAŞARILI!]</color></b>\n" +
+                        "<b><color=#33FF66>[+ GÜN " + suankiGun + " - ADIM " + (adimIdx + 1) + "/5 BAŞARILI!]</color></b>\n" +
                         "<b>" + suankiKurban.kurbanTanimi + ":</b> \"" + asama.basariliTepki + "\"\n\n" +
-                        "<b><color=#FFD700>[ADIM " + (ucuncuSeviyeKurbanAdimIndex + 1) + "/5]:</color></b>\n" +
+                        "<b><color=#FFB000>[ADIM " + (ucuncuSeviyeKurbanAdimIndex + 1) + "/5]:</color></b>\n" +
                         "<b>" + suankiKurban.kurbanTanimi + ":</b> <i>\"" + sonraki.kurbanCumlesi + "\"</i>";
                 }
                 SecenekButonlariniSifirla();
@@ -7808,11 +7808,11 @@ public partial class OyunYoneticisi : MonoBehaviour
                 if (diyalogText != null)
                 {
                     string ekBilgi = mafyaGoreviAktif
-                        ? "\n<color=#FFD700><i>Bahaddin Uman'a söz verdiğin tutar: " + (int)mafyaHedefTutar + " TL (Senin Payın: %" + mafyaPazarlikYuzdesi + ")</i></color>"
+                        ? "\n<color=#FFB000><i>Bahaddin Uman'a söz verdiğin tutar: " + (int)mafyaHedefTutar + " TL (Senin Payın: %" + mafyaPazarlikYuzdesi + ")</i></color>"
                         : "";
                     diyalogText.text =
                         "<b>" + suankiKurban.kurbanTanimi + ":</b> \"" + asama.basariliTepki + "\"\n\n" +
-                        "<color=#00FF00><b>* 5/5 ADIM TAMAMLANDI! HEDEF TAMAMEN İKNA OLDU *</b></color>" + ekBilgi;
+                        "<color=#33FF66><b>* 5/5 ADIM TAMAMLANDI! HEDEF TAMAMEN İKNA OLDU *</b></color>" + ekBilgi;
                 }
                 if (miktarInput != null) miktarInput.text = "";
                 if (miktarGirisPaneli != null) miktarGirisPaneli.SetActive(true);
@@ -7828,7 +7828,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 diyalogText.text =
                     "<b>" + suankiKurban.kurbanTanimi + ":</b> \"" + asama.basarisizTepki + "\"\n\n" +
-                    "<color=#FF6666><b>[HATA! ADIM " + (adimIdx + 1) + "/5 BAŞARISIZ - HEDEF ŞÜPHELENDİ VE TELEFONU KAPATTI!]</b></color>";
+                    "<color=#FF4D4D><b>[HATA! ADIM " + (adimIdx + 1) + "/5 BAŞARISIZ - HEDEF ŞÜPHELENDİ VE TELEFONU KAPATTI!]</b></color>";
             }
             if (devamEtButonu != null) devamEtButonu.SetActive(true);
 
@@ -7898,22 +7898,22 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (bahaddinGorusmeText != null && mafyaHedefKurban != null)
         {
             bahaddinGorusmeText.text =
-                "<b><color=#FF7777>GÜN " + suankiGun + " - BAHADDİN UMAN'IN İŞ TEKLİFİ:</color></b>\n" +
-                "<i>\"Dinle evlat, yeni hedefimiz <b><color=#FFD700>" + mafyaHedefKurban.kurbanTanimi + "</color></b>. " +
+                "<b><color=#FF4D4D>GÜN " + suankiGun + " - BAHADDİN UMAN'IN İŞ TEKLİFİ:</color></b>\n" +
+                "<i>\"Dinle evlat, yeni hedefimiz <b><color=#FFB000>" + mafyaHedefKurban.kurbanTanimi + "</color></b>. " +
                 "Eğer bu işten sağlam para koparırsan payını alırsın. Söyle bakalım, kaç para dolandıracaksın ve yüzde kaçını kendine istiyorsun?\"</i>\n" +
-                "<size=11><color=#CCCCCC>(Her 4 günde bir yeni görüşme yapılır. Payını çok fazla zorlarsan Bahaddin Uman sinirlenebilir!)</color></size>";
+                "<size=11><color=#2E9E4F>(Her 4 günde bir yeni görüşme yapılır. Payını çok fazla zorlarsan Bahaddin Uman sinirlenebilir!)</color></size>";
         }
 
         if (bahaddinPazarlikDurumText != null)
         {
             int mafyaPayi = 100 - mafyaPazarlikYuzdesi;
             string riskEtiketi = mafyaPazarlikYuzdesi <= 50
-                ? "<color=#00FF88>[Güvenli Teklif]</color>"
-                : (mafyaPazarlikYuzdesi <= 65 ? "<color=#FFAA00>[Zorlayıcı Pazarlık]</color>" : "<color=#FF6666>[TEHLİKELİ! Öldürülme Riski!]</color>");
+                ? "<color=#33FF66>[Güvenli Teklif]</color>"
+                : (mafyaPazarlikYuzdesi <= 65 ? "<color=#FFB000>[Zorlayıcı Pazarlık]</color>" : "<color=#FF4D4D>[TEHLİKELİ! Öldürülme Riski!]</color>");
 
             bahaddinPazarlikDurumText.text =
-                "<b>Söz Verilen Tutar: <color=#00FFAA>" + (int)mafyaHedefTutar + " TL</color>  |  " +
-                "Senin Payın: <color=#FFD700>%" + mafyaPazarlikYuzdesi + "</color> (Bahaddin: %" + mafyaPayi + ") " + riskEtiketi + "</b>" +
+                "<b>Söz Verilen Tutar: <color=#33FF66>" + (int)mafyaHedefTutar + " TL</color>  |  " +
+                "Senin Payın: <color=#FFB000>%" + mafyaPazarlikYuzdesi + "</color> (Bahaddin: %" + mafyaPayi + ") " + riskEtiketi + "</b>" +
                 (!string.IsNullOrEmpty(uyariMesaji) ? "\n" + uyariMesaji : "");
         }
     }
@@ -7937,13 +7937,13 @@ public partial class OyunYoneticisi : MonoBehaviour
             else
             {
                 // İlk seferde ters çıkışıp uyarır
-                BahaddinGorusmeMetniniGuncelle("<color=#FF6666><b>Bahaddin Uman Ters Çıktı: \"Bana %" + (100 - mafyaPazarlikYuzdesi) + " mu bırakıyorsun?! Haddini bil, payını düşür yoksa bu odadan sağ çıkamazsın!\"</b></color>");
+                BahaddinGorusmeMetniniGuncelle("<color=#FF4D4D><b>Bahaddin Uman Ters Çıktı: \"Bana %" + (100 - mafyaPazarlikYuzdesi) + " mu bırakıyorsun?! Haddini bil, payını düşür yoksa bu odadan sağ çıkamazsın!\"</b></color>");
                 return;
             }
         }
         else if (mafyaPazarlikYuzdesi >= 55 && Random.Range(0f, 100f) < 45f)
         {
-            BahaddinGorusmeMetniniGuncelle("<color=#FFAA00><b>Bahaddin Uman: \"Payın biraz fazla yüksek evlat, yüzdeyi biraz daha makul çek de anlaşalım!\"</b></color>");
+            BahaddinGorusmeMetniniGuncelle("<color=#FFB000><b>Bahaddin Uman: \"Payın biraz fazla yüksek evlat, yüzdeyi biraz daha makul çek de anlaşalım!\"</b></color>");
             return;
         }
 
@@ -8086,10 +8086,10 @@ public partial class OyunYoneticisi : MonoBehaviour
                 iTmp.color = Color.white;
                 iTmp.text =
                     "Yeraltı dünyasını sarsan haber bütün kanallarda son dakika olarak geçiyor:\n" +
-                    "Ünlü mafya babası <b><color=#FF5555>Bahaddin Uman</color></b> gece yarısı düzenlenen silahlı pusuda öldürüldü!\n\n" +
-                    "<color=#00FF88><b>* ARTIK BAHADDİN UMAN'IN BASKISINDAN TAMAMEN KURTULDUN! *</b></color>\n" +
+                    "Ünlü mafya babası <b><color=#FF4D4D>Bahaddin Uman</color></b> gece yarısı düzenlenen silahlı pusuda öldürüldü!\n\n" +
+                    "<color=#33FF66><b>* ARTIK BAHADDİN UMAN'IN BASKISINDAN TAMAMEN KURTULDUN! *</b></color>\n" +
                     "Bundan sonra 4 günde bir mafya masasına oturmak ve pay vermek zorunda değilsin.\n\n" +
-                    "<color=#FFAA00><b>[DİKKAT]</b></color> Emniyetin büyük temizlik operasyonunda <b>Kaçak Bahis Siten çöktü</b> ve kapatıldı (artık pasif gelir vermeyecek). " +
+                    "<color=#FFB000><b>[DİKKAT]</b></color> Emniyetin büyük temizlik operasyonunda <b>Kaçak Bahis Siten çöktü</b> ve kapatıldı (artık pasif gelir vermeyecek). " +
                     "Tam bu sırada kapında çok prestijli bir bankacı beliriyor...";
 
                 GameObject devamGo = new GameObject("Button_HaberDevam", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -8191,12 +8191,12 @@ public partial class OyunYoneticisi : MonoBehaviour
                 iTmp.alignment = TextAlignmentOptions.Center;
                 iTmp.color = Color.white;
                 iTmp.text =
-                    "Özel bankacılık müdürü <b><color=#FFD700>Ersan Seçil</color></b> son derece güven veren bir ifadeyle dosyasını açtı:\n\n" +
+                    "Özel bankacılık müdürü <b><color=#FFB000>Ersan Seçil</color></b> son derece güven veren bir ifadeyle dosyasını açtı:\n\n" +
                     "<i>\"Merhaba, büyük servetinizi değerlendirmeniz için gizli ve seçkin bir <b>İhtiyaç Sahipleri Yatırım Fonu</b> kurduk. " +
                     "Bu fona düzenli yatırım yaptığınızda hem binlerce ihtiyaç sahibinin tüm ihtiyaçları gideriliyor, hem de fon kapanışında " +
-                    "<b><color=#00FF88>toplam yatırdığınız paranın tam 5 KATINI</color></b> garanti olarak geri kazanıyorsunuz!\"</i>\n\n" +
-                    "<i>\"Güveniniz için söyleyeyim; Türkiye'de oynamış dünyaca ünlü futbolcular <b><color=#00FFFF>Ferhat Kerim</color></b>, " +
-                    "<b><color=#00FFFF>Ayla Torun</color></b> ve <b><color=#00FFFF>Francesco Mesilla</color></b> da milyonlarını bu fona yatırdı. " +
+                    "<b><color=#33FF66>toplam yatırdığınız paranın tam 5 KATINI</color></b> garanti olarak geri kazanıyorsunuz!\"</i>\n\n" +
+                    "<i>\"Güveniniz için söyleyeyim; Türkiye'de oynamış dünyaca ünlü futbolcular <b><color=#33E0E0>Ferhat Kerim</color></b>, " +
+                    "<b><color=#33E0E0>Ayla Torun</color></b> ve <b><color=#33E0E0>Francesco Mesilla</color></b> da milyonlarını bu fona yatırdı. " +
                     "10 aşamalı fon planına katılın, paranızı 5'e katlayın!\"</i>";
 
                 GameObject kabulGo = new GameObject("Button_ErsanKabul", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -8567,10 +8567,10 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (yatirimFonuDurumText != null)
         {
             yatirimFonuDurumText.text =
-                "<b>İlerleme: <color=#FFD700>" + yatirimFonuAdimIndex + "/10 Adım</color></b> | " +
-                "Kasan: <b><color=#00FF88>" + (int)para + " TL</color></b> | " +
-                "Fona Yatırılan: <b><color=#00FFFF>" + (int)fonaYatirilanToplamPara + " TL</color></b>\n" +
-                "<color=#CCCCCC><i>Ersan Seçil'in 5x Vaadi: " + (int)vaadedilenKazanc + " TL | Referanslar: Ferhat Kerim, Ayla Torun, Francesco Mesilla</i></color>";
+                "<b>İlerleme: <color=#FFB000>" + yatirimFonuAdimIndex + "/10 Adım</color></b> | " +
+                "Kasan: <b><color=#33FF66>" + (int)para + " TL</color></b> | " +
+                "Fona Yatırılan: <b><color=#33E0E0>" + (int)fonaYatirilanToplamPara + " TL</color></b>\n" +
+                "<color=#2E9E4F><i>Ersan Seçil'in 5x Vaadi: " + (int)vaadedilenKazanc + " TL | Referanslar: Ferhat Kerim, Ayla Torun, Francesco Mesilla</i></color>";
         }
 
         if (yatirimFonuAdimListesiText != null)
@@ -8581,15 +8581,15 @@ public partial class OyunYoneticisi : MonoBehaviour
                 string tutarStr = ((int)YATIRIM_FONU_ADIM_TUTARLARI[i]).ToString("N0") + " TL";
                 if (i < yatirimFonuAdimIndex)
                 {
-                    sb.AppendLine("<color=#00FF88>[+ TAMAMLANDI] " + YATIRIM_FONU_ADIM_ADLARI[i] + " (" + tutarStr + ")</color>");
+                    sb.AppendLine("<color=#33FF66>[+ TAMAMLANDI] " + YATIRIM_FONU_ADIM_ADLARI[i] + " (" + tutarStr + ")</color>");
                 }
                 else if (i == yatirimFonuAdimIndex)
                 {
-                    sb.AppendLine("<b><color=#FFD700>[> SIRADAKİ ADIM] " + YATIRIM_FONU_ADIM_ADLARI[i] + " — " + tutarStr + "</color></b>");
+                    sb.AppendLine("<b><color=#FFB000>[> SIRADAKİ ADIM] " + YATIRIM_FONU_ADIM_ADLARI[i] + " — " + tutarStr + "</color></b>");
                 }
                 else
                 {
-                    sb.AppendLine("<color=#8899AA>[  KİLİTLİ] " + YATIRIM_FONU_ADIM_ADLARI[i] + " (" + tutarStr + ")</color>");
+                    sb.AppendLine("<color=#2E9E4F>[  KİLİTLİ] " + YATIRIM_FONU_ADIM_ADLARI[i] + " (" + tutarStr + ")</color>");
                 }
             }
             yatirimFonuAdimListesiText.text = sb.ToString();
@@ -8608,7 +8608,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 if (yt != null)
                 {
                     yt.text = "<b>ADIM " + (yatirimFonuAdimIndex + 1) + "/10 YATIR: " + ((int)gereken).ToString("N0") + " TL</b>" +
-                              (yeterli ? " <color=#00FFAA>[HEMEN YATIR]</color>" : " <color=#FF7777>[Para Biriktir]</color>");
+                              (yeterli ? " <color=#33FF66>[HEMEN YATIR]</color>" : " <color=#FF4D4D>[Para Biriktir]</color>");
                 }
             }
             else
@@ -8630,7 +8630,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (yatirimFonuDurumText != null)
             {
                 yatirimFonuDurumText.text =
-                    "<color=#FF5555><b>[YETERSİZ BAKİYE!]</b> " + YATIRIM_FONU_ADIM_ADLARI[yatirimFonuAdimIndex] +
+                    "<color=#FF4D4D><b>[YETERSİZ BAKİYE!]</b> " + YATIRIM_FONU_ADIM_ADLARI[yatirimFonuAdimIndex] +
                     " için <b>" + ((int)gereken).ToString("N0") + " TL</b> gerekiyor! (Mevcut: " + (int)para + " TL)</color>\n" +
                     "<i>Geri dönüp Kurban Listesi'nden hedefleri dolandırarak para biriktir!</i>";
             }
@@ -8662,9 +8662,9 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (ersanSecilSonucText != null)
         {
             ersanSecilSonucText.text =
-                "<color=#FF6666><b>Ersan Seçil'e ulaşamıyorsun. Yakınlarına ulaştığında ise yurt dışına kaçtığını söylediler. Emniyet soruşturma başlattı ve yatırdığın tüm parayı kaybettin.</b></color>\n\n" +
-                "<size=18><color=#FFD700>Fona Yatırılıp Kaybedilen Toplam Tutar: " + ((int)fonaYatirilanToplamPara).ToString("N0") + " TL</color>\n" +
-                "<color=#00FFAA>* 4. SEVİYE BİTTİ *</color></size>";
+                "<color=#FF4D4D><b>Ersan Seçil'e ulaşamıyorsun. Yakınlarına ulaştığında ise yurt dışına kaçtığını söylediler. Emniyet soruşturma başlattı ve yatırdığın tüm parayı kaybettin.</b></color>\n\n" +
+                "<size=18><color=#FFB000>Fona Yatırılıp Kaybedilen Toplam Tutar: " + ((int)fonaYatirilanToplamPara).ToString("N0") + " TL</color>\n" +
+                "<color=#33FF66>* 4. SEVİYE BİTTİ *</color></size>";
         }
 
         if (ersanSecilSonucPaneli != null)
@@ -8782,7 +8782,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (diyalogText != null)
         {
             diyalogText.text =
-                "<b><color=#FF5555>* 5. SEVİYE BAŞLADI: EMNİYET DENETİMİ VE TOPARLANMA *</color></b>\n\n" +
+                "<b><color=#FF4D4D>* 5. SEVİYE BAŞLADI: EMNİYET DENETİMİ VE TOPARLANMA *</color></b>\n\n" +
                 "• Ersan Seçil skandalından sonra <b>Mutluluğun %30'a düştü</b> ve emniyet soruşturması yüzünden <b>Risk Barın %80'e yükseldi!</b>\n" +
                 "• Emniyet denetimleri sıkılaştığı için artık <b>Bağış 30.000 TL</b>, <b>Rüşvet 50.000 TL</b> oldu.\n" +
                 "• <b>Hedef:</b> Risk barını <b>%30'a düşürene kadar</b> çok ince ayarla ve dikkatli şekilde dolandırıcılık işlemlerine devam et ve kendini toparla!";
@@ -8939,9 +8939,9 @@ public partial class OyunYoneticisi : MonoBehaviour
                 iTmp.text =
                     "Emniyet baskısını atlatıp risk barını <b>%30'a düşürdüğün</b> akşam, kafa dağıtmak için girdiğin bir sanat galerisinde " +
                     "<b><color=#FF88CC>Defne Karahan (29)</color></b> ile tanıştın ve ilk görüşte ona aşık oldun!\n\n" +
-                    "• Sol üstteki <b><color=#FFD700>[Fotoğraf / Detaylı Bilgi]</color></b> butonundan Defne'nin kişisel bilgilerini dikkatlice oku.\n" +
+                    "• Sol üstteki <b><color=#FFB000>[Fotoğraf / Detaylı Bilgi]</color></b> butonundan Defne'nin kişisel bilgilerini dikkatlice oku.\n" +
                     "• <b>7 diyalogda</b> onu tavlamayı başarırsan menüne <b>Kız Arkadaş Bilgi Paneli</b> eklenecek!\n" +
-                    "• <color=#FF5555><b>DİKKAT:</b> Eğer yanlış cevap verip onu tavlayamazsan mutluluğun %0'a düşer ve oyun biter!</color>";
+                    "• <color=#FF4D4D><b>DİKKAT:</b> Eğer yanlış cevap verip onu tavlayamazsan mutluluğun %0'a düşer ve oyun biter!</color>";
 
                 GameObject baslaGo = new GameObject("Button_AskBasla", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 baslaGo.transform.SetParent(askTanismaPaneli.transform, false);
@@ -9254,7 +9254,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             diyalogText.text =
                 "<b><color=#FF88CC>[AŞK TANIŞMASI | DİYALOG 1/7] Defne Karahan (29)</color></b>\n" +
-                "<size=11><color=#00FFAA><i>[İpucu: Sol üstteki Fotoğraf butonuna tıklayarak Defne'nin kişisel bilgilerini oku ve doğru cevabı seç!]</i></color></size>\n\n" +
+                "<size=11><color=#33FF66><i>[İpucu: Sol üstteki Fotoğraf butonuna tıklayarak Defne'nin kişisel bilgilerini oku ve doğru cevabı seç!]</i></color></size>\n\n" +
                 "<b>Defne:</b> <i>\"" + asama0.kurbanCumlesi + "\"</i>";
         }
         UIGuncelle(true);
@@ -9280,7 +9280,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 if (diyalogText != null)
                 {
                     diyalogText.text =
-                        "<b><color=#00FF88>[+ DİYALOG " + (idx + 1) + "/7 BAŞARILI!]</color></b>\n" +
+                        "<b><color=#33FF66>[+ DİYALOG " + (idx + 1) + "/7 BAŞARILI!]</color></b>\n" +
                         "<b>Defne:</b> \"" + asama.basariliTepki + "\"\n\n" +
                         "<b><color=#FF88CC>[DİYALOG " + (kizArkadasAsamaIndex + 1) + "/7]:</color></b>\n" +
                         "<b>Defne:</b> <i>\"" + sonraki.kurbanCumlesi + "\"</i>";
@@ -9315,7 +9315,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                         "<b>Defne:</b> \"" + sonTepki + "\"\n\n" +
                         "<b><color=#FF88CC>* TEBRİKLER! 7/7 DİYALOG BAŞARILI — DEFNE ARTIK SENİN KIZ ARKADAŞIN! *</color></b>\n" +
                         "• Mutluluğun <b>+%40</b> arttı! Sağ menüye <b><color=#FF88CC>Kız Arkadaş: Defne</color></b> paneli eklendi.\n" +
-                        "• <color=#FFAA00><b>DİKKAT:</b> Artık Defne'nin <b>Mutluluk</b> ve <b>Şüphe</b> barlarını da kontrol etmelisin! Şüphe yükselirse senden ayrılıp seni emniyete ihbar eder!</color>";
+                        "• <color=#FFB000><b>DİKKAT:</b> Artık Defne'nin <b>Mutluluk</b> ve <b>Şüphe</b> barlarını da kontrol etmelisin! Şüphe yükselirse senden ayrılıp seni emniyete ihbar eder!</color>";
                 }
                 UIGuncelle(true);
                 if (!sekizinciSeviyeAktif) OyunuKaydet();
@@ -9388,12 +9388,12 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             int toplamHak = GunlukDefneEventLimiti();
             int kalanHak = Mathf.Max(0, toplamHak - bugunYapilanDefneEventSayisi);
-            string hakSatiri = "<b><color=#00FFAA>Bugünkü Etkinlik Hakkı: " + kalanHak + "/" + toplamHak + "</color></b> " +
+            string hakSatiri = "<b><color=#33FF66>Bugünkü Etkinlik Hakkı: " + kalanHak + "/" + toplamHak + "</color></b> " +
                                "<size=11>(Spor: " + toplamSporSayisi + " | Enerji İçeceği Bonusu: +" + bugunEnerjiIcecegiBonusEvent + ")</size>\n";
 
             string uyari = defneSuphe > 50f
-                ? "<color=#FF6666><b>[UYARI!] Defne'nin şüphesi çok yükseldi! Hemen bir etkinlik yapmazsan senden ayrılıp seni emniyete ihbar edebilir!</b></color>\n"
-                : "<color=#CCCCCC><i>Aşağıdaki etkinliklerle Defne ile vakit geçirip şüphesini düşürebilirsin. (Günlük hak dolduğunda gün biter!)</i></color>\n";
+                ? "<color=#FF4D4D><b>[UYARI!] Defne'nin şüphesi çok yükseldi! Hemen bir etkinlik yapmazsan senden ayrılıp seni emniyete ihbar edebilir!</b></color>\n"
+                : "<color=#2E9E4F><i>Aşağıdaki etkinliklerle Defne ile vakit geçirip şüphesini düşürebilirsin. (Günlük hak dolduğunda gün biter!)</i></color>\n";
 
             kizArkadasBilgiText.text =
                 hakSatiri + uyari + "\n" +
@@ -9440,7 +9440,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             sonGelistirmeBildirimi +=
                 "<color=#FF88CC><b>[DEFNE İLE ETKİNLİK: " + etkinlikAdi + "]</b></color> " +
                 "Şüphe <b>-%" + (int)supheDususu + "</b>, Mutluluk <b>+%" + (int)defneMutlulukArtis + "</b>! " +
-                "<color=#00FFAA>Bugün <b>" + kalan + " etkinlik hakkın daha</b> kaldı (Gün henüz bitmedi)!</color>\n";
+                "<color=#33FF66>Bugün <b>" + kalan + " etkinlik hakkın daha</b> kaldı (Gün henüz bitmedi)!</color>\n";
             KizArkadasBilgiPaneliniGuncelle();
             UIGuncelle(true);
             return;
@@ -9695,9 +9695,9 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             isimsizSantajText.text =
                 "İsimsiz bir numara aradı ve senin bugüne kadar yaptığın tüm dolandırıcılıklarla ilgili bilinmeyen ne varsa sana tek tek söyledi!\n\n" +
-                "<i>\"<b><color=#FF5555>20 gün içinde</color></b> (Gün " + santajSonGun + " sonuna kadar) istediğim miktar olan " +
-                "<b><color=#FFD700>" + ((int)santajIstenenMiktar).ToString("N0") + " TL</color></b>'yi bana vermezsen bu dosyayı emniyete veririm!\"</i>\n\n" +
-                "<size=13><color=#CCCCCC>(İstenen Tutar: Mevcut servetinin 1.55 katı | Parayı topladığında sağdaki 'Şantajı Öde' butonuna bas!)</color></size>";
+                "<i>\"<b><color=#FF4D4D>20 gün içinde</color></b> (Gün " + santajSonGun + " sonuna kadar) istediğim miktar olan " +
+                "<b><color=#FFB000>" + ((int)santajIstenenMiktar).ToString("N0") + " TL</color></b>'yi bana vermezsen bu dosyayı emniyete veririm!\"</i>\n\n" +
+                "<size=13><color=#2E9E4F>(İstenen Tutar: Mevcut servetinin 1.55 katı | Parayı topladığında sağdaki 'Şantajı Öde' butonuna bas!)</color></size>";
         }
 
         UIGuncelle(true);
@@ -9745,7 +9745,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 float eksik = santajIstenenMiktar - para;
                 int kalanGun = Mathf.Max(0, santajSonGun - suankiGun);
                 diyalogText.text =
-                    "<color=#FF5555><b>[YETERSİZ BAKİYE — ŞANTAJ ÖDENEMEDİ!]</b></color>\n" +
+                    "<color=#FF4D4D><b>[YETERSİZ BAKİYE — ŞANTAJ ÖDENEMEDİ!]</b></color>\n" +
                     "İstenen Tutar: <b>" + ((int)santajIstenenMiktar).ToString("N0") + " TL</b> | " +
                     "Eksik: <b>" + ((int)eksik).ToString("N0") + " TL</b> | " +
                     "Kalan Süre: <b>" + kalanGun + " Gün</b>\n" +
@@ -9807,7 +9807,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         }
 
         altinciSeviyeAktif = true;
-        sonGelistirmeBildirimi += "<color=#00FF88><b>* [ŞANTAJ ÖDENDİ — DOSYA İMHA EDİLDİ!] 5. Seviye tamamlandı, 6. Seviye başladı! *</b></color>\n";
+        sonGelistirmeBildirimi += "<color=#33FF66><b>* [ŞANTAJ ÖDENDİ — DOSYA İMHA EDİLDİ!] 5. Seviye tamamlandı, 6. Seviye başladı! *</b></color>\n";
         UIGuncelle(true);
         if (!sekizinciSeviyeAktif) OyunuKaydet();
         UcuncuSeviyeAkisiniYonet();
@@ -10058,8 +10058,8 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (sorguSoruText != null)
         {
             string tepkiSatiri = !string.IsNullOrEmpty(oncekiTepki)
-                ? "<color=#00FFAA><i>" + oncekiTepki + "</i></color>\n\n"
-                : "<color=#FFAA00><i>Risk barı tetiklendi ve emniyete götürüldün! Tutuklanmamak için tüm soruları doğru yanıtla!</i></color>\n\n";
+                ? "<color=#33FF66><i>" + oncekiTepki + "</i></color>\n\n"
+                : "<color=#FFB000><i>Risk barı tetiklendi ve emniyete götürüldün! Tutuklanmamak için tüm soruları doğru yanıtla!</i></color>\n\n";
             sorguSoruText.text = tepkiSatiri + "<b>" + asama.kurbanCumlesi + "</b>";
         }
 
@@ -10095,10 +10095,10 @@ public partial class OyunYoneticisi : MonoBehaviour
 
                 string uyari = sorguGecirmeSayisi == 1
                     ? "Bir dahaki yakalanmada <b>6 diyaloglu çok daha zor</b> bir sorguya alınacaksın!"
-                    : "<color=#FF6666><b>SON UYARI:</b> 3. kez yakalanırsan sorgusuz doğrudan tutuklanacaksın!</color>";
+                    : "<color=#FF4D4D><b>SON UYARI:</b> 3. kez yakalanırsan sorgusuz doğrudan tutuklanacaksın!</color>";
 
                 sonGelistirmeBildirimi +=
-                    "<color=#00FF88><b>[+ " + sorguGecirmeSayisi + ". SORGUDAN KURTULDUN!]</b></color> " +
+                    "<color=#33FF66><b>[+ " + sorguGecirmeSayisi + ". SORGUDAN KURTULDUN!]</b></color> " +
                     asama.basariliTepki + " (Risk %35'e indi). " + uyari + "\n";
 
                 if (sorguPaneli != null) sorguPaneli.SetActive(false);
@@ -10140,7 +10140,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             para += netEkipGeliri;
             mutluluk = Mathf.Clamp(mutluluk + 8f, 0f, 100f);
             sonGelistirmeBildirimi +=
-                "<color=#00FFAA><b>[EMRE EKİP RAPORU]</b></color> Emre arka planda operasyonları yürüttü: <b>+45.000 TL gelir, -10.000 TL gider (Net +35.000 TL)</b> ve <b>+%8 Mutluluk</b>!\n";
+                "<color=#33FF66><b>[EMRE EKİP RAPORU]</b></color> Emre arka planda operasyonları yürüttü: <b>+45.000 TL gelir, -10.000 TL gider (Net +35.000 TL)</b> ve <b>+%8 Mutluluk</b>!\n";
         }
     }
 
@@ -10244,25 +10244,25 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bTmp.alignment = TextAlignmentOptions.Center;
                 bTmp.color = Color.white;
                 bTmp.text =
-                    "<b><color=#FFD700>* 7. SEVİYE — EKİBİNİ KUR (3 FARKLI SENARYO) *</color></b>\n" +
+                    "<b><color=#FFB000>* 7. SEVİYE — EKİBİNİ KUR (3 FARKLI SENARYO) *</color></b>\n" +
                     "Artık tek başına değilsin. İşleri büyütmek istiyorsun. 3 tane çaylak adam yanına geldi ve \"Senin yanında çalışmak istiyoruz.\" dediler. Sen 3'ünden birini seçeceksin:";
 
                 // 3 Çaylak Profil Kartı
                 string[] kartYazilari = {
-                    "<b><color=#00FFFF>1) KEREM \"GÖLGE\" (22)</color></b>\n<size=11><i>Siber Güvenlik & Yazılım Çaylağı</i></size>\n\n" +
-                    "<color=#00FF88><b>AVANTAJLAR:</b>\n• Tüm işlemlerde Risk artışı -%35 azalır!\n• Dijital izleri temizler: Defne şüphe artışı yarıya iner (+%6)!</color>\n\n" +
-                    "<color=#FF6666><b>DEZAVANTAJLAR:</b>\n• Teknoloji ve sunucu payı olarak her vurgundan %25 keser.\n• İkna bonusu yoktur.</color>\n\n" +
-                    "<b><color=#FFD700>[SENARYO 1: GİZLİ AĞ SEÇ]</color></b>",
+                    "<b><color=#33E0E0>1) KEREM \"GÖLGE\" (22)</color></b>\n<size=11><i>Siber Güvenlik & Yazılım Çaylağı</i></size>\n\n" +
+                    "<color=#33FF66><b>AVANTAJLAR:</b>\n• Tüm işlemlerde Risk artışı -%35 azalır!\n• Dijital izleri temizler: Defne şüphe artışı yarıya iner (+%6)!</color>\n\n" +
+                    "<color=#FF4D4D><b>DEZAVANTAJLAR:</b>\n• Teknoloji ve sunucu payı olarak her vurgundan %25 keser.\n• İkna bonusu yoktur.</color>\n\n" +
+                    "<b><color=#FFB000>[SENARYO 1: GİZLİ AĞ SEÇ]</color></b>",
 
-                    "<b><color=#FFAA00>2) TARIK \"TATLI DİL\" (26)</color></b>\n<size=11><i>İkna & Saha Pazarlık Çaylağı</i></size>\n\n" +
-                    "<color=#00FF88><b>AVANTAJLAR:</b>\n• Her vurgundan +%40 ekstra gelir!\n• Yüksek tutarlarda +%20 ikna şansı!\n• Rüşvet ve Bağışta %25 indirim!</color>\n\n" +
-                    "<color=#FF6666><b>DEZAVANTAJLAR:</b>\n• Çok dikkat çeker: Risk artışı +%30 fazladır!\n• Defne şüphe artışı +%16'ya çıkar!</color>\n\n" +
-                    "<b><color=#FFD700>[SENARYO 2: BÜYÜK VURGUN SEÇ]</color></b>",
+                    "<b><color=#FFB000>2) TARIK \"TATLI DİL\" (26)</color></b>\n<size=11><i>İkna & Saha Pazarlık Çaylağı</i></size>\n\n" +
+                    "<color=#33FF66><b>AVANTAJLAR:</b>\n• Her vurgundan +%40 ekstra gelir!\n• Yüksek tutarlarda +%20 ikna şansı!\n• Rüşvet ve Bağışta %25 indirim!</color>\n\n" +
+                    "<color=#FF4D4D><b>DEZAVANTAJLAR:</b>\n• Çok dikkat çeker: Risk artışı +%30 fazladır!\n• Defne şüphe artışı +%16'ya çıkar!</color>\n\n" +
+                    "<b><color=#FFB000>[SENARYO 2: BÜYÜK VURGUN SEÇ]</color></b>",
 
-                    "<b><color=#88FF88>3) EMRE \"HIZLI\" (24)</color></b>\n<size=11><i>Saha Operasyon & Lojistik Çaylağı</i></size>\n\n" +
-                    "<color=#00FF88><b>AVANTAJLAR:</b>\n• Her gün +45.000 TL pasif ekip geliri ve +%8 Mutluluk!\n• Günlük Defne etkinlik hakkına kalıcı +1 bonus!</color>\n\n" +
-                    "<color=#FF6666><b>DEZAVANTAJLAR:</b>\n• Her gün -10.000 TL ekip masrafı kesilir.\n• %18 ihtimalle acemi hatası yapıp +12 Risk ekler!</color>\n\n" +
-                    "<b><color=#FFD700>[SENARYO 3: EKİP SİSTEMİ SEÇ]</color></b>"
+                    "<b><color=#33FF66>3) EMRE \"HIZLI\" (24)</color></b>\n<size=11><i>Saha Operasyon & Lojistik Çaylağı</i></size>\n\n" +
+                    "<color=#33FF66><b>AVANTAJLAR:</b>\n• Her gün +45.000 TL pasif ekip geliri ve +%8 Mutluluk!\n• Günlük Defne etkinlik hakkına kalıcı +1 bonus!</color>\n\n" +
+                    "<color=#FF4D4D><b>DEZAVANTAJLAR:</b>\n• Her gün -10.000 TL ekip masrafı kesilir.\n• %18 ihtimalle acemi hatası yapıp +12 Risk ekler!</color>\n\n" +
+                    "<b><color=#FFB000>[SENARYO 3: EKİP SİSTEMİ SEÇ]</color></b>"
                 };
 
                 Color[] kartRenkleri = {
@@ -10350,7 +10350,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             senaryoMesaji = "<b>Senaryo 3 (Emre 'Hızlı') Başladı!</b> Her gün net +35.000 TL ekip geliri, +%8 Mutluluk ve kalıcı +1 günlük Defne etkinliği kazandın; ancak Emre %18 ihtimalle acemi hatası yapıp +12 Risk yükleyebilir!";
         }
 
-        sonGelistirmeBildirimi += "<color=#FFD700><b>* [7. SEVİYE EKİP KURULDU!] *</b></color> " + senaryoMesaji + "\n";
+        sonGelistirmeBildirimi += "<color=#FFB000><b>* [7. SEVİYE EKİP KURULDU!] *</b></color> " + senaryoMesaji + "\n";
 
         if (caylakSecimPaneli != null) caylakSecimPaneli.SetActive(false);
         UIGuncelle(true);

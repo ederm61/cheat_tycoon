@@ -90,7 +90,7 @@ public partial class OyunYoneticisi
     public string SayginlikHudMetni()
     {
         float riskDususu = sayginlik * 0.25f;
-        return "\n<b>" + SayginlikYoluAdi() + " | Saygınlık:</b> <color=#00FFAA>%" + (int)sayginlik + " (-" + riskDususu.ToString("0.0") + " Risk)</color>";
+        return "\n<b>" + SayginlikYoluAdi() + " | Saygınlık:</b> <color=#33FF66>%" + (int)sayginlik + " (-" + riskDususu.ToString("0.0") + " Risk)</color>";
     }
 
     public void SayginlikRiskEtkisiUygula(ref float finalRisk)
@@ -138,7 +138,7 @@ public partial class OyunYoneticisi
             riskSeviyesi = Mathf.Clamp(riskSeviyesi - riskDususu, 0f, 100f);
 
             sonGelistirmeBildirimi +=
-                "<color=#FFD700><b>[HOLDİNG GÜNLÜK RAPORU]</b></color> Net <b>+50.000 TL</b> temettü, <b>+4 Saygınlık</b> (Risk <b>-" + riskDususu.ToString("0.0") + "</b> düştü), ancak yoğun toplantılardan <b>-%5 Mutluluk</b>!\n";
+                "<color=#FFB000><b>[HOLDİNG GÜNLÜK RAPORU]</b></color> Net <b>+50.000 TL</b> temettü, <b>+4 Saygınlık</b> (Risk <b>-" + riskDususu.ToString("0.0") + "</b> düştü), ancak yoğun toplantılardan <b>-%5 Mutluluk</b>!\n";
         }
         else if (secilenSayginlikYolu == 2)
         {
@@ -162,7 +162,7 @@ public partial class OyunYoneticisi
             riskSeviyesi = Mathf.Clamp(riskSeviyesi - riskDususu, 0f, 100f);
 
             sonGelistirmeBildirimi +=
-                "<color=#00FFAA><b>[FUTBOL KULÜBÜ GÜNLÜK RAPORU]</b></color> <b>+6 Saygınlık</b> (Risk <b>-" + riskDususu.ToString("0.0") + "</b> düştü), <b>+%10 Mutluluk</b> | Kulüp Gideri (-55.000 TL)" + macNotu + "!\n";
+                "<color=#33FF66><b>[FUTBOL KULÜBÜ GÜNLÜK RAPORU]</b></color> <b>+6 Saygınlık</b> (Risk <b>-" + riskDususu.ToString("0.0") + "</b> düştü), <b>+%10 Mutluluk</b> | Kulüp Gideri (-55.000 TL)" + macNotu + "!\n";
         }
     }
 
@@ -207,32 +207,32 @@ public partial class OyunYoneticisi
                 bTmp.alignment = TextAlignmentOptions.Center;
                 bTmp.color = Color.white;
                 bTmp.text =
-                    "<b><color=#FFD700>* YENİ DÖNEM — SAYGINLIK SİSTEMİ AÇILIYOR *</color></b>\n" +
+                    "<b><color=#FFB000>* YENİ DÖNEM — SAYGINLIK SİSTEMİ AÇILIYOR *</color></b>\n" +
                     "Artık iyi bir dolandırıcıdan çok daha fazlasını, saygın bir iş adamı olmayı istiyorsun. Bunun için önünde iki seçenek var: Kendi holdingini kur veya bir futbol kulübü satın al.\n" +
-                    "<size=11><color=#00FFAA>(Saygınlık parametresi eklenecek: Saygınlık arttıkça Risk barı saygınlığın 0.25 oranında düşer!)</color></size>";
+                    "<size=11><color=#33FF66>(Saygınlık parametresi eklenecek: Saygınlık arttıkça Risk barı saygınlığın 0.25 oranında düşer!)</color></size>";
 
                 string[] kartYazilari = {
-                    "<b><color=#FFD700>1) KENDİ HOLDİNGİNİ KUR</color></b>\n<size=11><i>Kurumsal Güç & Finansal İstikrar Yolu</i></size>\n\n" +
-                    "<color=#00FF88><b>AVANTAJLAR:</b>\n" +
+                    "<b><color=#FFB000>1) KENDİ HOLDİNGİNİ KUR</color></b>\n<size=11><i>Kurumsal Güç & Finansal İstikrar Yolu</i></size>\n\n" +
+                    "<color=#33FF66><b>AVANTAJLAR:</b>\n" +
                     "• +25 Başlangıç Saygınlığı (her gün +4 Saygınlık)\n" +
                     "• Her gün +80.000 TL kurumsal temettü geliri\n" +
                     "• Bağış yaptığında ekstra +10 Saygınlık\n" +
                     "• Kurumsal kalkan: Dolandırıcılıkta Risk -%15 azalır</color>\n\n" +
-                    "<color=#FF6666><b>DEZAVANTAJLAR:</b>\n" +
+                    "<color=#FF4D4D><b>DEZAVANTAJLAR:</b>\n" +
                     "• Her gün -30.000 TL şirket işletme gideri\n" +
                     "• Yoğun iş yükü: Her gün -%5 Mutluluk ve -%4 Defne Mutluluk</color>\n\n" +
-                    "<b><color=#00FFFF>[HOLDİNG KUR VE DEVAM ET]</color></b>",
+                    "<b><color=#33E0E0>[HOLDİNG KUR VE DEVAM ET]</color></b>",
 
-                    "<b><color=#00FFAA>2) BİR FUTBOL KULÜBÜ SATIN AL</color></b>\n<size=11><i>Medya Gücü, Taraftar Sevgisi & Büyük Prestij Yolu</i></size>\n\n" +
-                    "<color=#00FF88><b>AVANTAJLAR:</b>\n" +
+                    "<b><color=#33FF66>2) BİR FUTBOL KULÜBÜ SATIN AL</color></b>\n<size=11><i>Medya Gücü, Taraftar Sevgisi & Büyük Prestij Yolu</i></size>\n\n" +
+                    "<color=#33FF66><b>AVANTAJLAR:</b>\n" +
                     "• +35 Başlangıç Saygınlığı (her gün +6 Saygınlık)\n" +
                     "• Her gün +%10 Mutluluk ve +%8 Defne Mutluluk\n" +
                     "• Her 2 günde 1 maç günü +120.000 TL gelir\n" +
                     "• Medya gücüyle her vurgundan +%20 ekstra kazanç</color>\n\n" +
-                    "<color=#FF6666><b>DEZAVANTAJLAR:</b>\n" +
+                    "<color=#FF4D4D><b>DEZAVANTAJLAR:</b>\n" +
                     "• Her gün -55.000 TL futbolcu maaşı ve kulüp gideri\n" +
                     "• Sürekli kameralar önündesin: İşlemlerde Risk +%20 artar</color>\n\n" +
-                    "<b><color=#00FFFF>[FUTBOL KULÜBÜ AL VE DEVAM ET]</color></b>"
+                    "<b><color=#33E0E0>[FUTBOL KULÜBÜ AL VE DEVAM ET]</color></b>"
                 };
 
                 Color[] kartRenkleri = {
@@ -314,7 +314,7 @@ public partial class OyunYoneticisi
             ? "<b>Kendi Holdingini Kurdun!</b> (+25 Saygınlık, Risk -" + ilkRiskDususu.ToString("0.0") + " düştü! Her gün +50.000 TL net temettü & +4 Saygınlık, ancak -%5 Mutluluk)."
             : "<b>Bir Futbol Kulübü Satın Aldın!</b> (+35 Saygınlık, Risk -" + ilkRiskDususu.ToString("0.0") + " düştü! Her gün +6 Saygınlık & +%10 Mutluluk & 2 günde 1 maç geliri, ancak -55.000 TL maaş gideri & +%20 işlem riski).";
 
-        sonGelistirmeBildirimi += "<color=#FFD700><b>* [SAYGINLIK SİSTEMİ AKTİF!] *</b></color> " + yolMesaji + "\n";
+        sonGelistirmeBildirimi += "<color=#FFB000><b>* [SAYGINLIK SİSTEMİ AKTİF!] *</b></color> " + yolMesaji + "\n";
 
         if (sayginlikSecimPaneli != null) sayginlikSecimPaneli.SetActive(false);
         MarketButonlariniGuncelle();

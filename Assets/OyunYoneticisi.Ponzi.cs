@@ -325,7 +325,7 @@ public partial class OyunYoneticisi
                 seviyeGecisText = seviyeGecisPaneli.GetComponentInChildren<TMP_Text>();
 
             if (seviyeGecisText != null)
-                seviyeGecisText.text = "<b>8. SEVİYE</b>\n<size=24><color=#FFD700>PONZİ SİSTEMİ KURULUMU</color></size>";
+                seviyeGecisText.text = "<b>8. SEVİYE</b>\n<size=24><color=#FFB000>PONZİ SİSTEMİ KURULUMU</color></size>";
 
             if (seviyeGecisCanvasGroup != null)
             {
@@ -803,12 +803,12 @@ public partial class OyunYoneticisi
 
         if (ponziDurumText != null)
         {
-            string guvenRenk = sistemGuven >= 50f ? "#00FF88" : (sistemGuven >= 25f ? "#FFAA00" : "#FF6666");
+            string guvenRenk = sistemGuven >= 50f ? "#33FF66" : (sistemGuven >= 25f ? "#FFB000" : "#FF4D4D");
             string defneDurum = kizArkadasTavlandi ? " | Defne Şüphe: <color=#FF88CC>%" + (int)defneSuphe + "</color>" : "";
             ponziDurumText.text =
-                "<b>Kasa: <color=#00FF88>" + ((int)para).ToString("N0") + " TL</color></b> | " +
+                "<b>Kasa: <color=#33FF66>" + ((int)para).ToString("N0") + " TL</color></b> | " +
                 "<b>Sistem Güven: <color=" + guvenRenk + ">%" + (int)sistemGuven + "</color></b> | " +
-                "<b>Üye: <color=#FFD700>" + ponziUyeSayisi + "</color></b>" + defneDurum;
+                "<b>Üye: <color=#FFB000>" + ponziUyeSayisi + "</color></b>" + defneDurum;
         }
 
         if (ponziKarPayiBtn != null)
@@ -837,8 +837,8 @@ public partial class OyunYoneticisi
             {
                 ponziProfilVeSoruText.text =
                     bildirimEk +
-                    "<b><color=#FFD700>ADAY #" + ((ponziAdayIndex % ponziYatirimciHavuzu.Length) + 1) + ": " + aday.ad + "</color></b>\n" +
-                    "<size=10.5><color=#CCCCCC><i>" + aday.biyografiNotu + "</i></color></size>\n" +
+                    "<b><color=#FFB000>ADAY #" + ((ponziAdayIndex % ponziYatirimciHavuzu.Length) + 1) + ": " + aday.ad + "</color></b>\n" +
+                    "<size=10.5><color=#2E9E4F><i>" + aday.biyografiNotu + "</i></color></size>\n" +
                     "<b>[İKNA " + (ponziDiyalogAdimi + 1) + "/3] " + aday.ad + ":</b> <i>\"" + asama.kurbanCumlesi + "\"</i>";
             }
 
@@ -857,8 +857,8 @@ public partial class OyunYoneticisi
             {
                 ponziProfilVeSoruText.text =
                     bildirimEk +
-                    "<b><color=#00FF88>+ " + aday.ad + " 3/3 İKNA OLDU — TEKLİF MASASI!</color></b>\n" +
-                    "<size=10.5><color=#CCCCCC><i>" + aday.biyografiNotu + "</i></color></size>\n" +
+                    "<b><color=#33FF66>+ " + aday.ad + " 3/3 İKNA OLDU — TEKLİF MASASI!</color></b>\n" +
+                    "<size=10.5><color=#2E9E4F><i>" + aday.biyografiNotu + "</i></color></size>\n" +
                     "Adayın kişiliğini analiz edip <b>Giriş Parasını</b> ve <b>Vaat Edilen Getiriyi</b> dikkatlice belirle!";
             }
 
@@ -866,9 +866,9 @@ public partial class OyunYoneticisi
             {
                 float vaadedilenOdeme = ponziTeklifGirisParasi * (1f + ponziTeklifVaatYuzdesi / 100f);
                 ponziTeklifOzetText.text =
-                    "<b>Alınacak Giriş Parası: <color=#00FF88>" + ((int)ponziTeklifGirisParasi).ToString("N0") + " TL</color>  |  " +
-                    "Vaat Edilen Getiri: <color=#FFD700>%" + ponziTeklifVaatYuzdesi + "</color></b>\n" +
-                    "<size=11><color=#DDDDDD>(Adaya Vaat Edilen Geri Ödeme: " + ((int)vaadedilenOdeme).ToString("N0") + " TL)</color></size>";
+                    "<b>Alınacak Giriş Parası: <color=#33FF66>" + ((int)ponziTeklifGirisParasi).ToString("N0") + " TL</color>  |  " +
+                    "Vaat Edilen Getiri: <color=#FFB000>%" + ponziTeklifVaatYuzdesi + "</color></b>\n" +
+                    "<size=11><color=#2E9E4F>(Adaya Vaat Edilen Geri Ödeme: " + ((int)vaadedilenOdeme).ToString("N0") + " TL)</color></size>";
             }
         }
     }
@@ -928,8 +928,8 @@ public partial class OyunYoneticisi
         {
             ponziDiyalogAdimi++;
             string mesaj = ponziDiyalogAdimi < 3
-                ? "<color=#00FF88><b>[+ İKNA " + ponziDiyalogAdimi + "/3 BAŞARILI!] Aday ilgilenmeye başladı!</b></color>"
-                : "<color=#00FF88><b>[+ 3/3 TAMAMLANDI!] Şimdi teklifini sun!</b></color>";
+                ? "<color=#33FF66><b>[+ İKNA " + ponziDiyalogAdimi + "/3 BAŞARILI!] Aday ilgilenmeye başladı!</b></color>"
+                : "<color=#33FF66><b>[+ 3/3 TAMAMLANDI!] Şimdi teklifini sun!</b></color>";
             PonziPaneliniGuncelle(mesaj);
         }
         else
@@ -943,7 +943,7 @@ public partial class OyunYoneticisi
             if (sistemGuven <= 0f) { PonziSistemiCoktuSonu(); return; }
             if (PonziGorusmeGunuIlerlet()) return;
 
-            PonziPaneliniGuncelle("<color=#FF5555><b>[İKNA BAŞARISIZ!] Aday şüphelendi ve masadan kalktı (Güven -%8, Risk +6). Sıradaki aday geldi!</b></color>");
+            PonziPaneliniGuncelle("<color=#FF4D4D><b>[İKNA BAŞARISIZ!] Aday şüphelendi ve masadan kalktı (Güven -%8, Risk +6). Sıradaki aday geldi!</b></color>");
         }
     }
 
@@ -970,7 +970,7 @@ public partial class OyunYoneticisi
             sistemGuven = Mathf.Clamp(sistemGuven - 4f, 0f, 100f);
             UIGuncelle(true);
             if (sistemGuven <= 0f) { PonziSistemiCoktuSonu(); return; }
-            PonziPaneliniGuncelle("<color=#FFAA00><b>[TUTAR FAZLA!] " + aday.ad + ": \"Bu giriş tutarı bütçemi aşıyor, biraz düşür!\" (Güven -%4)</b></color>");
+            PonziPaneliniGuncelle("<color=#FFB000><b>[TUTAR FAZLA!] " + aday.ad + ": \"Bu giriş tutarı bütçemi aşıyor, biraz düşür!\" (Güven -%4)</b></color>");
             return;
         }
 
@@ -979,7 +979,7 @@ public partial class OyunYoneticisi
             sistemGuven = Mathf.Clamp(sistemGuven - 5f, 0f, 100f);
             UIGuncelle(true);
             if (sistemGuven <= 0f) { PonziSistemiCoktuSonu(); return; }
-            PonziPaneliniGuncelle("<color=#FFAA00><b>[VAAT YETERSİZ!] " + aday.ad + ": \"Bu kadar az kâr için paramı bağlamam, oranı yükselt!\" (Güven -%5)</b></color>");
+            PonziPaneliniGuncelle("<color=#FFB000><b>[VAAT YETERSİZ!] " + aday.ad + ": \"Bu kadar az kâr için paramı bağlamam, oranı yükselt!\" (Güven -%5)</b></color>");
             return;
         }
 
@@ -992,7 +992,7 @@ public partial class OyunYoneticisi
             UIGuncelle(true);
             if (sistemGuven <= 0f) { PonziSistemiCoktuSonu(); return; }
             if (PonziGorusmeGunuIlerlet()) return;
-            PonziPaneliniGuncelle("<color=#FF6666><b>[ÇOK RİSKLİ BULDU!] " + aday.ad + ": \"Bu kadar uçuk vaat dolandırıcılık kokuyor, yokum!\" (Güven -%12, Risk +8)</b></color>");
+            PonziPaneliniGuncelle("<color=#FF4D4D><b>[ÇOK RİSKLİ BULDU!] " + aday.ad + ": \"Bu kadar uçuk vaat dolandırıcılık kokuyor, yokum!\" (Güven -%12, Risk +8)</b></color>");
             return;
         }
 
@@ -1032,7 +1032,7 @@ public partial class OyunYoneticisi
         if (PonziGorusmeGunuIlerlet()) return;
 
         string guvenNotu = guvenDegisim >= 0 ? "+%" + (int)guvenDegisim + " Güven" : (int)guvenDegisim + "% Güven (yüksek vaat baskısı)";
-        PonziPaneliniGuncelle("<color=#00FF88><b>* [SİSTEME KATILDI!] +" + ((int)ponziTeklifGirisParasi).ToString("N0") + " TL kasaya girdi (" + guvenNotu + ")! Sıradaki aday hazır!</b></color>");
+        PonziPaneliniGuncelle("<color=#33FF66><b>* [SİSTEME KATILDI!] +" + ((int)ponziTeklifGirisParasi).ToString("N0") + " TL kasaya girdi (" + guvenNotu + ")! Sıradaki aday hazır!</b></color>");
     }
 
     private IEnumerator DokuzuncuSeviyeGecisRoutine()
@@ -1089,7 +1089,7 @@ public partial class OyunYoneticisi
 
         dokuzuncuSeviyeAktif = true;
         sonGelistirmeBildirimi +=
-            "<color=#FFD700><b>* 8. SEVİYE TAMAMLANDI — 9. SEVİYE BAŞLADI! *</b></color>\n" +
+            "<color=#FFB000><b>* 8. SEVİYE TAMAMLANDI — 9. SEVİYE BAŞLADI! *</b></color>\n" +
             "Ponzi sisteminde " + ponziUyeSayisi + " yatırımcıyla hedef servet olan <b>" + ((int)ponziHedefPara).ToString("N0") + " TL</b>'ye ulaştın!\n";
 
         AnaOyunEkraninaDon();
@@ -1106,14 +1106,14 @@ public partial class OyunYoneticisi
         if (para < maliyet)
         {
             YetersizBakiyeUyarisiGoster(maliyet);
-            PonziPaneliniGuncelle("<color=#FF5555><b>[YETERSİZ BAKİYE!] Kâr payı dağıtmak için " + ((int)maliyet).ToString("N0") + " TL gerekiyor!</b></color>");
+            PonziPaneliniGuncelle("<color=#FF4D4D><b>[YETERSİZ BAKİYE!] Kâr payı dağıtmak için " + ((int)maliyet).ToString("N0") + " TL gerekiyor!</b></color>");
             return;
         }
 
         para -= maliyet;
         sistemGuven = Mathf.Clamp(sistemGuven + 22f, 0f, 100f);
         UIGuncelle(true);
-        PonziPaneliniGuncelle("<color=#00FFAA><b>[+ KÂR PAYI DAĞITILDI!] Üyelere -" + ((int)maliyet).ToString("N0") + " TL ödendi, Sistem Güveni +%22 yükseldi!</b></color>");
+        PonziPaneliniGuncelle("<color=#33FF66><b>[+ KÂR PAYI DAĞITILDI!] Üyelere -" + ((int)maliyet).ToString("N0") + " TL ödendi, Sistem Güveni +%22 yükseldi!</b></color>");
     }
 
     public void PonziGunlukEtkiUygula()
@@ -1122,7 +1122,7 @@ public partial class OyunYoneticisi
 
         float gunlukGuvenKaybi = ponziOrtalamaVaat > 70f ? 12f : 7f;
         sistemGuven = Mathf.Clamp(sistemGuven - gunlukGuvenKaybi, 0f, 100f);
-        sonGelistirmeBildirimi += "<color=#CC88FF><b>[PONZİ GÜNLÜK GÜVEN]</b></color> Sistemdeki beklentiler yüzünden <b>Sistem Güveni -%" + (int)gunlukGuvenKaybi + "</b> (Şu an: %" + (int)sistemGuven + ")!\n";
+        sonGelistirmeBildirimi += "<color=#FFB000><b>[PONZİ GÜNLÜK GÜVEN]</b></color> Sistemdeki beklentiler yüzünden <b>Sistem Güveni -%" + (int)gunlukGuvenKaybi + "</b> (Şu an: %" + (int)sistemGuven + ")!\n";
 
         if (sistemGuven <= 0f)
         {

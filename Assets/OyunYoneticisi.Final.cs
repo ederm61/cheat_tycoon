@@ -204,9 +204,9 @@ public partial class OyunYoneticisi
                 iTmp.enableAutoSizing = true; iTmp.fontSizeMin = 11f; iTmp.fontSizeMax = 15.5f;
                 iTmp.alignment = TextAlignmentOptions.Center; iTmp.color = Color.white;
                 iTmp.text =
-                    "Saygınlığın <b><color=#00FF88>%90'ı aştı</color></b>! Ülkenin en çok izlenen canlı tartışma programından özel davet aldın!\n\n" +
+                    "Saygınlığın <b><color=#33FF66>%90'ı aştı</color></b>! Ülkenin en çok izlenen canlı tartışma programından özel davet aldın!\n\n" +
                     "• Canlı yayında <b>10 zorlu soru-cevap diyaloguna</b> çıkacaksın.\n" +
-                    "• <color=#FFAA00>Her yanlış cevapta Saygınlığın <b>-%5 düşer</b> ve Risk barın artar, ancak yayın devam eder!</color>\n" +
+                    "• <color=#FFB000>Her yanlış cevapta Saygınlığın <b>-%5 düşer</b> ve Risk barın artar, ancak yayın devam eder!</color>\n" +
                     "• Program bittiğinde 9. Seviye sona erecek ve <b>10. SEVİYE (FİNAL)</b> başlayacak!";
 
                 GameObject btnGo = new GameObject("Btn_TvKatil", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -456,7 +456,7 @@ public partial class OyunYoneticisi
             tvBaslikText.text = "<b>[CANLI TV YAYINI | SORU " + (tvAdimIndex + 1) + "/10]</b>";
 
         if (tvDurumText != null)
-            tvDurumText.text = "<b>Saygınlık: <color=#00FFAA>%" + (int)sayginlik + "</color>  |  Risk Barı: <color=#FF6666>%" + (int)riskSeviyesi + "</color></b>";
+            tvDurumText.text = "<b>Saygınlık: <color=#33FF66>%" + (int)sayginlik + "</color>  |  Risk Barı: <color=#FF4D4D>%" + (int)riskSeviyesi + "</color></b>";
 
         if (tvSoruText != null)
         {
@@ -484,14 +484,14 @@ public partial class OyunYoneticisi
         if (secilen == asama.dogruSecenek)
         {
             sayginlik = Mathf.Clamp(sayginlik + 1f, 0f, 100f);
-            tepki = "<color=#00FF88><i>" + asama.basariliTepki + "</i></color>";
+            tepki = "<color=#33FF66><i>" + asama.basariliTepki + "</i></color>";
         }
         else
         {
             // Yanlış cevapta saygınlık %5 düşer ve risk artar, ama diyalog devam eder!
             sayginlik = Mathf.Clamp(sayginlik - 5f, 0f, 100f);
             riskSeviyesi = Mathf.Clamp(riskSeviyesi + 6f, 0f, 100f);
-            tepki = "<color=#FF5555><b>[SAYGINLIK -%5 | RİSK +6]</b> <i>" + asama.basarisizTepki + "</i></color>";
+            tepki = "<color=#FF4D4D><b>[SAYGINLIK -%5 | RİSK +6]</b> <i>" + asama.basarisizTepki + "</i></color>";
         }
 
         UIGuncelle(true);
@@ -537,7 +537,7 @@ public partial class OyunYoneticisi
                 seviyeGecisText = seviyeGecisPaneli.GetComponentInChildren<TMP_Text>();
 
             if (seviyeGecisText != null)
-                seviyeGecisText.text = "<b>10. SEVİYE</b>\n<size=28><color=#FF5555>FİNAL</color></size>";
+                seviyeGecisText.text = "<b>10. SEVİYE</b>\n<size=28><color=#FF4D4D>FİNAL</color></size>";
 
             if (seviyeGecisCanvasGroup != null)
             {
@@ -574,7 +574,7 @@ public partial class OyunYoneticisi
         onuncuSeviyeAktif = true;
         onuncuSeviyeTamamlananKurban = 0;
         sonGelistirmeBildirimi +=
-            "<color=#FF5555><b>* 10. SEVİYE (FİNAL) BAŞLADI! *</b></color>\n" +
+            "<color=#FF4D4D><b>* 10. SEVİYE (FİNAL) BAŞLADI! *</b></color>\n" +
             "Canlı TV yayını bitti! Kalan Saygınlığın: <b>%" + (int)sayginlik + "</b> (Finalde %80 ve üzeri kritik olacak!).\n" +
             "• <b>15 kurban</b> daha dolandırdığında büyük final yüzleşmesi başlayacak (Gün mantığı ve Defne takibi devam ediyor)!\n";
 
@@ -624,10 +624,10 @@ public partial class OyunYoneticisi
         else
         {
             finalDefneKonusmaText.text =
-                "<b><color=#FF5555>[3/3] TESLİM OLMA ÇAĞRISI</color></b>\n\n" +
+                "<b><color=#FF4D4D>[3/3] TESLİM OLMA ÇAĞRISI</color></b>\n\n" +
                 "Defne gözlerinin içine baktı:\n\n" +
                 "<i>\"Bugüne kadar yaptığın tüm dolandırıcılıkların ve Ponzi sisteminin eksiksiz dosyasını bütün belgeleriyle <b>emniyete sundum</b>. Bina sarıldı... Artık direnme, <b>teslim olmanı istiyorum.</b>\"</i>\n\n" +
-                "<size=13><color=#FFD700>(Mevcut Saygınlığın: %" + (int)sayginlik + " | Tutuksuz yargılanma eşiği: %80)</color></size>";
+                "<size=13><color=#FFB000>(Mevcut Saygınlığın: %" + (int)sayginlik + " | Tutuksuz yargılanma eşiği: %80)</color></size>";
             if (btnTxt != null) btnTxt.text = "<b>TESLİM OL (FİNAL SONUCUNU GÖR)</b>";
         }
     }
