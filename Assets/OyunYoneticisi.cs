@@ -20,6 +20,10 @@ public partial class OyunYoneticisi : MonoBehaviour
     public TMP_Text ekipmanDurumText; // VPN ve Ses Değiştirici kalan haklarını gösterir
     public Slider riskSlideri;
     private TextMeshProUGUI riskEtiketText;
+    private TextMeshProUGUI riskYuzdeText;
+    private Slider mutlulukBari;
+    private TextMeshProUGUI mutlulukYuzdeText;
+    private TextMeshProUGUI gunAltEtiketText;
 
     [Header("Paneller")]
     public GameObject kurbanPaneli;
@@ -322,7 +326,9 @@ public partial class OyunYoneticisi : MonoBehaviour
         AnaMenuKayitArayuzunuGuncelle();
         Tema.SahneyeKenarlikEkle(anaMenuGrubu, oyunIciGrubu, rehberGrubu);
         Tema.SahneyeButonStiliUygula(anaMenuGrubu, oyunIciGrubu, rehberGrubu);
-        Tema.SliderStili(riskSlideri, riskSeviyesi);
+        RiskYuzdeVeMutlulukBariniHazirla();
+        Tema.BarStili(riskSlideri, riskSeviyesi, false);
+        Tema.BarStili(mutlulukBari, mutluluk, true);
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (rehberGrubu != null) rehberGrubu.SetActive(false);
         if (yakalandinPaneli != null) yakalandinPaneli.SetActive(false);
@@ -392,8 +398,8 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rRt.anchorMin = new Vector2(0.5f, 0.5f);
                 rRt.anchorMax = new Vector2(0.5f, 0.5f);
                 rRt.pivot = new Vector2(0.5f, 0.5f);
-                rRt.anchoredPosition = new Vector2(280f, 166f);
-                rRt.sizeDelta = new Vector2(185f, 18f);
+                rRt.anchoredPosition = new Vector2(260f, 166f);
+                rRt.sizeDelta = new Vector2(145f, 16f);
             }
         }
 
@@ -405,8 +411,8 @@ public partial class OyunYoneticisi : MonoBehaviour
                 pRt.anchorMin = new Vector2(0.5f, 0.5f);
                 pRt.anchorMax = new Vector2(0.5f, 0.5f);
                 pRt.pivot = new Vector2(0.5f, 0.5f);
-                pRt.anchoredPosition = new Vector2(280f, 138f);
-                pRt.sizeDelta = new Vector2(195f, 24f);
+                pRt.anchoredPosition = new Vector2(280f, 141f);
+                pRt.sizeDelta = new Vector2(195f, 22f);
             }
             paraText.enableAutoSizing = true;
             paraText.fontSizeMin = 10f;
@@ -423,8 +429,8 @@ public partial class OyunYoneticisi : MonoBehaviour
                 mRt.anchorMin = new Vector2(0.5f, 0.5f);
                 mRt.anchorMax = new Vector2(0.5f, 0.5f);
                 mRt.pivot = new Vector2(0.5f, 0.5f);
-                mRt.anchoredPosition = new Vector2(280f, 112f);
-                mRt.sizeDelta = new Vector2(195f, 24f);
+                mRt.anchoredPosition = new Vector2(280f, 118f);
+                mRt.sizeDelta = new Vector2(195f, 20f);
             }
             mutlulukText.enableAutoSizing = true;
             mutlulukText.fontSizeMin = 10f;
@@ -441,7 +447,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 eRt.anchorMin = new Vector2(0.5f, 0.5f);
                 eRt.anchorMax = new Vector2(0.5f, 0.5f);
                 eRt.pivot = new Vector2(0.5f, 0.5f);
-                eRt.anchoredPosition = new Vector2(280f, 64f);
+                eRt.anchoredPosition = new Vector2(280f, 56f);
                 eRt.sizeDelta = new Vector2(198f, 60f);
             }
             ekipmanDurumText.enableAutoSizing = true;
@@ -563,7 +569,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     anaMenuCikisButonuObjesi = new GameObject("Button_AnaMenuCikis", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                     anaMenuCikisButonuObjesi.transform.SetParent(kurbanPaneli.transform, false);
 
-                    Tema.ButonStili(anaMenuCikisButonuObjesi.GetComponent<Button>(), Tema.Rol.Tehlike);
+                    Tema.ButonStili2(anaMenuCikisButonuObjesi.GetComponent<Button>(), Tema.Rol.Tehlike);
 
                     GameObject cTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                     cTxtGo.transform.SetParent(anaMenuCikisButonuObjesi.transform, false);
@@ -625,32 +631,36 @@ public partial class OyunYoneticisi : MonoBehaviour
                 mgRt.anchorMax = new Vector2(0.5f, 0.5f);
                 mgRt.pivot = new Vector2(0.5f, 0.5f);
                 mgRt.anchoredPosition = new Vector2(-42f, -108f);
-                mgRt.sizeDelta = new Vector2(430f, 98f);
+                mgRt.sizeDelta = new Vector2(430f, 124f);
             }
 
-            // Koyu opak arka plan kartı ekle ki hiçbir arka metinle karışmasın
+            // Tema 2.0 köşeli koyu opak arka plan kartı
             Image mgImg = miktarGirisPaneli.GetComponent<Image>();
             if (mgImg == null) mgImg = miktarGirisPaneli.AddComponent<Image>();
-            Tema.PanelStili(mgImg.gameObject);
+            Tema.PanelStili2(miktarGirisPaneli, Tema.Kenarlik);
 
-            Transform bilgiT = miktarGirisPaneli.transform.Find("Bilgi-Text");
+            Transform bilgiT = miktarGirisPaneli.transform.Find("Bilgi-Text")
+                ?? miktarGirisPaneli.transform.Find("Miktar_Input/Bilgi-Text");
             if (bilgiT != null)
             {
+                if (bilgiT.parent != miktarGirisPaneli.transform)
+                    bilgiT.SetParent(miktarGirisPaneli.transform, false);
+
                 RectTransform btRt = bilgiT.GetComponent<RectTransform>();
                 if (btRt != null)
                 {
                     btRt.anchorMin = new Vector2(0.5f, 0.5f);
                     btRt.anchorMax = new Vector2(0.5f, 0.5f);
                     btRt.pivot = new Vector2(0.5f, 0.5f);
-                    btRt.anchoredPosition = new Vector2(0f, 27f);
-                    btRt.sizeDelta = new Vector2(410f, 36f);
+                    btRt.anchoredPosition = new Vector2(0f, 32f);
+                    btRt.sizeDelta = new Vector2(406f, 44f);
                 }
                 TMP_Text btTmp = bilgiT.GetComponent<TMP_Text>();
                 if (btTmp != null)
                 {
                     btTmp.enableAutoSizing = true;
-                    btTmp.fontSizeMin = 9f;
-                    btTmp.fontSizeMax = 12.5f;
+                    btTmp.fontSizeMin = 8f;
+                    btTmp.fontSizeMax = 12f;
                     btTmp.alignment = TextAlignmentOptions.Center;
                     btTmp.overflowMode = TextOverflowModes.Truncate;
                 }
@@ -664,9 +674,12 @@ public partial class OyunYoneticisi : MonoBehaviour
                     miRt.anchorMin = new Vector2(0.5f, 0.5f);
                     miRt.anchorMax = new Vector2(0.5f, 0.5f);
                     miRt.pivot = new Vector2(0.5f, 0.5f);
-                    miRt.anchoredPosition = new Vector2(-88f, -18f);
+                    miRt.anchoredPosition = new Vector2(-88f, -26f);
                     miRt.sizeDelta = new Vector2(215f, 36f);
                 }
+                Image miImg = miktarInput.GetComponent<Image>();
+                if (miImg != null) miImg.color = Tema.Zemin;
+                Tema.KenarlikEkle(miktarInput.gameObject, Tema.SolukYazi);
             }
 
             Transform opBtnT = miktarGirisPaneli.transform.Find("Operasyona_Basla_Button");
@@ -678,14 +691,16 @@ public partial class OyunYoneticisi : MonoBehaviour
                     obRt.anchorMin = new Vector2(0.5f, 0.5f);
                     obRt.anchorMax = new Vector2(0.5f, 0.5f);
                     obRt.pivot = new Vector2(0.5f, 0.5f);
-                    obRt.anchoredPosition = new Vector2(115f, -18f);
+                    obRt.anchoredPosition = new Vector2(115f, -26f);
                     obRt.sizeDelta = new Vector2(175f, 36f);
                 }
+                Button opBtn = opBtnT.GetComponent<Button>();
+                if (opBtn != null) Tema.ButonStili2(opBtn, Tema.Rol.Normal);
                 TMP_Text obTmp = opBtnT.GetComponentInChildren<TMP_Text>();
                 if (obTmp != null)
                 {
                     obTmp.enableAutoSizing = true;
-                    obTmp.fontSizeMin = 9f;
+                    obTmp.fontSizeMin = 8f;
                     obTmp.fontSizeMax = 13f;
                 }
             }
@@ -1392,6 +1407,102 @@ public partial class OyunYoneticisi : MonoBehaviour
         riskEtiketText.overflowMode = TextOverflowModes.Truncate;
     }
 
+    private void RiskYuzdeVeMutlulukBariniHazirla()
+    {
+        if (kurbanPaneli == null) return;
+
+        // 1) Risk yüzde etiketi (sağda "%25")
+        if (riskYuzdeText == null)
+        {
+            Transform mevcut = kurbanPaneli.transform.Find("Risk_Yuzde_Text");
+            GameObject go = mevcut != null ? mevcut.gameObject : new GameObject("Risk_Yuzde_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            if (mevcut == null) go.transform.SetParent(kurbanPaneli.transform, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(358f, 166f);
+            rt.sizeDelta = new Vector2(44f, 18f);
+            riskYuzdeText = go.GetComponent<TextMeshProUGUI>();
+            Tema.MetinStili(riskYuzdeText, true);
+            riskYuzdeText.enableAutoSizing = true;
+            riskYuzdeText.fontSizeMin = 8f;
+            riskYuzdeText.fontSizeMax = 12f;
+            riskYuzdeText.alignment = TextAlignmentOptions.Left;
+            riskYuzdeText.raycastTarget = false;
+            riskYuzdeText.textWrappingMode = TextWrappingModes.NoWrap;
+        }
+
+        // 2) Mutluluk segmentli barı (MutlulukYazisi altında)
+        if (mutlulukBari == null)
+        {
+            Transform mevcut = kurbanPaneli.transform.Find("Mutluluk_Bar");
+            if (mevcut != null)
+            {
+                mutlulukBari = mevcut.GetComponent<Slider>();
+            }
+            else
+            {
+                GameObject barGo = new GameObject("Mutluluk_Bar", typeof(RectTransform), typeof(Slider));
+                barGo.transform.SetParent(kurbanPaneli.transform, false);
+                RectTransform sRt = barGo.GetComponent<RectTransform>();
+                sRt.anchorMin = new Vector2(0.5f, 0.5f);
+                sRt.anchorMax = new Vector2(0.5f, 0.5f);
+                sRt.pivot = new Vector2(0.5f, 0.5f);
+                sRt.anchoredPosition = new Vector2(260f, 99f);
+                sRt.sizeDelta = new Vector2(145f, 16f);
+
+                GameObject bgGo = new GameObject("Background", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                bgGo.transform.SetParent(barGo.transform, false);
+                RectTransform bgRt = bgGo.GetComponent<RectTransform>();
+                bgRt.anchorMin = new Vector2(0f, 0.5f); bgRt.anchorMax = new Vector2(1f, 0.5f);
+                bgRt.anchoredPosition = Vector2.zero; bgRt.sizeDelta = new Vector2(0f, 16f);
+                bgGo.GetComponent<Image>().raycastTarget = false;
+
+                GameObject faGo = new GameObject("Fill Area", typeof(RectTransform));
+                faGo.transform.SetParent(barGo.transform, false);
+                RectTransform faRt = faGo.GetComponent<RectTransform>();
+                faRt.anchorMin = new Vector2(0f, 0.5f); faRt.anchorMax = new Vector2(1f, 0.5f);
+                faRt.anchoredPosition = Vector2.zero; faRt.sizeDelta = new Vector2(0f, 16f);
+
+                GameObject fGo = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                fGo.transform.SetParent(faGo.transform, false);
+                RectTransform fRt = fGo.GetComponent<RectTransform>();
+                fRt.anchorMin = Vector2.zero; fRt.anchorMax = Vector2.one;
+                fRt.offsetMin = Vector2.zero; fRt.offsetMax = Vector2.zero;
+                fGo.GetComponent<Image>().raycastTarget = false;
+
+                mutlulukBari = barGo.GetComponent<Slider>();
+                mutlulukBari.minValue = 0f;
+                mutlulukBari.maxValue = 100f;
+                mutlulukBari.fillRect = fRt;
+                mutlulukBari.interactable = false;
+            }
+        }
+
+        // 3) Mutluluk yüzde etiketi (sağda "%100")
+        if (mutlulukYuzdeText == null)
+        {
+            Transform mevcut = kurbanPaneli.transform.Find("Mutluluk_Yuzde_Text");
+            GameObject go = mevcut != null ? mevcut.gameObject : new GameObject("Mutluluk_Yuzde_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            if (mevcut == null) go.transform.SetParent(kurbanPaneli.transform, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(358f, 99f);
+            rt.sizeDelta = new Vector2(44f, 18f);
+            mutlulukYuzdeText = go.GetComponent<TextMeshProUGUI>();
+            Tema.MetinStili(mutlulukYuzdeText, true);
+            mutlulukYuzdeText.enableAutoSizing = true;
+            mutlulukYuzdeText.fontSizeMin = 8f;
+            mutlulukYuzdeText.fontSizeMax = 12f;
+            mutlulukYuzdeText.alignment = TextAlignmentOptions.Left;
+            mutlulukYuzdeText.raycastTarget = false;
+            mutlulukYuzdeText.textWrappingMode = TextWrappingModes.NoWrap;
+        }
+    }
+
     private void UIGuncelle(bool zorla)
     {
         if (zorla || Mathf.Abs(para - sonPara) > 0.01f)
@@ -1403,6 +1514,17 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (zorla || Mathf.Abs(mutluluk - sonMutluluk) > 0.01f)
         {
             if (mutlulukText != null) mutlulukText.text = "Mutluluk: %" + (int)mutluluk;
+            if (mutlulukBari == null || mutlulukYuzdeText == null) RiskYuzdeVeMutlulukBariniHazirla();
+            if (mutlulukBari != null)
+            {
+                mutlulukBari.value = mutluluk;
+                Tema.BarStili(mutlulukBari, mutluluk, true);
+            }
+            if (mutlulukYuzdeText != null)
+            {
+                mutlulukYuzdeText.text = "%" + Mathf.RoundToInt(mutluluk);
+                mutlulukYuzdeText.color = Tema.BarRengi(mutluluk, true);
+            }
             sonMutluluk = mutluluk;
         }
 
@@ -1411,10 +1533,16 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (riskSlideri != null)
             {
                 riskSlideri.value = riskSeviyesi;
-                Tema.SliderStili(riskSlideri, riskSeviyesi);
+                Tema.BarStili(riskSlideri, riskSeviyesi, false);
             }
             if (riskEtiketText == null) RiskEtiketiniHazirla();
             if (riskEtiketText != null) riskEtiketText.text = "Risk: %" + Mathf.RoundToInt(riskSeviyesi);
+            if (riskYuzdeText == null) RiskYuzdeVeMutlulukBariniHazirla();
+            if (riskYuzdeText != null)
+            {
+                riskYuzdeText.text = "%" + Mathf.RoundToInt(riskSeviyesi);
+                riskYuzdeText.color = Tema.BarRengi(riskSeviyesi, false);
+            }
             sonRisk = riskSeviyesi;
         }
 
@@ -1563,6 +1691,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (gunSayaciObjesi != null)
         {
             gunSayaciObjesi.SetActive(gunSistemiAktif);
+            if (gunSistemiAktif && gunAltEtiketText != null) gunAltEtiketText.text = "SYS_CYCLE // DAY_" + suankiGun.ToString("00");
             if (gunSistemiAktif && gunSayaciText != null)
             {
                 if (isimsizSantajBasladi && !isimsizSantajOdendi)
@@ -2503,7 +2632,8 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         if (iknaOldu)
         {
-            // İkna edildi! Miktar giriş panelini aç ve inputu temizle
+            // İkna edildi! Karar butonlarının üçünü de gizle, miktar giriş panelini aç ve inputu temizle
+            SecenekButonlariniGizle();
             if (miktarInput != null) miktarInput.text = "";
             if (miktarGirisPaneli != null) miktarGirisPaneli.SetActive(true);
 
@@ -3555,7 +3685,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bRt.sizeDelta = new Vector2(190f, 28f);
 
                 var bImg = kacakBahisButonuObjesi.GetComponent<Image>();
-                Tema.ButonStili(kacakBahisButonuObjesi.GetComponent<Button>(), Tema.Rol.Normal);
+                Tema.ButonStili2(kacakBahisButonuObjesi.GetComponent<Button>(), Tema.Rol.Normal);
 
                 GameObject bTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bTxtGo.transform.SetParent(kacakBahisButonuObjesi.transform, false);
@@ -4450,7 +4580,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             Button b1 = esya1.GetComponent<Button>();
             if (b1 != null)
             {
-                Tema.ButonStili(b1, Tema.Rol.Normal);
+                Tema.ButonStili2(b1, Tema.Rol.Normal);
                 b1.interactable = !sesDegistiriciAlindi;
             }
 
@@ -4467,7 +4597,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             TMP_Text t2 = esya2.GetComponentInChildren<TMP_Text>();
             Button b2 = esya2.GetComponent<Button>();
-            if (b2 != null) Tema.ButonStili(b2, Tema.Rol.Normal);
+            if (b2 != null) Tema.ButonStili2(b2, Tema.Rol.Normal);
 
             if (!vpnKilidiAcildi)
             {
@@ -4490,7 +4620,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (marketCikis != null)
         {
             Button bCikis = marketCikis.GetComponent<Button>();
-            if (bCikis != null) Tema.ButonStili(bCikis, Tema.Rol.Tehlike);
+            if (bCikis != null) Tema.ButonStili2(bCikis, Tema.Rol.Tehlike);
         }
 
         // Lüks Market Başlığı ve Butonları
@@ -4511,7 +4641,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             TMP_Text tEv = esyaEv.GetComponentInChildren<TMP_Text>();
             Button bEv = esyaEv.GetComponent<Button>();
-            if (bEv != null) Tema.ButonStili(bEv, Tema.Rol.Vurgu);
+            if (bEv != null) Tema.ButonStili2(bEv, Tema.Rol.Vurgu);
 
             if (!luksMarketAcildi)
             {
@@ -4535,7 +4665,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             TMP_Text tAraba = esyaAraba.GetComponentInChildren<TMP_Text>();
             Button bAraba = esyaAraba.GetComponent<Button>();
-            if (bAraba != null) Tema.ButonStili(bAraba, Tema.Rol.Vurgu);
+            if (bAraba != null) Tema.ButonStili2(bAraba, Tema.Rol.Vurgu);
 
             if (!luksMarketAcildi)
             {
@@ -4650,7 +4780,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             Button b = sporButonuObjesi.GetComponent<Button>();
             if (b != null)
             {
-                Tema.ButonStili(b, Tema.Rol.Normal);
+                Tema.ButonStili2(b, Tema.Rol.Normal);
                 b.onClick = new Button.ButtonClickedEvent();
                 b.onClick.AddListener(SporaGit);
             }
@@ -4698,7 +4828,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             Button b = enerjiIcecegiButonuObjesi.GetComponent<Button>();
             if (b != null)
             {
-                Tema.ButonStili(b, Tema.Rol.Normal);
+                Tema.ButonStili2(b, Tema.Rol.Normal);
                 b.onClick = new Button.ButtonClickedEvent();
                 b.onClick.AddListener(EnerjiIcecegiAl);
             }
@@ -6558,7 +6688,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 dRt.sizeDelta = new Vector2(112f, 28f);
 
                 var dImg = degistirBtnGo.GetComponent<Image>();
-                Tema.ButonStili(degistirBtnGo.GetComponent<Button>(), Tema.Rol.Vurgu);
+                Tema.ButonStili2(degistirBtnGo.GetComponent<Button>(), Tema.Rol.Vurgu);
 
                 var dBtn = degistirBtnGo.GetComponent<Button>();
                 dBtn.onClick.AddListener(HedefDegistirListesiniAc);
@@ -6625,7 +6755,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 dRt.sizeDelta = new Vector2(112f, 28f);
 
                 var dImg = degistirBtnGo.GetComponent<Image>();
-                Tema.ButonStili(degistirBtnGo.GetComponent<Button>(), Tema.Rol.Vurgu);
+                Tema.ButonStili2(degistirBtnGo.GetComponent<Button>(), Tema.Rol.Vurgu);
 
                 GameObject dTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 dTxtGo.transform.SetParent(degistirBtnGo.transform, false);
@@ -6687,7 +6817,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 bool secili = (suankiSeciliSlot == i);
                 Button sBtn = bT.GetComponent<Button>();
-                if (sBtn != null) Tema.ButonStili(sBtn, secili ? Tema.Rol.Vurgu : Tema.Rol.Normal);
+                if (sBtn != null) Tema.ButonStili2(sBtn, secili ? Tema.Rol.Vurgu : Tema.Rol.Normal);
 
                 string durumEk = slot.asama == 1
                     ? " [Miktar]"
@@ -6701,7 +6831,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             else
             {
                 Button sBtnEmpty = bT.GetComponent<Button>();
-                if (sBtnEmpty != null) Tema.ButonStili(sBtnEmpty, Tema.Rol.Normal);
+                if (sBtnEmpty != null) Tema.ButonStili2(sBtnEmpty, Tema.Rol.Normal);
                 if (tmp != null) tmp.text = "<color=#33E0E0><b>+ Hat " + (i + 1) + " (Hedef Seç)</b></color>";
             }
         }
@@ -7837,6 +7967,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                         "<b>" + suankiKurban.kurbanTanimi + ":</b> \"" + asama.basariliTepki + "\"\n\n" +
                         "<color=#33FF66><b>* 5/5 ADIM TAMAMLANDI! HEDEF TAMAMEN İKNA OLDU *</b></color>" + ekBilgi;
                 }
+                SecenekButonlariniGizle();
                 if (miktarInput != null) miktarInput.text = "";
                 if (miktarGirisPaneli != null) miktarGirisPaneli.SetActive(true);
             }
@@ -8022,7 +8153,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bRt.sizeDelta = new Vector2(190f, 28f);
 
                 var bImg = yatirimFonuButonuObjesi.GetComponent<Image>();
-                Tema.ButonStili(yatirimFonuButonuObjesi.GetComponent<Button>(), Tema.Rol.Normal);
+                Tema.ButonStili2(yatirimFonuButonuObjesi.GetComponent<Button>(), Tema.Rol.Normal);
 
                 GameObject bTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bTxtGo.transform.SetParent(yatirimFonuButonuObjesi.transform, false);
@@ -9028,7 +9159,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bRt.anchoredPosition = new Vector2(280f, -56f);
                 bRt.sizeDelta = new Vector2(190f, 28f);
 
-                Tema.ButonStili(kizArkadasButonuObjesi.GetComponent<Button>(), Tema.Rol.Normal);
+                Tema.ButonStili2(kizArkadasButonuObjesi.GetComponent<Button>(), Tema.Rol.Normal);
 
                 GameObject bTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bTxtGo.transform.SetParent(kizArkadasButonuObjesi.transform, false);
@@ -9522,7 +9653,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 gRt.anchoredPosition = new Vector2(-312f, 166f);
                 gRt.sizeDelta = new Vector2(165f, 30f);
 
-                Tema.PanelStili(gunSayaciObjesi);
+                Tema.PanelStili2(gunSayaciObjesi, Tema.Kenarlik);
 
                 GameObject gTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 gTxtGo.transform.SetParent(gunSayaciObjesi.transform, false);
@@ -9551,6 +9682,25 @@ public partial class OyunYoneticisi : MonoBehaviour
             }
             if (gunSayaciText == null)
                 gunSayaciText = gunSayaciObjesi.GetComponentInChildren<TMP_Text>();
+            Tema.PanelStili2(gunSayaciObjesi, Tema.Kenarlik);
+            Transform altT = gunSayaciObjesi.transform.Find("Gun_AltEtiket_Text");
+            GameObject altGo = altT != null ? altT.gameObject : new GameObject("Gun_AltEtiket_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            if (altT == null) altGo.transform.SetParent(gunSayaciObjesi.transform, false);
+            RectTransform altRt = altGo.GetComponent<RectTransform>();
+            altRt.anchorMin = new Vector2(0.5f, 0.5f);
+            altRt.anchorMax = new Vector2(0.5f, 0.5f);
+            altRt.pivot = new Vector2(0.5f, 0.5f);
+            altRt.anchoredPosition = new Vector2(0f, 21f);
+            altRt.sizeDelta = new Vector2(140f, 14f);
+            gunAltEtiketText = altGo.GetComponent<TextMeshProUGUI>();
+            Tema.MetinStili(gunAltEtiketText, false);
+            gunAltEtiketText.color = Tema.SolukYazi;
+            gunAltEtiketText.enableAutoSizing = true;
+            gunAltEtiketText.fontSizeMin = 7f;
+            gunAltEtiketText.fontSizeMax = 9f;
+            gunAltEtiketText.alignment = TextAlignmentOptions.Center;
+            gunAltEtiketText.raycastTarget = false;
+            gunAltEtiketText.text = "SYS_CYCLE // DAY_" + suankiGun.ToString("00");
         }
 
         // 2) ŞANTAJI ÖDE BUTONU (Sağ menüde Kız Arkadaş butonunun hemen üstünde)
@@ -9573,7 +9723,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bRt.anchoredPosition = new Vector2(280f, -24f);
                 bRt.sizeDelta = new Vector2(190f, 28f);
 
-                Tema.ButonStili(santajOdeButonuObjesi.GetComponent<Button>(), Tema.Rol.Tehlike);
+                Tema.ButonStili2(santajOdeButonuObjesi.GetComponent<Button>(), Tema.Rol.Tehlike);
 
                 GameObject bTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bTxtGo.transform.SetParent(santajOdeButonuObjesi.transform, false);

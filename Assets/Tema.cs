@@ -273,61 +273,82 @@ public static class Tema
     }
 
     /// <summary>
-    /// Sahnede kayıtlı kalan tema dışı butonlara runtime'da Tema.ButonStili (ColorBlock + Outline + Autosize) uygular.
+    /// Sahnede kayıtlı tema butonlarına runtime'da Tema.ButonStili2 (9-slice + ColorBlock + Autosize) uygular.
     /// Yakalandin_Paneli ve Test_*_Button hariç tutulur.
     /// </summary>
     public static void SahneyeButonStiliUygula(GameObject anaMenu, GameObject oyunIci, GameObject rehber)
     {
         if (anaMenu != null)
         {
-            ButonStiliBulVeUygula(anaMenu.transform, "Oyna_Button", Rol.Normal);
-            ButonStiliBulVeUygula(anaMenu.transform, "Button_DevamEt", Rol.Vurgu);
-            ButonStiliBulVeUygula(anaMenu.transform, "Rehber_Button", Rol.Normal);
+            ButonStiliBulVeUygula(anaMenu.transform, "Oyna_Button", Rol.Normal, false);
+            ButonStiliBulVeUygula(anaMenu.transform, "Button_DevamEt", Rol.Vurgu, false);
+            ButonStiliBulVeUygula(anaMenu.transform, "Rehber_Button", Rol.Normal, false);
         }
 
         if (oyunIci != null)
         {
-            string[] normalButonlar = {
+            // Tema 2.0 HUD & Market panelleri (köşeli çerçeve)
+            PanelStili2BulVeUygula(oyunIci.transform, "Kurban_Paneli", Kenarlik);
+            PanelStili2BulVeUygula(oyunIci.transform, "Market_Paneli", Kenarlik);
+            PanelStili2BulVeUygula(oyunIci.transform, "Gun_Sayaci_Panel", Kenarlik);
+
+            string[] normalHudButonlar = {
                 "Button_Hediye", "Button_Banka", "Button_Polis",
                 "Market", "Rüsvet_Ver", "Bagıs_Yap", "Operasyona_Basla_Button",
                 "Esya_1", "Esya_2", "Esya_Spor", "Esya_EnerjiIcecegi",
                 "Button_KacakBahis", "Button_Envanter", "Button_GizemliListe",
                 "Button_YatirimFonu", "Button_KizArkadas",
                 "SlotBtn_0", "SlotBtn_1", "SlotBtn_2",
-                "Btn_DefneEtkinlik_0", "Btn_DefneEtkinlik_1", "Btn_DefneEtkinlik_2",
-                "Button_BahaddinKabul", "Button_FonYatir"
+                "Btn_DefneEtkinlik_0", "Btn_DefneEtkinlik_1", "Btn_DefneEtkinlik_2"
             };
-            for (int i = 0; i < normalButonlar.Length; i++)
-                ButonStiliBulVeUygula(oyunIci.transform, normalButonlar[i], Rol.Normal);
+            for (int i = 0; i < normalHudButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, normalHudButonlar[i], Rol.Normal, true);
 
-            string[] vurguButonlar = {
+            string[] normalDigerButonlar = { "Button_BahaddinKabul", "Button_FonYatir" };
+            for (int i = 0; i < normalDigerButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, normalDigerButonlar[i], Rol.Normal, false);
+
+            string[] vurguHudButonlar = {
                 "Devam_Et_Button", "Btn_HedefDegistir", "Esya_Ev", "Esya_Araba"
             };
-            for (int i = 0; i < vurguButonlar.Length; i++)
-                ButonStiliBulVeUygula(oyunIci.transform, vurguButonlar[i], Rol.Vurgu);
+            for (int i = 0; i < vurguHudButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, vurguHudButonlar[i], Rol.Vurgu, true);
 
-            string[] tehlikeButonlar = {
-                "Button_AnaMenuCikis", "Button_SantajOde",
-                "Button_BahaddinReddet", "Button_FonKapat",
-                "Button_TezcanReddet", "Button_Reddet",
-                "Button_KizArkadasKapat", "Çıkış_Butonu"
+            string[] tehlikeHudButonlar = {
+                "Button_AnaMenuCikis", "Button_SantajOde", "Çıkış_Butonu"
             };
-            for (int i = 0; i < tehlikeButonlar.Length; i++)
-                ButonStiliBulVeUygula(oyunIci.transform, tehlikeButonlar[i], Rol.Tehlike);
+            for (int i = 0; i < tehlikeHudButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, tehlikeHudButonlar[i], Rol.Tehlike, true);
+
+            string[] tehlikeDigerButonlar = {
+                "Button_BahaddinReddet", "Button_FonKapat", "Button_TezcanReddet",
+                "Button_Reddet", "Button_KizArkadasKapat"
+            };
+            for (int i = 0; i < tehlikeDigerButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, tehlikeDigerButonlar[i], Rol.Tehlike, false);
         }
 
         if (rehber != null)
         {
-            ButonStiliBulVeUygula(rehber.transform, "Button", Rol.Normal);
+            ButonStiliBulVeUygula(rehber.transform, "Button", Rol.Normal, false);
         }
     }
 
-    private static void ButonStiliBulVeUygula(Transform kok, string ad, Rol rol)
+    private static void PanelStili2BulVeUygula(Transform kok, string ad, Color renk)
+    {
+        Transform hedef = DerinBul(kok, ad);
+        if (hedef != null && hedef.GetComponent<Image>() != null)
+            PanelStili2(hedef.gameObject, renk);
+    }
+
+    private static void ButonStiliBulVeUygula(Transform kok, string ad, Rol rol, bool stil2)
     {
         Transform hedef = DerinBul(kok, ad);
         if (hedef == null) return;
         Button btn = hedef.GetComponent<Button>();
-        if (btn != null) ButonStili(btn, rol);
+        if (btn == null) return;
+        if (stil2) ButonStili2(btn, rol);
+        else ButonStili(btn, rol);
     }
 
     private static void PanelKenarlikBulVeEkle(Transform kok, string ad, Color renk)
@@ -436,17 +457,36 @@ public static class Tema
     }
 
     /// <summary>
-    /// Tema 2.0 segmentli bar stili: Background sönük tiled segment, Fill değere göre renkli (0-40 yeşil, 40-70 amber, 70+ kırmızı) tiled segment.
+    /// Risk (tersEsik=false: 0-40 yeşil, 40-70 amber, 70+ kırmızı) veya Mutluluk (tersEsik=true: 0-30 kırmızı, 30-60 amber, 60+ yeşil) bar rengi döner.
     /// </summary>
-    public static void BarStili(Slider s, float deger)
+    public static Color BarRengi(float deger, bool tersEsik = false)
+    {
+        if (tersEsik)
+            return deger < 30f ? Tehlike : (deger < 60f ? VurguAmber : AnaYazi);
+        return deger >= 70f ? Tehlike : (deger >= 40f ? VurguAmber : AnaYazi);
+    }
+
+    /// <summary>
+    /// Tema 2.0 segmentli bar stili: Background ve Fill yükseklikleri sprite yüksekliğine (16) sabitlenerek tek sıra tiled segment garanti edilir.
+    /// </summary>
+    public static void BarStili(Slider s, float deger, bool tersEsik = false)
     {
         if (s == null) return;
 
-        Color dolguRengi = deger >= 70f ? Tehlike : (deger >= 40f ? VurguAmber : AnaYazi);
+        Color dolguRengi = BarRengi(deger, tersEsik);
 
         Transform bgT = s.transform.Find("Background");
         if (bgT != null)
         {
+            RectTransform bgRt = bgT.GetComponent<RectTransform>();
+            if (bgRt != null)
+            {
+                bgRt.anchorMin = new Vector2(0f, 0.5f);
+                bgRt.anchorMax = new Vector2(1f, 0.5f);
+                bgRt.pivot = new Vector2(0.5f, 0.5f);
+                bgRt.anchoredPosition = new Vector2(0f, 0f);
+                bgRt.sizeDelta = new Vector2(0f, 16f);
+            }
             Image bgImg = bgT.GetComponent<Image>();
             if (bgImg != null)
             {
@@ -460,6 +500,18 @@ public static class Tema
 
         if (s.fillRect != null)
         {
+            RectTransform fillAreaRt = s.fillRect.parent as RectTransform;
+            if (fillAreaRt != null && fillAreaRt != s.GetComponent<RectTransform>())
+            {
+                fillAreaRt.anchorMin = new Vector2(0f, 0.5f);
+                fillAreaRt.anchorMax = new Vector2(1f, 0.5f);
+                fillAreaRt.pivot = new Vector2(0.5f, 0.5f);
+                fillAreaRt.anchoredPosition = new Vector2(0f, 0f);
+                fillAreaRt.sizeDelta = new Vector2(0f, 16f);
+            }
+            s.fillRect.offsetMin = new Vector2(0f, 0f);
+            s.fillRect.offsetMax = new Vector2(0f, 0f);
+
             Image fillImg = s.fillRect.GetComponent<Image>();
             if (fillImg != null)
             {
