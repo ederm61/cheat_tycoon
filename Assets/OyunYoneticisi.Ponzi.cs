@@ -803,7 +803,7 @@ public partial class OyunYoneticisi
 
         if (ponziDurumText != null)
         {
-            string guvenRenk = sistemGuven >= 50f ? "#00FF88" : (sistemGuven >= 25f ? "#FFAA00" : "#FF4444");
+            string guvenRenk = sistemGuven >= 50f ? "#00FF88" : (sistemGuven >= 25f ? "#FFAA00" : "#FF6666");
             string defneDurum = kizArkadasTavlandi ? " | Defne Şüphe: <color=#FF88CC>%" + (int)defneSuphe + "</color>" : "";
             ponziDurumText.text =
                 "<b>Kasa: <color=#00FF88>" + ((int)para).ToString("N0") + " TL</color></b> | " +
@@ -992,7 +992,7 @@ public partial class OyunYoneticisi
             UIGuncelle(true);
             if (sistemGuven <= 0f) { PonziSistemiCoktuSonu(); return; }
             if (PonziGorusmeGunuIlerlet()) return;
-            PonziPaneliniGuncelle("<color=#FF4444><b>[ÇOK RİSKLİ BULDU!] " + aday.ad + ": \"Bu kadar uçuk vaat dolandırıcılık kokuyor, yokum!\" (Güven -%12, Risk +8)</b></color>");
+            PonziPaneliniGuncelle("<color=#FF6666><b>[ÇOK RİSKLİ BULDU!] " + aday.ad + ": \"Bu kadar uçuk vaat dolandırıcılık kokuyor, yokum!\" (Güven -%12, Risk +8)</b></color>");
             return;
         }
 
