@@ -189,7 +189,7 @@ public partial class OyunYoneticisi
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(790f, 415f);
 
-                Tema.PanelStili(sayginlikSecimPaneli);
+                Tema.PanelStili2(sayginlikSecimPaneli);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(sayginlikSecimPaneli.transform, false);
@@ -235,11 +235,6 @@ public partial class OyunYoneticisi
                     "<b><color=#33E0E0>[FUTBOL KULÜBÜ AL VE DEVAM ET]</color></b>"
                 };
 
-                Color[] kartRenkleri = {
-                    new Color(0.14f, 0.22f, 0.36f, 1f),
-                    new Color(0.10f, 0.32f, 0.22f, 1f)
-                };
-
                 for (int i = 0; i < 2; i++)
                 {
                     GameObject kartGo = new GameObject("Btn_Sayginlik_" + (i + 1), typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -251,7 +246,7 @@ public partial class OyunYoneticisi
                     kRt.anchoredPosition = new Vector2(i == 0 ? -190f : 190f, -48f);
                     kRt.sizeDelta = new Vector2(365f, 282f);
 
-                    kartGo.GetComponent<Image>().color = kartRenkleri[i];
+                    Tema.ButonStili2(kartGo.GetComponent<Button>(), Tema.Rol.Vurgu);
 
                     GameObject ktGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                     ktGo.transform.SetParent(kartGo.transform, false);

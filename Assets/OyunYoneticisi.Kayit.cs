@@ -749,7 +749,7 @@ public partial class OyunYoneticisi
             Button devBtn = devamEtMenuButonuObjesi.GetComponent<Button>();
             if (devBtn != null)
             {
-                Tema.ButonStili(devBtn, Tema.Rol.Vurgu);
+                Tema.ButonStili2(devBtn, Tema.Rol.Vurgu);
                 devBtn.onClick = new Button.ButtonClickedEvent();
                 devBtn.onClick.AddListener(AnaMenuDevamEtButonunaBasildi);
             }
@@ -885,7 +885,7 @@ public partial class OyunYoneticisi
                 kRt.pivot = new Vector2(0.5f, 0.5f);
                 kRt.anchoredPosition = Vector2.zero;
                 kRt.sizeDelta = new Vector2(440f, 185f);
-                Tema.PanelStili(kutuGo);
+                Tema.PanelStili2(kutuGo);
 
                 // Metin
                 GameObject txtGo = new GameObject("Soru_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -930,7 +930,7 @@ public partial class OyunYoneticisi
                 etTmp.text = "<b>Evet</b>";
 
                 var evetBtn = evetGo.GetComponent<Button>();
-                Tema.ButonStili(evetBtn, Tema.Rol.Tehlike);
+                Tema.ButonStili2(evetBtn, Tema.Rol.Tehlike);
                 evetBtn.onClick.AddListener(YeniOyunOnayla);
 
                 // Hayır Butonu
@@ -958,7 +958,7 @@ public partial class OyunYoneticisi
                 htTmp.text = "<b>Hayır</b>";
 
                 var hayirBtn = hayirGo.GetComponent<Button>();
-                Tema.ButonStili(hayirBtn, Tema.Rol.Normal);
+                Tema.ButonStili2(hayirBtn, Tema.Rol.Normal);
                 hayirBtn.onClick.AddListener(YeniOyunIptal);
             }
         }

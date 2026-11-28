@@ -274,64 +274,68 @@ public static class Tema
     }
 
     /// <summary>
-    /// Sahnede kayıtlı tema butonlarına runtime'da Tema.ButonStili2 (9-slice + ColorBlock + Autosize) uygular.
+    /// Sahnede kayıtlı tema butonlarına ve panellerine runtime'da Tema 2.0 (PanelStili2 / ButonStili2) uygular.
     /// Yakalandin_Paneli ve Test_*_Button hariç tutulur.
     /// </summary>
     public static void SahneyeButonStiliUygula(GameObject anaMenu, GameObject oyunIci, GameObject rehber)
     {
         if (anaMenu != null)
         {
-            ButonStiliBulVeUygula(anaMenu.transform, "Oyna_Button", Rol.Normal, false);
-            ButonStiliBulVeUygula(anaMenu.transform, "Button_DevamEt", Rol.Vurgu, false);
-            ButonStiliBulVeUygula(anaMenu.transform, "Rehber_Button", Rol.Normal, false);
+            ButonStiliBulVeUygula(anaMenu.transform, "Oyna_Button", Rol.Normal, true);
+            ButonStiliBulVeUygula(anaMenu.transform, "Button_DevamEt", Rol.Vurgu, true);
+            ButonStiliBulVeUygula(anaMenu.transform, "Rehber_Button", Rol.Normal, true);
         }
 
         if (oyunIci != null)
         {
-            // Tema 2.0 HUD & Market panelleri (köşeli çerçeve)
+            // Tema 2.0 HUD, Market & sahne panelleri (köşeli çerçeve)
             PanelStili2BulVeUygula(oyunIci.transform, "Kurban_Paneli", Kenarlik);
             PanelStili2BulVeUygula(oyunIci.transform, "Market_Paneli", Kenarlik);
             PanelStili2BulVeUygula(oyunIci.transform, "Gun_Sayaci_Panel", Kenarlik);
+            PanelStili2BulVeUygula(oyunIci.transform, "Seviye_Gecis_Paneli", Kenarlik);
+            PanelStili2BulVeUygula(oyunIci.transform, "Envanter_Paneli", Kenarlik);
+            PanelStili2BulVeUygula(oyunIci.transform, "Gizemli_Liste_Paneli", Kenarlik);
+            PanelStili2BulVeUygula(oyunIci.transform, "Gizemli_Adam_Paneli", Kenarlik);
+            PanelStili2BulVeUygula(oyunIci.transform, "Kurban_Secim_Paneli", Kenarlik);
 
-            string[] normalHudButonlar = {
+            string[] normalButonlar = {
                 "Button_Hediye", "Button_Banka", "Button_Polis",
                 "Market", "Rüsvet_Ver", "Bagıs_Yap", "Operasyona_Basla_Button",
                 "Esya_1", "Esya_2", "Esya_Spor", "Esya_EnerjiIcecegi",
                 "Button_KacakBahis", "Button_Envanter", "Button_GizemliListe",
                 "Button_YatirimFonu", "Button_KizArkadas",
                 "SlotBtn_0", "SlotBtn_1", "SlotBtn_2",
-                "Btn_DefneEtkinlik_0", "Btn_DefneEtkinlik_1", "Btn_DefneEtkinlik_2"
+                "Btn_DefneEtkinlik_0", "Btn_DefneEtkinlik_1", "Btn_DefneEtkinlik_2",
+                "Button_BahaddinKabul", "Button_FonYatir", "Button_ListeGeri",
+                "HedefBtn_0", "HedefBtn_1", "HedefBtn_2", "HedefBtn_3", "HedefBtn_4",
+                "HedefBtn_5", "HedefBtn_6", "HedefBtn_7", "HedefBtn_8", "HedefBtn_9"
             };
-            for (int i = 0; i < normalHudButonlar.Length; i++)
-                ButonStiliBulVeUygula(oyunIci.transform, normalHudButonlar[i], Rol.Normal, true);
+            for (int i = 0; i < normalButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, normalButonlar[i], Rol.Normal, true);
 
-            string[] normalDigerButonlar = { "Button_BahaddinKabul", "Button_FonYatir" };
-            for (int i = 0; i < normalDigerButonlar.Length; i++)
-                ButonStiliBulVeUygula(oyunIci.transform, normalDigerButonlar[i], Rol.Normal, false);
-
-            string[] vurguHudButonlar = {
-                "Devam_Et_Button", "Btn_HedefDegistir", "Esya_Ev", "Esya_Araba"
+            string[] vurguButonlar = {
+                "Devam_Et_Button", "Btn_HedefDegistir", "Esya_Ev", "Esya_Araba",
+                "Kart_Safiye", "Kart_Kemal"
             };
-            for (int i = 0; i < vurguHudButonlar.Length; i++)
-                ButonStiliBulVeUygula(oyunIci.transform, vurguHudButonlar[i], Rol.Vurgu, true);
+            for (int i = 0; i < vurguButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, vurguButonlar[i], Rol.Vurgu, true);
 
-            string[] tehlikeHudButonlar = {
-                "Button_AnaMenuCikis", "Button_SantajOde", "Çıkış_Butonu"
-            };
-            for (int i = 0; i < tehlikeHudButonlar.Length; i++)
-                ButonStiliBulVeUygula(oyunIci.transform, tehlikeHudButonlar[i], Rol.Tehlike, true);
-
-            string[] tehlikeDigerButonlar = {
+            string[] tehlikeButonlar = {
+                "Button_AnaMenuCikis", "Button_SantajOde", "Çıkış_Butonu",
                 "Button_BahaddinReddet", "Button_FonKapat", "Button_TezcanReddet",
-                "Button_Reddet", "Button_KizArkadasKapat"
+                "Button_Reddet", "Button_KizArkadasKapat",
+                "Button_EnvanterdenCik", "Button_EnvanterKapat"
             };
-            for (int i = 0; i < tehlikeDigerButonlar.Length; i++)
-                ButonStiliBulVeUygula(oyunIci.transform, tehlikeDigerButonlar[i], Rol.Tehlike, false);
+            for (int i = 0; i < tehlikeButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, tehlikeButonlar[i], Rol.Tehlike, true);
         }
 
         if (rehber != null)
         {
-            ButonStiliBulVeUygula(rehber.transform, "Button", Rol.Normal, false);
+            Transform icBilgi = rehber.transform.Find("Bilgi_Panel");
+            if (icBilgi != null && icBilgi.GetComponent<Image>() != null)
+                PanelStili2(icBilgi.gameObject, Kenarlik);
+            ButonStiliBulVeUygula(rehber.transform, "Button", Rol.Normal, true);
         }
     }
 

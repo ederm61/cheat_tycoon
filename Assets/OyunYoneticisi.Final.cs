@@ -183,7 +183,7 @@ public partial class OyunYoneticisi
                 var rt = tvDavetPaneli.GetComponent<RectTransform>();
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(760f, 380f);
-                Tema.PanelStili(tvDavetPaneli);
+                Tema.PanelStili2(tvDavetPaneli);
 
                 GameObject bGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bGo.transform.SetParent(tvDavetPaneli.transform, false);
@@ -214,7 +214,7 @@ public partial class OyunYoneticisi
                 var krt = btnGo.GetComponent<RectTransform>();
                 krt.anchoredPosition = new Vector2(0f, -124f);
                 krt.sizeDelta = new Vector2(380f, 54f);
-                btnGo.GetComponent<Image>().color = new Color(0.14f, 0.50f, 0.78f, 1f);
+                Tema.ButonStili2(btnGo.GetComponent<Button>(), Tema.Rol.Vurgu);
                 GameObject ktGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 ktGo.transform.SetParent(btnGo.transform, false);
                 var ktrt = ktGo.GetComponent<RectTransform>();
@@ -242,7 +242,7 @@ public partial class OyunYoneticisi
                 var rt = tvProgramPaneli.GetComponent<RectTransform>();
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(790f, 415f);
-                Tema.PanelStili(tvProgramPaneli);
+                Tema.PanelStili2(tvProgramPaneli);
 
                 GameObject bGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bGo.transform.SetParent(tvProgramPaneli.transform, false);
@@ -280,7 +280,7 @@ public partial class OyunYoneticisi
                     var btrt = btnGo.GetComponent<RectTransform>();
                     btrt.anchoredPosition = new Vector2(0f, yPos[i]);
                     btrt.sizeDelta = new Vector2(720f, 52f);
-                    btnGo.GetComponent<Image>().color = new Color(0.14f, 0.24f, 0.38f, 1f);
+                    Tema.ButonStili2(btnGo.GetComponent<Button>(), Tema.Rol.Normal);
 
                     GameObject tGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                     tGo.transform.SetParent(btnGo.transform, false);
@@ -323,7 +323,7 @@ public partial class OyunYoneticisi
                 var rt = finalDefneSecimPaneli.GetComponent<RectTransform>();
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(760f, 380f);
-                Tema.PanelStili(finalDefneSecimPaneli);
+                Tema.PanelStili2(finalDefneSecimPaneli);
 
                 GameObject bGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bGo.transform.SetParent(finalDefneSecimPaneli.transform, false);
@@ -352,7 +352,7 @@ public partial class OyunYoneticisi
                 var ert = evetGo.GetComponent<RectTransform>();
                 ert.anchoredPosition = new Vector2(-175f, -110f);
                 ert.sizeDelta = new Vector2(310f, 64f);
-                evetGo.GetComponent<Image>().color = new Color(0.14f, 0.50f, 0.30f, 1f);
+                Tema.ButonStili2(evetGo.GetComponent<Button>(), Tema.Rol.Normal);
                 GameObject etGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 etGo.transform.SetParent(evetGo.transform, false);
                 var etrt = etGo.GetComponent<RectTransform>(); etrt.anchorMin = Vector2.zero; etrt.anchorMax = Vector2.one;
@@ -366,7 +366,7 @@ public partial class OyunYoneticisi
                 var hrt = hayirGo.GetComponent<RectTransform>();
                 hrt.anchoredPosition = new Vector2(175f, -110f);
                 hrt.sizeDelta = new Vector2(310f, 64f);
-                hayirGo.GetComponent<Image>().color = new Color(0.62f, 0.14f, 0.16f, 1f);
+                Tema.ButonStili2(hayirGo.GetComponent<Button>(), Tema.Rol.Tehlike);
                 GameObject htGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 htGo.transform.SetParent(hayirGo.transform, false);
                 var htrt = htGo.GetComponent<RectTransform>(); htrt.anchorMin = Vector2.zero; htrt.anchorMax = Vector2.one;
@@ -394,7 +394,7 @@ public partial class OyunYoneticisi
                 var rt = finalDefneKonusmaPaneli.GetComponent<RectTransform>();
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(760f, 380f);
-                Tema.PanelStili(finalDefneKonusmaPaneli);
+                Tema.PanelStili2(finalDefneKonusmaPaneli);
 
                 GameObject kGo = new GameObject("Konusma_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 kGo.transform.SetParent(finalDefneKonusmaPaneli.transform, false);
@@ -410,7 +410,7 @@ public partial class OyunYoneticisi
                 var drt = dGo.GetComponent<RectTransform>();
                 drt.anchoredPosition = new Vector2(0f, -126f);
                 drt.sizeDelta = new Vector2(360f, 54f);
-                dGo.GetComponent<Image>().color = new Color(0.58f, 0.18f, 0.34f, 1f);
+                Tema.ButonStili2(dGo.GetComponent<Button>(), Tema.Rol.Vurgu);
                 GameObject dtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 dtGo.transform.SetParent(dGo.transform, false);
                 var dtrt = dtGo.GetComponent<RectTransform>(); dtrt.anchorMin = Vector2.zero; dtrt.anchorMax = Vector2.one;

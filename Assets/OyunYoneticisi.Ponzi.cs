@@ -399,9 +399,13 @@ public partial class OyunYoneticisi
                 bgRt.anchorMin = new Vector2(0.5f, 0.5f);
                 bgRt.anchorMax = new Vector2(0.5f, 0.5f);
                 bgRt.pivot = new Vector2(0.5f, 0.5f);
-                bgRt.anchoredPosition = new Vector2(280f, 146f);
+                bgRt.anchoredPosition = new Vector2(280f, 14f);
                 bgRt.sizeDelta = new Vector2(185f, 16f);
-                Tema.PanelStili(sistemGuvenBarBg);
+                Image bgImg = sistemGuvenBarBg.GetComponent<Image>();
+                bgImg.sprite = TemaSprite.SegmentSprite;
+                bgImg.type = Image.Type.Tiled;
+                bgImg.color = new Color(Tema.AnaYazi.r, Tema.AnaYazi.g, Tema.AnaYazi.b, 0.16f);
+                bgImg.raycastTarget = false;
 
                 GameObject fillGo = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 fillGo.transform.SetParent(sistemGuvenBarBg.transform, false);
@@ -411,7 +415,10 @@ public partial class OyunYoneticisi
                 fRt.offsetMin = Vector2.zero;
                 fRt.offsetMax = Vector2.zero;
                 sistemGuvenBarFill = fillGo.GetComponent<Image>();
-                sistemGuvenBarFill.color = new Color(0.18f, 0.80f, 0.48f, 1f);
+                sistemGuvenBarFill.sprite = TemaSprite.SegmentSprite;
+                sistemGuvenBarFill.type = Image.Type.Tiled;
+                sistemGuvenBarFill.color = Tema.AnaYazi;
+                sistemGuvenBarFill.raycastTarget = false;
 
                 GameObject tGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 tGo.transform.SetParent(sistemGuvenBarBg.transform, false);
@@ -461,7 +468,6 @@ public partial class OyunYoneticisi
                 bRt.pivot = new Vector2(0.5f, 0.5f);
                 bRt.anchoredPosition = new Vector2(280f, -24f);
                 bRt.sizeDelta = new Vector2(190f, 28f);
-                ponziButonuObjesi.GetComponent<Image>().color = new Color(0.52f, 0.18f, 0.72f, 1f);
 
                 GameObject tGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 tGo.transform.SetParent(ponziButonuObjesi.transform, false);
@@ -484,6 +490,7 @@ public partial class OyunYoneticisi
             Button pb = ponziButonuObjesi.GetComponent<Button>();
             if (pb != null)
             {
+                Tema.ButonStili2(pb, Tema.Rol.Vurgu);
                 pb.onClick = new Button.ButtonClickedEvent();
                 pb.onClick.AddListener(() => PonziPaneliniAcKapat(true));
             }
@@ -508,7 +515,7 @@ public partial class OyunYoneticisi
                 rt.pivot = new Vector2(0.5f, 0.5f);
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(790f, 415f);
-                Tema.PanelStili(ponziPaneli);
+                Tema.PanelStili2(ponziPaneli);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(ponziPaneli.transform, false);
@@ -555,7 +562,6 @@ public partial class OyunYoneticisi
                     var btRt = btnGo.GetComponent<RectTransform>();
                     btRt.anchoredPosition = new Vector2(0f, yPos[i]);
                     btRt.sizeDelta = new Vector2(720f, 44f);
-                    btnGo.GetComponent<Image>().color = new Color(0.16f, 0.22f, 0.34f, 1f);
 
                     GameObject tGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                     tGo.transform.SetParent(btnGo.transform, false);
@@ -566,10 +572,11 @@ public partial class OyunYoneticisi
                     tRt.offsetMax = new Vector2(-10f, -3f);
                     var tmp = tGo.GetComponent<TextMeshProUGUI>();
                     tmp.enableAutoSizing = true;
-                    tmp.fontSizeMin = 9f;
+                    tmp.fontSizeMin = 8f;
                     tmp.fontSizeMax = 13f;
                     tmp.alignment = TextAlignmentOptions.Center;
-                    tmp.color = Tema.AnaYazi;
+                    tmp.overflowMode = TextOverflowModes.Truncate;
+                    Tema.ButonStili2(btnGo.GetComponent<Button>(), Tema.Rol.Normal);
                 }
 
                 ponziTeklifGrubu = new GameObject("Ponzi_Teklif_Grubu", typeof(RectTransform));
@@ -602,10 +609,10 @@ public partial class OyunYoneticisi
                     new Vector2(120f, 36f), new Vector2(120f, 36f),
                     new Vector2(360f, 42f)
                 };
-                Color[] tRenk = {
-                    new Color(0.32f, 0.24f, 0.36f, 1f), new Color(0.20f, 0.42f, 0.32f, 1f),
-                    new Color(0.32f, 0.24f, 0.36f, 1f), new Color(0.20f, 0.42f, 0.32f, 1f),
-                    new Color(0.14f, 0.56f, 0.32f, 1f)
+                Tema.Rol[] tRol = {
+                    Tema.Rol.Normal, Tema.Rol.Normal,
+                    Tema.Rol.Normal, Tema.Rol.Normal,
+                    Tema.Rol.Vurgu
                 };
                 for (int i = 0; i < tBtnAd.Length; i++)
                 {
@@ -614,60 +621,64 @@ public partial class OyunYoneticisi
                     var brt = bGo.GetComponent<RectTransform>();
                     brt.anchoredPosition = tPos[i];
                     brt.sizeDelta = tBoyut[i];
-                    bGo.GetComponent<Image>().color = tRenk[i];
 
                     GameObject tg = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                     tg.transform.SetParent(bGo.transform, false);
                     var trt = tg.GetComponent<RectTransform>();
                     trt.anchorMin = Vector2.zero;
                     trt.anchorMax = Vector2.one;
-                    trt.offsetMin = Vector2.zero;
-                    trt.offsetMax = Vector2.zero;
+                    trt.offsetMin = new Vector2(6f, 3f);
+                    trt.offsetMax = new Vector2(-6f, -3f);
                     var tmp = tg.GetComponent<TextMeshProUGUI>();
                     tmp.enableAutoSizing = true;
-                    tmp.fontSizeMin = 9.5f;
-                    tmp.fontSizeMax = 13.5f;
+                    tmp.fontSizeMin = 8f;
+                    tmp.fontSizeMax = 13f;
                     tmp.alignment = TextAlignmentOptions.Center;
-                    tmp.color = Tema.AnaYazi;
+                    tmp.overflowMode = TextOverflowModes.Truncate;
                     tmp.text = tBtnYazi[i];
+                    Tema.ButonStili2(bGo.GetComponent<Button>(), tRol[i]);
                 }
 
                 GameObject karGo = new GameObject("Btn_PonziKarPayi", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 karGo.transform.SetParent(ponziPaneli.transform, false);
                 var krRt = karGo.GetComponent<RectTransform>();
-                krRt.anchoredPosition = new Vector2(-175f, -174f);
-                krRt.sizeDelta = new Vector2(330f, 36f);
-                karGo.GetComponent<Image>().color = new Color(0.16f, 0.46f, 0.58f, 1f);
+                krRt.anchoredPosition = new Vector2(-178f, -174f);
+                krRt.sizeDelta = new Vector2(348f, 38f);
                 GameObject ktGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 ktGo.transform.SetParent(karGo.transform, false);
                 var ktRt = ktGo.GetComponent<RectTransform>();
                 ktRt.anchorMin = Vector2.zero;
                 ktRt.anchorMax = Vector2.one;
+                ktRt.offsetMin = new Vector2(8f, 3f);
+                ktRt.offsetMax = new Vector2(-8f, -3f);
                 var ktTmp = ktGo.GetComponent<TextMeshProUGUI>();
                 ktTmp.enableAutoSizing = true;
-                ktTmp.fontSizeMin = 9f;
+                ktTmp.fontSizeMin = 8f;
                 ktTmp.fontSizeMax = 13f;
                 ktTmp.alignment = TextAlignmentOptions.Center;
-                ktTmp.color = Tema.AnaYazi;
+                ktTmp.overflowMode = TextOverflowModes.Truncate;
+                Tema.ButonStili2(karGo.GetComponent<Button>(), Tema.Rol.Vurgu);
 
                 GameObject kpGo = new GameObject("Btn_PonziKapat", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 kpGo.transform.SetParent(ponziPaneli.transform, false);
                 var kpRt = kpGo.GetComponent<RectTransform>();
-                kpRt.anchoredPosition = new Vector2(185f, -174f);
-                kpRt.sizeDelta = new Vector2(280f, 36f);
-                kpGo.GetComponent<Image>().color = new Color(0.55f, 0.16f, 0.18f, 1f);
+                kpRt.anchoredPosition = new Vector2(182f, -174f);
+                kpRt.sizeDelta = new Vector2(348f, 38f);
                 GameObject kptGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 kptGo.transform.SetParent(kpGo.transform, false);
                 var kptRt = kptGo.GetComponent<RectTransform>();
                 kptRt.anchorMin = Vector2.zero;
                 kptRt.anchorMax = Vector2.one;
+                kptRt.offsetMin = new Vector2(8f, 3f);
+                kptRt.offsetMax = new Vector2(-8f, -3f);
                 var kptTmp = kptGo.GetComponent<TextMeshProUGUI>();
                 kptTmp.enableAutoSizing = true;
-                kptTmp.fontSizeMin = 9.5f;
-                kptTmp.fontSizeMax = 13.5f;
+                kptTmp.fontSizeMin = 8f;
+                kptTmp.fontSizeMax = 13f;
                 kptTmp.alignment = TextAlignmentOptions.Center;
-                kptTmp.color = Tema.AnaYazi;
+                kptTmp.overflowMode = TextOverflowModes.Truncate;
                 kptTmp.text = "<b>GERİ DÖN (Defne / Market / Ana Ekran)</b>";
+                Tema.ButonStili2(kpGo.GetComponent<Button>(), Tema.Rol.Tehlike);
             }
         }
 
@@ -741,28 +752,18 @@ public partial class OyunYoneticisi
             sistemGuvenBarBg.SetActive(ponziAktifMi);
             if (ponziAktifMi)
             {
-                if (paraText != null) paraText.GetComponent<RectTransform>().anchoredPosition = new Vector2(280f, 124f);
-                if (mutlulukText != null) mutlulukText.GetComponent<RectTransform>().anchoredPosition = new Vector2(280f, 102f);
-                if (ekipmanDurumText != null) ekipmanDurumText.GetComponent<RectTransform>().anchoredPosition = new Vector2(280f, 58f);
-
                 if (sistemGuvenBarFill != null)
                 {
                     var rt = sistemGuvenBarFill.GetComponent<RectTransform>();
                     if (rt != null) rt.anchorMax = new Vector2(Mathf.Clamp01(sistemGuven / 100f), 1f);
-                    sistemGuvenBarFill.color = sistemGuven >= 50f
-                        ? new Color(0.18f, 0.80f, 0.48f, 1f)
-                        : (sistemGuven >= 25f ? new Color(0.95f, 0.62f, 0.12f, 1f) : new Color(0.92f, 0.18f, 0.18f, 1f));
+                    sistemGuvenBarFill.sprite = TemaSprite.SegmentSprite;
+                    sistemGuvenBarFill.type = Image.Type.Tiled;
+                    sistemGuvenBarFill.color = Tema.BarRengi(sistemGuven, true);
                 }
                 if (sistemGuvenBarText != null)
                 {
                     sistemGuvenBarText.text = "<b>Sistem Güven: %" + (int)sistemGuven + "</b>";
                 }
-            }
-            else if (dokuzuncuSeviyeAktif)
-            {
-                if (paraText != null) paraText.GetComponent<RectTransform>().anchoredPosition = new Vector2(280f, 138f);
-                if (mutlulukText != null) mutlulukText.GetComponent<RectTransform>().anchoredPosition = new Vector2(280f, 112f);
-                if (ekipmanDurumText != null) ekipmanDurumText.GetComponent<RectTransform>().anchoredPosition = new Vector2(280f, 64f);
             }
         }
     }

@@ -13,6 +13,7 @@ public static class TemaSprite
     private static Sprite _segment;
     private static Sprite _taramaCizgisi;
     private static Sprite _vinyet;
+    private static Sprite _siluet;
 
     /// <summary>64x64 beyaz dolgu sprite'ı (border 16). Image.color ile koyu panel rengi verilir.</summary>
     public static Sprite PanelDolguSprite
@@ -88,6 +89,17 @@ public static class TemaSprite
             if (_vinyet == null)
                 _vinyet = VinyetUret(128, 128, 0.35f, "Tema_Vinyet");
             return _vinyet;
+        }
+    }
+
+    /// <summary>96x96 genel insan silueti (daire kafa + omuz yayı + 4 köşe tarama işareti, beyaz/alfa).</summary>
+    public static Sprite SiluetSprite
+    {
+        get
+        {
+            if (_siluet == null)
+                _siluet = SiluetUret(96, 96, "Tema_Siluet");
+            return _siluet;
         }
     }
 
@@ -262,6 +274,67 @@ public static class TemaSprite
                 px[y * w + x] = new Color(0.02f, 0.04f, 0.02f, a);
             }
         }
+        tex.SetPixels(px);
+        tex.Apply(false, true);
+
+        Sprite sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, Vector4.zero);
+        sp.name = ad;
+        return sp;
+    }
+
+    private static Sprite SiluetUret(int w, int h, string ad)
+    {
+        Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+        tex.name = ad;
+        tex.filterMode = FilterMode.Bilinear;
+        tex.wrapMode = TextureWrapMode.Clamp;
+#if UNITY_EDITOR
+        tex.alphaIsTransparency = true;
+#endif
+        Color[] px = new Color[w * h];
+        Color seffaf = new Color(1f, 1f, 1f, 0f);
+
+        float cx = w * 0.5f;
+        float kafaY = h * 0.66f;
+        float kafaR = w * 0.17f;
+        float omuzY = h * 0.16f;
+        float omuzRx = w * 0.34f;
+        float omuzRy = h * 0.28f;
+
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                float alpha = 0f;
+
+                // Kafa (yumuşak kenarlı daire)
+                float dk = Mathf.Sqrt((x - cx) * (x - cx) + (y - kafaY) * (y - kafaY));
+                if (dk <= kafaR)
+                    alpha = Mathf.Max(alpha, Mathf.Clamp01((kafaR - dk) * 0.9f));
+
+                // Omuz yayı (elips üst yarısı)
+                if (y >= 8 && y <= h * 0.46f)
+                {
+                    float ex = (x - cx) / omuzRx;
+                    float ey = (y - omuzY) / omuzRy;
+                    float de = Mathf.Sqrt(ex * ex + ey * ey);
+                    if (de <= 1f)
+                        alpha = Mathf.Max(alpha, Mathf.Clamp01((1f - de) * 14f));
+                }
+
+                // 4 köşede tarama işareti (inset 4..14px, 2px kalınlık)
+                int dx = Mathf.Min(x, w - 1 - x);
+                int dy = Mathf.Min(y, h - 1 - y);
+                bool koseIsaret =
+                    (dx >= 4 && dx < 14 && dy >= 4 && dy < 6) ||
+                    (dy >= 4 && dy < 14 && dx >= 4 && dx < 6);
+                if (koseIsaret)
+                    alpha = 1f;
+
+                px[y * w + x] = alpha > 0f ? new Color(1f, 1f, 1f, alpha) : seffaf;
+            }
+        }
+
         tex.SetPixels(px);
         tex.Apply(false, true);
 
