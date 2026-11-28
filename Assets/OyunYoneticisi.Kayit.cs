@@ -143,15 +143,26 @@ public partial class OyunYoneticisi
         return MevcutSeviyeNumarasi();
     }
 
+    public string KayitEngelSebebi()
+    {
+        if (oyunBittiMi) return "oyunBittiMi=True";
+        if (finalOlayiBasladi) return "finalOlayiBasladi=True";
+        if (dokuzuncuSeviyeAktif && tvProgramiGosterildi && !tvProgramiTamamlandi)
+            return "dokuzuncuSeviyeAktif=True, tvProgramiGosterildi=True, tvProgramiTamamlandi=False";
+        if (mutluluk <= 0f) return "mutluluk=" + mutluluk;
+        if (riskSeviyesi >= 100f) return "riskSeviyesi=" + riskSeviyesi;
+        if (sekizinciSeviyeAktif && !dokuzuncuSeviyeAktif && sistemGuven <= 0f)
+            return "sekizinciSeviyeAktif=True, sistemGuven=" + sistemGuven;
+        if (kizArkadasTavlandi && defneSuphe >= 100f)
+            return "kizArkadasTavlandi=True, defneSuphe=" + defneSuphe;
+        if (isimsizSantajBasladi && !isimsizSantajOdendi && santajSonGun > 0 && suankiGun > santajSonGun)
+            return "santajSuresiDoldu (suankiGun=" + suankiGun + ", santajSonGun=" + santajSonGun + ")";
+        return null;
+    }
+
     public bool KayitAlinabilirMi()
     {
-        if (oyunBittiMi) return false;
-        if (mutluluk <= 0f) return false;
-        if (riskSeviyesi >= 100f) return false;
-        if (sekizinciSeviyeAktif && !dokuzuncuSeviyeAktif && sistemGuven <= 0f) return false;
-        if (kizArkadasTavlandi && defneSuphe >= 100f) return false;
-        if (isimsizSantajBasladi && !isimsizSantajOdendi && santajSonGun > 0 && suankiGun > santajSonGun) return false;
-        return true;
+        return KayitEngelSebebi() == null;
     }
 
     public bool KayitVarMi()
@@ -187,13 +198,22 @@ public partial class OyunYoneticisi
 
     public void OyunuKaydet()
     {
-        if (testModuAktif) return;
+        if (testModuAktif)
+        {
+            Debug.Log("[Kayıt] Atlandı: test modu aktif");
+            return;
+        }
         OyunuKaydetInternal();
     }
 
     private bool OyunuKaydetInternal()
     {
-        if (!KayitAlinabilirMi()) return false;
+        string engelSebebi = KayitEngelSebebi();
+        if (engelSebebi != null)
+        {
+            Debug.LogWarning("[Kayıt] Engellendi: " + engelSebebi);
+            return false;
+        }
 
         try
         {
@@ -532,19 +552,13 @@ public partial class OyunYoneticisi
             return false;
         }
 
-        if (veri.sekizinciSeviyeAktif || veri.dokuzuncuSeviyeAktif || veri.onuncuSeviyeAktif || veri.kayitSeviye >= 8)
-        {
-            Debug.LogWarning("[Kayıt] Sv 8+ yükleme bu adımda henüz desteklenmiyor (Sv " + veri.kayitSeviye + ").");
-            return false;
-        }
-
         // Mevcut oyun durumunu ve panelleri temizle (YeniKurbanGetir çağırmadan; testModuAktif = false yapılır)
         OyunDurumunuVePanelleriSifirla();
         KayitVerisiniUygula(veri);
 
-        if (ucuncuSeviyeAktif)
+        if (ucuncuSeviyeAktif || sekizinciSeviyeAktif || dokuzuncuSeviyeAktif || onuncuSeviyeAktif)
         {
-            // Sv 3-7 panel ve UI kurulumları
+            // Sv 3-10 ortak panel ve UI kurulumları (mevcut panelleri yeniden oluşturmaz)
             UcuncuSeviyePanelleriniHazirla();
             GunSayaciVeSantajPanelleriniHazirla();
 
@@ -574,7 +588,28 @@ public partial class OyunYoneticisi
                 SayginlikSecimPaneliniHazirla();
             }
 
-            if (bahaddinUmanAnlasmali || dorduncuSeviyeAktif)
+            // Sv 8: Ponzi Sistemi
+            if (sekizinciSeviyeAktif && !dokuzuncuSeviyeAktif && !onuncuSeviyeAktif)
+            {
+                PonziSisteminiHazirla();
+                EnvanterGuncelle();
+                MarketButonlariniGuncelle();
+                UIGuncelle(true);
+                PonziPaneliniAcKapat(true);
+                return true;
+            }
+
+            // Sv 9-10: Canlı TV & Final
+            if (dokuzuncuSeviyeAktif || onuncuSeviyeAktif)
+            {
+                if (dokuzuncuSeviyeAktif && !onuncuSeviyeAktif && tvProgramiGosterildi && !tvProgramiTamamlandi)
+                {
+                    tvProgramiGosterildi = false;
+                }
+                FinalPanelleriniHazirla();
+            }
+
+            if (bahaddinUmanAnlasmali || dorduncuSeviyeAktif || dokuzuncuSeviyeAktif || onuncuSeviyeAktif)
             {
                 UcuncuSeviyeKurbanListesiniDoldur();
                 CokluSlotBarHazirla();
@@ -639,7 +674,7 @@ public partial class OyunYoneticisi
         string yol = KayitDosyaYolu();
         if (!ok || !File.Exists(yol))
         {
-            Debug.LogWarning("[Kayit Test: Kaydet] Kayıt alınamadı (KayitAlinabilirMi=" + KayitAlinabilirMi() + "). Yol: " + yol);
+            Debug.LogWarning("[Kayit Test: Kaydet] Kayıt alınamadı: " + (KayitEngelSebebi() ?? "bilinmeyen hata") + " | Yol: " + yol);
             return;
         }
         string icerik = File.ReadAllText(yol);

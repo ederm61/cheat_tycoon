@@ -373,6 +373,7 @@ public partial class OyunYoneticisi
 
         PonziSisteminiHazirla();
         PonziPaneliniAcKapat(true);
+        OyunuKaydet();
     }
 
     public void PonziSisteminiHazirla()
@@ -1092,6 +1093,7 @@ public partial class OyunYoneticisi
         AnaOyunEkraninaDon();
         CokluSlotBarGuncelle();
         UIGuncelle(true);
+        OyunuKaydet();
         UcuncuSeviyeAkisiniYonet();
     }
 

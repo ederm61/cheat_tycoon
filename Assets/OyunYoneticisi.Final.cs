@@ -76,6 +76,7 @@ public partial class OyunYoneticisi
         // 10. Seviye (FİNAL): 15 kurban tamamlandığında Defne konuşmak ister!
         if (onuncuSeviyeAktif && !finalOlayiBasladi && onuncuSeviyeTamamlananKurban >= 15)
         {
+            OyunuKaydet(); // Final başlamadan hemen önce son temiz kayıt (finalOlayiBasladi == false)
             finalOlayiBasladi = true;
             FinalDefneSecimPaneliniAc();
             return true;
@@ -578,6 +579,7 @@ public partial class OyunYoneticisi
         AnaOyunEkraninaDon();
         CokluSlotBarGuncelle();
         UIGuncelle(true);
+        OyunuKaydet();
         UcuncuSeviyeAkisiniYonet();
     }
 
@@ -698,7 +700,7 @@ public partial class OyunYoneticisi
         tvProgramiGosterildi = true;
         tvProgramiTamamlandi = true;
         onuncuSeviyeAktif = true;
-        onuncuSeviyeTamamlananKurban = 15;
+        onuncuSeviyeTamamlananKurban = 14;
         finalOlayiBasladi = false;
         sayginlik = 84f; // >= %80 (Evet'te tutuksuz yargılanıp kaçış; TV'de hata yapıp %80 altına inerse müebbet!)
         UIGuncelle(true);

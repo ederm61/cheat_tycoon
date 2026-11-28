@@ -1888,7 +1888,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         PonziGunlukEtkiUygula();
         UIGuncelle(true);
 
-        if (ucuncuSeviyeAktif && !sekizinciSeviyeAktif) OyunuKaydet();
+        if (ucuncuSeviyeAktif) OyunuKaydet();
 
         UcuncuSeviyeAkisiniYonet();
     }
@@ -1982,6 +1982,27 @@ public partial class OyunYoneticisi : MonoBehaviour
     // - Bahaddin Uman öncesi (para < 750.000 TL): 2 kişilik seçim ekranı (Ikili_Secim_Paneli), Kurban Listesi gizli
     // - 750.000 TL eşiğinde: Bahaddin Uman telefon araması -> Görüşme & Pazarlık
     // - Bahaddin Uman sonrası: Ekstra 2'li seçim ekranı ASLA açılmaz! Hepsi Kurban Listesi'ndedir; her 4 günde 1 Mafya Görüşmesi açılır.
+    private string IleriSeviyeBaslikMetni()
+    {
+        if (onuncuSeviyeAktif)
+        {
+            return "<b><color=#FF5555>* 10. SEVİYE (FİNAL) - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) | Final İlerlemesi: " + onuncuSeviyeTamamlananKurban + "/15 *</color></b>\n" +
+                   "<b>Mevcut Saygınlık:</b> <color=#00FFAA>%" + (int)sayginlik + "</color> (Finalde tutuksuz yargılanma eşiği: <b>%80</b>)\n\n" +
+                   "• Yukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden operasyonlara devam et.";
+        }
+        if (dokuzuncuSeviyeAktif)
+        {
+            return "<b><color=#00FFFF>* 9. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) | Saygınlık: %" + (int)sayginlik + " (TV Daveti: >%90) *</color></b>\n\n" +
+                   "• Yukarıdaki <b>[+ Hat 1/2/3]</b> barından kurban dolandır ve <b>Bağış</b> yaparak saygınlığını %90'ın üzerine çıkar!";
+        }
+        if (sekizinciSeviyeAktif)
+        {
+            return "<b><color=#CC88FF>* 8. SEVİYE (PONZİ) - GÜN " + suankiGun + " *</color></b>\n\n" +
+                   "• Sağdaki <b>Ponzi Sistemi</b> butonundan yatırımcı görüşmelerine devam et (Hedef: <b>" + ((int)ponziHedefPara).ToString("N0") + " TL</b>).";
+        }
+        return null;
+    }
+
     public void UcuncuSeviyeAkisiniYonet()
     {
         if (oyunBittiMi) return;
