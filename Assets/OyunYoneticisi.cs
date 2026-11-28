@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class OyunYoneticisi : MonoBehaviour
+public partial class OyunYoneticisi : MonoBehaviour
 {
     [Header("İstatistikler")]
     public float para = 0;
@@ -46,6 +46,7 @@ public class OyunYoneticisi : MonoBehaviour
     public bool luksMarketAcildi = false;
     public bool evAlindi = false;
     public bool arabaAlindi = false;
+    public int sonLuksMutlulukGunu = 1; // Ev (+%10) ve Spor Araba (+%20) her 3 günde 1 mutluluk artışı sağlar
     public GameObject luksEvButonu;
     public GameObject luksArabaButonu;
 
@@ -199,6 +200,20 @@ public class OyunYoneticisi : MonoBehaviour
     public TMP_Text sorguBaslikText;
     public TMP_Text sorguSoruText;
     public Button[] sorguSecenekButonlari = new Button[3];
+
+    [Header("6. Seviye Market: Spor & Enerji İçeceği (Günlük Defne Event Kapasitesi)")]
+    public int toplamSporSayisi = 0; // Her 4 sporda günlük Defne etkinlik hakkı +1 artar (0->1, 4->2, 8->3, 12->4...)
+    public int bugunEnerjiIcecegiBonusEvent = 0; // Sadece o gün için +1 etkinlik hakkı (ertesi gün 0'a döner)
+    public int bugunYapilanDefneEventSayisi = 0; // Bugün yapılan Defne etkinlik sayısı
+    public GameObject sporButonuObjesi;
+    public GameObject enerjiIcecegiButonuObjesi;
+
+    [Header("7. Seviye: 3 Çaylak Profili Seçimi & 3 Farklı Oyun Senaryosu")]
+    public int altinciSeviyeTamamlananKurban = 0; // 6. seviyede 6 kurban tamamlanınca 7. seviye başlar
+    public bool yedinciSeviyeGosterildi = false;
+    public bool yedinciSeviyeAktif = false;
+    public int secilenCaylakIndex = 0; // 0: Yok, 1: Kerem (Gölge/Siber), 2: Tarık (Tatlı Dil/İkna), 3: Emre (Hızlı/Operasyon)
+    public GameObject caylakSecimPaneli;
     public GameObject bahaddinOlumHaberPaneli;
     public GameObject ersanSecilTanitimPaneli;
     public GameObject yatirimFonuButonuObjesi;
@@ -269,6 +284,11 @@ public class OyunYoneticisi : MonoBehaviour
         BesinciSeviyeAskPanelleriniHazirla();
         GunSayaciVeSantajPanelleriniHazirla();
         AltinciSeviyeSorguPaneliniHazirla();
+        AltinciSeviyeMarketEsyalariniHazirla();
+        YedinciSeviyeCaylakPaneliniHazirla();
+        SayginlikSecimPaneliniHazirla();
+        PonziSisteminiHazirla();
+        FinalPanelleriniHazirla();
         ArayuzMetinleriniVeDuzeniSabitle();
         OrjinalButonYazilariniKaydet();
     }
@@ -283,6 +303,11 @@ public class OyunYoneticisi : MonoBehaviour
         BesinciSeviyeAskPanelleriniHazirla();
         GunSayaciVeSantajPanelleriniHazirla();
         AltinciSeviyeSorguPaneliniHazirla();
+        AltinciSeviyeMarketEsyalariniHazirla();
+        YedinciSeviyeCaylakPaneliniHazirla();
+        SayginlikSecimPaneliniHazirla();
+        PonziSisteminiHazirla();
+        FinalPanelleriniHazirla();
         HedefHafizasiniHazirla();
         ArayuzMetinleriniVeDuzeniSabitle();
         AnaMenuTestButonlariniHazirla();
@@ -318,6 +343,12 @@ public class OyunYoneticisi : MonoBehaviour
         if (isimsizSantajPaneli != null) isimsizSantajPaneli.SetActive(false);
         if (santajOdeButonuObjesi != null) santajOdeButonuObjesi.SetActive(false);
         if (sorguPaneli != null) sorguPaneli.SetActive(false);
+        if (caylakSecimPaneli != null) caylakSecimPaneli.SetActive(false);
+        if (sayginlikSecimPaneli != null) sayginlikSecimPaneli.SetActive(false);
+        if (ponziPaneli != null) ponziPaneli.SetActive(false);
+        if (ponziButonuObjesi != null) ponziButonuObjesi.SetActive(false);
+        if (sistemGuvenBarBg != null) sistemGuvenBarBg.SetActive(false);
+        FinalPanelleriniGizle();
 
         UIGuncelle(true);
     }
@@ -682,6 +713,7 @@ public class OyunYoneticisi : MonoBehaviour
     {
         if (anaMenuGrubu == null) return;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         // Oyna_Button'u şablon olarak tercih et (Rehber_Button altında Bilgi_Panel olabileceği için)
         Button[] menuButonlari = anaMenuGrubu.GetComponentsInChildren<Button>(true);
         Button sablonBtn = null;
@@ -709,21 +741,27 @@ public class OyunYoneticisi : MonoBehaviour
         Transform btnParent = sablonBtn.transform.parent;
 
         // Eski dağınık test butonları varsa temizle veya düzenli hizala
-        string[] testBtnAdlari = { "Test_ServetBey_Button", "Test_GizemliAdam_Button", "Test_IkinciSeviye_Button", "Test_VurduranTezcan_Button", "Test_KacakBahis_Button", "Test_UcuncuSeviye_Button", "Test_BahaddinUman_Button", "Test_DorduncuSeviye_Button", "Test_FonSonAdim_Button", "Test_BesinciSeviyeAsk_Button", "Test_DefnePaneli_Button", "Test_IsimsizSantaj_Button", "Test_AltinciSeviyeSorgu_Button" };
+        string[] testBtnAdlari = { "Test_ServetBey_Button", "Test_GizemliAdam_Button", "Test_IkinciSeviye_Button", "Test_VurduranTezcan_Button", "Test_KacakBahis_Button", "Test_UcuncuSeviye_Button", "Test_BahaddinUman_Button", "Test_DorduncuSeviye_Button", "Test_FonSonAdim_Button", "Test_BesinciSeviyeAsk_Button", "Test_DefnePaneli_Button", "Test_IsimsizSantaj_Button", "Test_AltinciSeviyeSorgu_Button", "Test_SporEnerji_Button", "Test_YedinciSeviyeCaylak_Button", "Test_SayginlikSecim_Button", "Test_PonziSistemi_Button", "Test_DokuzuncuSeviyeTv_Button", "Test_OnuncuSeviyeFinal_Button" };
         string[] testBtnYazilari = {
-            "<b>Test 1: 6. Hedef (Servet Bey)</b>",
-            "<b>Test 2: Gizemli Adam & Envanter</b>",
-            "<b>Test 3: 2. Seviye (3 Hat & 5'li Diyalog)</b>",
-            "<b>Test 4: Vurduran Tezcan (Son 5 Hedef Sonu)</b>",
-            "<b>Test 5: Kurban Listesi (20 Kişi) & Bahis</b>",
-            "<b>Test 6: 3. Seviye (Gün Sistemi & 2'li Seçim)</b>",
-            "<b>Test 7: Mafya Babası Bahaddin Uman</b>",
-            "<b>Test 8: 4. Seviye (Ersan Seçil Fonu)</b>",
-            "<b>Test 9: Fon 10. Adım (Final & 5. Seviye)</b>",
-            "<b>Test 10: 5. Seviye (Aşk & 7 Diyalog)</b>",
-            "<b>Test 11: Defne Paneli (Şüphe & Etkinlik)</b>",
-            "<b>Test 12: Defne + 7 Gün (İsimsiz Şantaj)</b>",
-            "<b>Test 13: 6. Seviye (Polis Sorgusu)</b>"
+            "<b>T1: 6. Hedef (Servet Bey)</b>",
+            "<b>T2: Gizemli Adam & Envanter</b>",
+            "<b>T3: 2. Seviye (3 Hat)</b>",
+            "<b>T4: Vurduran Tezcan</b>",
+            "<b>T5: Kurban Listesi & Bahis</b>",
+            "<b>T6: 3. Seviye (Gün & 2'li)</b>",
+            "<b>T7: Mafya Bahaddin Uman</b>",
+            "<b>T8: 4. Seviye (Ersan Fonu)</b>",
+            "<b>T9: Fon 10. Adım (5. Sv)</b>",
+            "<b>T10: 5. Sv (Aşk & 7 Diy.)</b>",
+            "<b>T11: Defne Paneli (Şüphe)</b>",
+            "<b>T12: Defne+7G (Şantaj)</b>",
+            "<b>T13: 6. Sv (Polis Sorgusu)</b>",
+            "<b>T14: 6. Sv (Spor & Enerji)</b>",
+            "<b>T15: 7. Sv (3 Çaylak)</b>",
+            "<b>T16: 25 Kurban (Holding/Kulüp)</b>",
+            "<b>T17: 8. Sv (Ponzi Sistemi)</b>",
+            "<b>T18: 9. Sv (TV Programı)</b>",
+            "<b>T19: 10. Sv (Büyük Final)</b>"
         };
         Color[] testBtnRenkleri = {
             new Color(1f, 0.78f, 0.2f, 1f),
@@ -738,7 +776,13 @@ public class OyunYoneticisi : MonoBehaviour
             new Color(1f, 0.45f, 0.75f, 1f),
             new Color(0.92f, 0.32f, 0.62f, 1f),
             new Color(0.82f, 0.16f, 0.16f, 1f),
-            new Color(0.22f, 0.48f, 0.88f, 1f)
+            new Color(0.22f, 0.48f, 0.88f, 1f),
+            new Color(0.18f, 0.72f, 0.42f, 1f),
+            new Color(0.95f, 0.55f, 0.15f, 1f),
+            new Color(0.98f, 0.82f, 0.22f, 1f),
+            new Color(0.68f, 0.25f, 0.92f, 1f),
+            new Color(0.16f, 0.68f, 0.96f, 1f),
+            new Color(0.98f, 0.20f, 0.20f, 1f)
         };
         UnityEngine.Events.UnityAction[] testAksiyonlari = {
             TestAltinciHedefeAtla,
@@ -753,7 +797,13 @@ public class OyunYoneticisi : MonoBehaviour
             TestBesinciSeviyeAskAtla,
             TestDefnePaneliAtla,
             TestIsimsizSantajAtla,
-            TestAltinciSeviyeSorguAtla
+            TestAltinciSeviyeSorguAtla,
+            TestSporVeEnerjiAtla,
+            TestYedinciSeviyeCaylakAtla,
+            TestSayginlikSecimAtla,
+            TestSekizinciSeviyePonziAtla,
+            TestDokuzuncuSeviyeTvAtla,
+            TestOnuncuSeviyeFinalAtla
         };
 
         for (int i = 0; i < testBtnAdlari.Length; i++)
@@ -776,9 +826,11 @@ public class OyunYoneticisi : MonoBehaviour
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0.5f, 0.5f);
-            // Sağ alt köşede simetrik ve düzenli test bloğu
-            rt.anchoredPosition = new Vector2(240f, 52f - (i * 14.5f));
-            rt.sizeDelta = new Vector2(242f, 13.5f);
+            // Sağ bölgede 2 düzenli sütun (10 + 9 buton)
+            int col = i / 10;
+            int row = i % 10;
+            rt.anchoredPosition = new Vector2(142f + (col * 164f), 74f - (row * 18.5f));
+            rt.sizeDelta = new Vector2(158f, 16f);
 
             var tmp = btnGo.GetComponentInChildren<TMP_Text>();
             if (tmp != null)
@@ -803,8 +855,21 @@ public class OyunYoneticisi : MonoBehaviour
         {
             rehberGrubu.transform.SetAsLastSibling();
         }
+#else
+        // Release build: Sahneye önceden kaydedilmiş Test_*_Button objeleri varsa gizle ve kaldır
+        Button[] mevcutButonlar = anaMenuGrubu.GetComponentsInChildren<Button>(true);
+        foreach (var b in mevcutButonlar)
+        {
+            if (b != null && b.name.StartsWith("Test_") && b.name.EndsWith("_Button"))
+            {
+                b.gameObject.SetActive(false);
+                Destroy(b.gameObject);
+            }
+        }
+#endif
     }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
     // Tek tıkla 6. Hedef (Servet Bey) aşamasına bol parayla atlar
     public void TestAltinciHedefeAtla()
     {
@@ -1046,6 +1111,49 @@ public class OyunYoneticisi : MonoBehaviour
         YakalanmaSorgusu();
     }
 
+    // Tek tıkla 6. Seviyeye geçip Spora Git & Enerji İçeceği marketini bol parayla açar
+    public void TestSporVeEnerjiAtla()
+    {
+        TestIsimsizSantajAtla();
+        isimsizSantajBasladi = true;
+        isimsizSantajOdendi = true;
+        altinciSeviyeAktif = true;
+        para = 500000f;
+        mutluluk = 60f;
+        riskSeviyesi = 25f;
+        defneSuphe = 65f;
+        toplamSporSayisi = 3; // 1 kez daha spora gidince 4 olur -> günde 2 Defne eventi açılır!
+        bugunEnerjiIcecegiBonusEvent = 0;
+        bugunYapilanDefneEventSayisi = 0;
+        AltinciSeviyeMarketEsyalariniHazirla();
+        UIGuncelle(true);
+        MarketAcKapat(true);
+    }
+
+    // Tek tıkla doğrudan 7. Seviye (3 Çaylak Profili Seçimi) ekranına atlar
+    public void TestYedinciSeviyeCaylakAtla()
+    {
+        TestSporVeEnerjiAtla();
+        altinciSeviyeTamamlananKurban = 6;
+        yedinciSeviyeGosterildi = false;
+        yedinciSeviyeAktif = false;
+        secilenCaylakIndex = 0;
+        YedinciSeviyeCaylakPaneliniHazirla();
+        UIGuncelle(true);
+        if (Application.isPlaying)
+        {
+            yedinciSeviyeGosterildi = true;
+            StartCoroutine(YedinciSeviyeGecisRoutine());
+        }
+        else
+        {
+            yedinciSeviyeGosterildi = true;
+            yedinciSeviyeAktif = true;
+            CaylakSecimPaneliniAc();
+        }
+    }
+#endif
+
     public void OyunuBaslat()
     {
         StopAllCoroutines();
@@ -1062,6 +1170,7 @@ public class OyunYoneticisi : MonoBehaviour
         luksMarketAcildi = false;
         evAlindi = false;
         arabaAlindi = false;
+        sonLuksMutlulukGunu = 1;
         gizemliAdamAnlasmasiYapildi = false;
         kolayKurbanlarModu = false;
         envanterAcildi = false;
@@ -1098,6 +1207,16 @@ public class OyunYoneticisi : MonoBehaviour
         sorguGecirmeSayisi = 0;
         sorguAktif = false;
         sorguAdimIndex = 0;
+        toplamSporSayisi = 0;
+        bugunEnerjiIcecegiBonusEvent = 0;
+        bugunYapilanDefneEventSayisi = 0;
+        altinciSeviyeTamamlananKurban = 0;
+        yedinciSeviyeGosterildi = false;
+        yedinciSeviyeAktif = false;
+        secilenCaylakIndex = 0;
+        SayginlikDurumunuSifirla();
+        PonziDurumunuSifirla();
+        FinalDurumunuSifirla();
         suankiGun = 1;
         gunIcindeTamamlananKurban = 0;
         bahaddinUmanAradi = false;
@@ -1167,6 +1286,12 @@ public class OyunYoneticisi : MonoBehaviour
         if (isimsizSantajPaneli != null) isimsizSantajPaneli.SetActive(false);
         if (santajOdeButonuObjesi != null) santajOdeButonuObjesi.SetActive(false);
         if (sorguPaneli != null) sorguPaneli.SetActive(false);
+        if (caylakSecimPaneli != null) caylakSecimPaneli.SetActive(false);
+        if (sayginlikSecimPaneli != null) sayginlikSecimPaneli.SetActive(false);
+        if (ponziPaneli != null) ponziPaneli.SetActive(false);
+        if (ponziButonuObjesi != null) ponziButonuObjesi.SetActive(false);
+        if (sistemGuvenBarBg != null) sistemGuvenBarBg.SetActive(false);
+        FinalPanelleriniGizle();
         if (cokluSlotBarObjesi != null) cokluSlotBarObjesi.SetActive(false);
 
         UIGuncelle(true);
@@ -1228,10 +1353,12 @@ public class OyunYoneticisi : MonoBehaviour
             sonRusvet = rusvetSayisi;
         }
 
-        // 5. Seviyede artan emniyet denetimi nedeniyle Rüşvet (50.000 TL) ve Bağış (30.000 TL) buton yazılarını güncel tut
+        // 5. Seviyede artan emniyet denetimi nedeniyle Rüşvet (50.000 TL) ve Bağış (30.000 TL) buton yazılarını güncel tut (Tarık %25 indirim uygular)
         if (rusvetButonuObjesi != null)
         {
-            string rYazi = besinciSeviyeAktif ? "Rüşvet Ver\n(50.000 TL)" : "Rüşvet Ver\n(5.000 TL)";
+            int rFiyat = besinciSeviyeAktif ? 50000 : 5000;
+            if (yedinciSeviyeAktif && secilenCaylakIndex == 2) rFiyat = Mathf.RoundToInt(rFiyat * 0.75f);
+            string rYazi = "Rüşvet Ver\n(" + rFiyat.ToString("N0") + " TL)";
             TMP_Text rTmp = rusvetButonuObjesi.GetComponentInChildren<TMP_Text>();
             if (rTmp != null) rTmp.text = rYazi;
             else
@@ -1242,7 +1369,9 @@ public class OyunYoneticisi : MonoBehaviour
         }
         if (bagisButonuObjesi != null)
         {
-            string bYazi = besinciSeviyeAktif ? "Bağış Yap\n(30.000 TL)" : "Bağış Yap\n(3.000 TL)";
+            int bFiyat = besinciSeviyeAktif ? 30000 : 3000;
+            if (yedinciSeviyeAktif && secilenCaylakIndex == 2) bFiyat = Mathf.RoundToInt(bFiyat * 0.75f);
+            string bYazi = "Bağış Yap\n(" + bFiyat.ToString("N0") + " TL)";
             TMP_Text bTmp = bagisButonuObjesi.GetComponentInChildren<TMP_Text>();
             if (bTmp != null) bTmp.text = bYazi;
             else
@@ -1277,7 +1406,20 @@ public class OyunYoneticisi : MonoBehaviour
                 if (arabaAlindi) ekipmanStr += "<color=#FF88FF>[Araba ✓]</color>";
             }
 
-            if (altinciSeviyeAktif)
+            if (yedinciSeviyeAktif)
+            {
+                ekipmanStr += "\n<b>7. Seviye:</b> <color=#00FFFF>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
+                if (secilenCaylakIndex > 0)
+                    ekipmanStr += "\n<b>Çaylak:</b> <color=#FFD700>" + CaylakKisaAdi() + "</color>";
+                if (sayginlikSistemiAktif)
+                    ekipmanStr += SayginlikHudMetni();
+                if (kizArkadasTavlandi)
+                {
+                    string supheRenk = defneSuphe > 50f ? "#FF4444" : (defneSuphe > 30f ? "#FFAA00" : "#00FF88");
+                    ekipmanStr += "\n<b>Defne:</b> <color=#FF88CC>Mutluluk %" + (int)defneMutluluk + "</color> | <color=" + supheRenk + ">Şüphe %" + (int)defneSuphe + "</color>";
+                }
+            }
+            else if (altinciSeviyeAktif)
             {
                 ekipmanStr += "\n<b>6. Seviye:</b> <color=#00FFFF>Gün " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + ")</color>";
                 if (kizArkadasTavlandi)
@@ -1346,7 +1488,7 @@ public class OyunYoneticisi : MonoBehaviour
         }
 
         // Sol üstteki Gün Sayacı (3. Seviyeden itibaren gün sistemi aktif olduğu sürece görünür)
-        bool gunSistemiAktif = ucuncuSeviyeAktif || dorduncuSeviyeAktif || besinciSeviyeAktif || altinciSeviyeAktif;
+        bool gunSistemiAktif = ucuncuSeviyeAktif || dorduncuSeviyeAktif || besinciSeviyeAktif || altinciSeviyeAktif || yedinciSeviyeAktif;
         if (gunSayaciObjesi != null)
         {
             gunSayaciObjesi.SetActive(gunSistemiAktif);
@@ -1377,6 +1519,8 @@ public class OyunYoneticisi : MonoBehaviour
                 }
             }
         }
+        PonziHudGuncelle();
+        FinalKontrolleriniGuncelle();
 
         if ((ikinciSeviyeAktif && !ucuncuSeviyeAktif) || (ucuncuSeviyeAktif && bahaddinUmanAnlasmali) || dorduncuSeviyeAktif)
         {
@@ -1408,6 +1552,10 @@ public class OyunYoneticisi : MonoBehaviour
         if (kizArkadasBilgiPaneli != null) kizArkadasBilgiPaneli.SetActive(false);
         if (isimsizSantajPaneli != null) isimsizSantajPaneli.SetActive(false);
         if (sorguPaneli != null) sorguPaneli.SetActive(false);
+        if (caylakSecimPaneli != null) caylakSecimPaneli.SetActive(false);
+        if (sayginlikSecimPaneli != null) sayginlikSecimPaneli.SetActive(false);
+        if (ponziPaneli != null) ponziPaneli.SetActive(false);
+        FinalPanelleriniGizle();
         if (miktarGirisPaneli != null) miktarGirisPaneli.SetActive(false);
         if (devamEtButonu != null) devamEtButonu.SetActive(false);
         if (rusvetButonuObjesi != null) rusvetButonuObjesi.SetActive(false);
@@ -1444,6 +1592,10 @@ public class OyunYoneticisi : MonoBehaviour
         if (kizArkadasBilgiPaneli != null) kizArkadasBilgiPaneli.SetActive(false);
         if (isimsizSantajPaneli != null) isimsizSantajPaneli.SetActive(false);
         if (sorguPaneli != null) sorguPaneli.SetActive(false);
+        if (caylakSecimPaneli != null) caylakSecimPaneli.SetActive(false);
+        if (sayginlikSecimPaneli != null) sayginlikSecimPaneli.SetActive(false);
+        if (ponziPaneli != null) ponziPaneli.SetActive(false);
+        FinalPanelleriniGizle();
 
         if (kurbanPaneli != null) kurbanPaneli.SetActive(true);
         if (rusvetButonuObjesi != null) rusvetButonuObjesi.SetActive(true);
@@ -1459,9 +1611,11 @@ public class OyunYoneticisi : MonoBehaviour
 
         // Vurduran Tezcan aşaması çoktan geçtiyse ekranda eski "VURDURAN TEZCAN İLE ANLAŞILDI" yazısının takılı kalmasını önle!
         if (suankiKurban == null && diyalogText != null && diyalogText.text.Contains("VURDURAN TEZCAN") &&
-            (ucuncuSeviyeAktif || dorduncuSeviyeAktif || besinciSeviyeAktif || altinciSeviyeAktif || tamamlananKurbanListesiSayisi > 0))
+            (ucuncuSeviyeAktif || dorduncuSeviyeAktif || besinciSeviyeAktif || altinciSeviyeAktif || yedinciSeviyeAktif || tamamlananKurbanListesiSayisi > 0))
         {
-            if (altinciSeviyeAktif)
+            if (yedinciSeviyeAktif)
+                diyalogText.text = "<b><color=#FFD700>★ 7. SEVİYE - GÜN " + suankiGun + " (" + CaylakKisaAdi() + ") ★</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden ekip operasyonlarına devam et.";
+            else if (altinciSeviyeAktif)
                 diyalogText.text = "<b><color=#00FFAA>★ 6. SEVİYE - GÜN " + suankiGun + " ★</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçerek devam et.";
             else if (besinciSeviyeAktif)
                 diyalogText.text = "<b><color=#FFD700>★ 5. SEVİYE - GÜN " + suankiGun + " ★</color></b>\nYukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden hedef seçerek devam et.";
@@ -1701,6 +1855,12 @@ public class OyunYoneticisi : MonoBehaviour
 
         suankiGun = yeniGun;
         gunIcindeTamamlananKurban = 0;
+        bugunEnerjiIcecegiBonusEvent = 0; // Enerji içeceği bonusu sadece o gün içindir, ertesi gün normale döner!
+        bugunYapilanDefneEventSayisi = 0;
+        LuksEsyaUcGunlukMutlulukUygula();
+        CaylakGunlukEtkiUygula();
+        SayginlikGunlukEtkiUygula();
+        PonziGunlukEtkiUygula();
         UIGuncelle(true);
 
         UcuncuSeviyeAkisiniYonet();
@@ -1817,6 +1977,45 @@ public class OyunYoneticisi : MonoBehaviour
             return;
         }
 
+        // 0-f) 9. Seviye (Saygınlık > %90 -> Canlı TV Programı) ve 10. Seviye (15 kurban -> Defne Finali) kontrolleri!
+        if (FinalAkisiniKontrolEt()) return;
+
+        // 0-e) Holding veya Futbol Kulübü seçildikten 10 kurban sonra 7. Seviye biter ve 8. Seviye (Ponzi Sistemi) başlar!
+        if (sayginlikSistemiAktif && (secilenSayginlikYolu == 1 || secilenSayginlikYolu == 2) && !sekizinciSeviyeGosterildi && holdingTamamlananKurban >= 10)
+        {
+            sekizinciSeviyeGosterildi = true;
+            if (Application.isPlaying)
+                StartCoroutine(SekizinciSeviyeGecisRoutine());
+            else
+            {
+                sekizinciSeviyeAktif = true;
+                PonziSeviyesiniBaslat();
+            }
+            return;
+        }
+
+        // 0-d) 25 kurban dolandırıldığında "Holding Kur" veya "Futbol Kulübü Satın Al" + Saygınlık seçimi açılır!
+        if (yedinciSeviyeAktif && !sayginlikSecimiGosterildi && yedinciSeviyeTamamlananKurban >= 25)
+        {
+            sayginlikSecimiGosterildi = true;
+            SayginlikSecimPaneliniAc();
+            return;
+        }
+
+        // 0-c) 6. Seviyede 6 kurban tamamlandığında 6. Seviye biter ve 7. Seviye (3 Çaylak Seçimi) başlar!
+        if (altinciSeviyeAktif && !yedinciSeviyeGosterildi && altinciSeviyeTamamlananKurban >= 6)
+        {
+            yedinciSeviyeGosterildi = true;
+            if (Application.isPlaying)
+                StartCoroutine(YedinciSeviyeGecisRoutine());
+            else
+            {
+                yedinciSeviyeAktif = true;
+                CaylakSecimPaneliniAc();
+            }
+            return;
+        }
+
         // 0) Kullanıcının parası 1.500.000 TL'yi aştığı anda 3. Seviye biter ve 4. Seviye başlar!
         if (!dorduncuSeviyeGosterildi && para > DORDUNCU_SEVIYE_PARA_ESIGI)
         {
@@ -1863,7 +2062,15 @@ public class OyunYoneticisi : MonoBehaviour
             {
                 string bildirim = !string.IsNullOrEmpty(sonGelistirmeBildirimi) ? sonGelistirmeBildirimi + "\n" : "";
                 sonGelistirmeBildirimi = "";
-                if (altinciSeviyeAktif)
+                if (yedinciSeviyeAktif)
+                {
+                    diyalogText.text = bildirim +
+                        "<b><color=#FFD700>★ 7. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) ★</color></b>\n" +
+                        "<b>Aktif Çaylak Senaryosu:</b> <color=#00FFAA>" + CaylakKisaAdi() + "</color>\n\n" +
+                        "• Yukarıdaki <b>[+ Hat 1/2/3]</b> barından veya <b>Envanter -> Kurban Listesi</b>'nden ekip operasyonlarına devam et.\n" +
+                        "• Seçtiğin çaylağın avantaj ve dezavantajlarına göre riskini, gelirini ve Defne ile ilişkini dengede tut!";
+                }
+                else if (altinciSeviyeAktif)
                 {
                     diyalogText.text = bildirim +
                         "<b><color=#00FFAA>★ 6. SEVİYE - GÜN " + suankiGun + " (" + gunIcindeTamamlananKurban + "/" + GUNLUK_KURBAN_LIMITI + " Kurban) ★</color></b>\n" +
@@ -2513,6 +2720,11 @@ public class OyunYoneticisi : MonoBehaviour
             {
                 iknaSansi += 35f;
             }
+            // 7. Seviye Senaryo 2 (Tarık "Tatlı Dil"): Yüksek miktar istemede +%20 ekstra ikna şansı!
+            if (yedinciSeviyeAktif && secilenCaylakIndex == 2)
+            {
+                iknaSansi += 20f;
+            }
 
             iknaSansi = Mathf.Clamp(iknaSansi, 10f, 95f);
 
@@ -2725,6 +2937,22 @@ public class OyunYoneticisi : MonoBehaviour
             if (ucuncuSeviyeAktif && bahaddinUmanAnlasmali)
             {
                 gunIcindeTamamlananKurban++;
+                if (altinciSeviyeAktif && !yedinciSeviyeAktif)
+                {
+                    altinciSeviyeTamamlananKurban++;
+                }
+                else if (yedinciSeviyeAktif && secilenCaylakIndex > 0)
+                {
+                    yedinciSeviyeTamamlananKurban++;
+                    if (sayginlikSistemiAktif && (secilenSayginlikYolu == 1 || secilenSayginlikYolu == 2) && !sekizinciSeviyeAktif)
+                    {
+                        holdingTamamlananKurban++;
+                    }
+                    if (onuncuSeviyeAktif && !finalOlayiBasladi)
+                    {
+                        onuncuSeviyeTamamlananKurban++;
+                    }
+                }
                 UIGuncelle(true);
                 if (!dorduncuSeviyeGosterildi && para > DORDUNCU_SEVIYE_PARA_ESIGI)
                 {
@@ -2813,12 +3041,34 @@ public class OyunYoneticisi : MonoBehaviour
             Debug.Log("Gizemli adama %20 komisyon ödendi: " + (int)komisyon + " TL. Kasaya giren net: " + (int)netGelir + " TL");
         }
 
+        // 7. Seviye Çaylak Senaryo Etkileri (Gelir & Risk)
+        if (yedinciSeviyeAktif && gelir > 0f)
+        {
+            if (secilenCaylakIndex == 1) netGelir *= 0.75f; // Kerem (Gölge): %25 teknoloji payı alır
+            else if (secilenCaylakIndex == 2) netGelir *= 1.40f; // Tarık (Tatlı Dil): +%40 ekstra ikna kazancı!
+        }
+        if (sayginlikSistemiAktif && secilenSayginlikYolu == 2 && gelir > 0f)
+        {
+            netGelir *= 1.20f; // Futbol Kulübü medya gücü: +%20 ekstra vurgun geliri!
+        }
+
         para += netGelir;
         mutluluk += mEtki;
 
         float finalRisk = rArtis;
         if (mutluluk < 25f) finalRisk *= 1.2f; // Mutsuzken panik ve risk artar
         if (vpnAlindi) finalRisk *= 0.6f;      // VPN varsa risk azalır
+        if (yedinciSeviyeAktif)
+        {
+            if (secilenCaylakIndex == 1) finalRisk *= 0.65f;      // Kerem (Gölge): %35 daha az risk!
+            else if (secilenCaylakIndex == 2) finalRisk *= 1.30f; // Tarık (Tatlı Dil): %30 daha fazla risk!
+            else if (secilenCaylakIndex == 3 && Random.Range(0f, 100f) < 18f)
+            {
+                finalRisk += 12f; // Emre (Hızlı): %18 ihtimalle acemi hatası -> +12 ekstra risk!
+                sonGelistirmeBildirimi += "<color=#FFAA00><b>[EMRE ACEMİ HATASI]</b> Emre operasyonda küçük bir iz bıraktı (+12 Risk)!</color>\n";
+            }
+        }
+        SayginlikRiskEtkisiUygula(ref finalRisk);
 
         riskSeviyesi += finalRisk;
 
@@ -2844,7 +3094,10 @@ public class OyunYoneticisi : MonoBehaviour
         // Defne sevgiliyken her dolandırıcılık işleminde gizli işlerinden şüphelenmesi artar, ilgisizlikten mutluluğu düşer!
         if (kizArkadasTavlandi && !oyunBittiMi)
         {
-            defneSuphe = Mathf.Clamp(defneSuphe + 12f, 0f, 100f);
+            float supheArtis = 12f;
+            if (yedinciSeviyeAktif && secilenCaylakIndex == 1) supheArtis = 6f;       // Kerem (Gölge): Dijital izleri temizler (şüphe yarıya iner)
+            else if (yedinciSeviyeAktif && secilenCaylakIndex == 2) supheArtis = 16f; // Tarık (Tatlı Dil): Gösterişli tarzı şüpheyi artırır
+            defneSuphe = Mathf.Clamp(defneSuphe + supheArtis, 0f, 100f);
             defneMutluluk = Mathf.Clamp(defneMutluluk - 6f, 0f, 100f);
             UIGuncelle(true);
 
@@ -3585,12 +3838,12 @@ public class OyunYoneticisi : MonoBehaviour
                 : "<color=#888888>Yok (Marketten Alınabilir)</color>";
 
             string evDurum = evAlindi
-                ? "<color=#00FF88>Kiralandı ✓ (+%30 Mutluluk Sağladı)</color>"
-                : "<color=#888888>Yok (Lüks Market: 20.000 TL)</color>";
+                ? "<color=#00FF88>Kiralandı ✓ (3 Günde 1 +%10 Mutluluk)</color>"
+                : "<color=#888888>Yok (Lüks Market: 20.000 TL | 3 Günde 1 +%10)</color>";
 
             string arabaDurum = arabaAlindi
-                ? "<color=#00FF88>Satın Alındı ✓ (+%20 Mutluluk Sağladı)</color>"
-                : "<color=#888888>Yok (Lüks Market: 1.000.000 TL)</color>";
+                ? "<color=#00FF88>Satın Alındı ✓ (3 Günde 1 +%20 Mutluluk)</color>"
+                : "<color=#888888>Yok (Lüks Market: 1.000.000 TL | 3 Günde 1 +%20)</color>";
 
             string listeBaslik = kurbanListesiModuAktif
                 ? "<b><color=#FFCC00>📜 Kurban Listesi:</color></b> "
@@ -3855,10 +4108,11 @@ public class OyunYoneticisi : MonoBehaviour
         {
             para -= evKira;
             evAlindi = true;
-            mutluluk = Mathf.Clamp(mutluluk + 30f, 0, 100);
+            sonLuksMutlulukGunu = suankiGun;
             UIGuncelle(true);
             MarketButonlariniGuncelle();
-            Debug.Log("Ev kiralandı! Mutluluk +%30 arttı.");
+            EnvanterGuncelle();
+            Debug.Log("Ev kiralandı! Artık her 3 günde 1 +%10 mutluluk (ve Defne'ye +%10 mutluluk) sağlayacak.");
         }
         else
         {
@@ -3885,15 +4139,37 @@ public class OyunYoneticisi : MonoBehaviour
         {
             para -= arabaFiyat;
             arabaAlindi = true;
-            mutluluk = Mathf.Clamp(mutluluk + 20f, 0, 100);
+            sonLuksMutlulukGunu = suankiGun;
             UIGuncelle(true);
             MarketButonlariniGuncelle();
-            Debug.Log("Süper Spor Araba satın alındı! Mutluluk +%20 arttı.");
+            EnvanterGuncelle();
+            Debug.Log("Süper Spor Araba satın alındı! Artık her 3 günde 1 +%20 mutluluk (ve Defne'ye +%20 mutluluk) sağlayacak.");
         }
         else
         {
             Debug.Log("Araba satın almak için 1.000.000 TL gerekiyor!");
         }
+    }
+
+    public void LuksEsyaUcGunlukMutlulukUygula()
+    {
+        if (!evAlindi && !arabaAlindi) return;
+        if ((suankiGun - sonLuksMutlulukGunu) < 3) return;
+
+        sonLuksMutlulukGunu = suankiGun;
+        float toplamArtis = (evAlindi ? 10f : 0f) + (arabaAlindi ? 20f : 0f);
+        if (toplamArtis <= 0f) return;
+
+        mutluluk = Mathf.Clamp(mutluluk + toplamArtis, 0f, 100f);
+        string defneEki = "";
+        if (kizArkadasTavlandi)
+        {
+            defneMutluluk = Mathf.Clamp(defneMutluluk + toplamArtis, 0f, 100f);
+            defneEki = " ve <b>Defne Mutluluk +%" + (int)toplamArtis + "</b>";
+        }
+
+        string kaynak = (evAlindi && arabaAlindi) ? "Ev (+%10) ve Spor Araba (+%20)" : (evAlindi ? "Ev (+%10)" : "Spor Araba (+%20)");
+        sonGelistirmeBildirimi += "<color=#00FF88><b>[3 GÜNLÜK LÜKS MUTLULUK BONUSU]</b></color> " + kaynak + " sayesinde <b>Mutluluk +%" + (int)toplamArtis + "</b>" + defneEki + " arttı!\n";
     }
 
     public void VpnAl()
@@ -3910,18 +4186,19 @@ public class OyunYoneticisi : MonoBehaviour
             return;
         }
 
-        if (para >= 2500)
+        float vpnFiyat = VpnFiyati();
+        if (para >= vpnFiyat)
         {
-            para -= 2500;
+            para -= vpnFiyat;
             vpnAlindi = true;
             vpnKalanKurban = MAX_GELISTIRME_HAKKI;
             UIGuncelle(true);
             MarketButonlariniGuncelle();
-            Debug.Log("VPN Satın Alındı! 3 kurban boyunca aktif.");
+            Debug.Log("VPN Satın Alındı! (" + (int)vpnFiyat + " TL) 3 kurban boyunca aktif.");
         }
         else
         {
-            Debug.Log("VPN için paranız yetersiz!");
+            Debug.Log("VPN için paranız yetersiz! Gereken: " + (int)vpnFiyat + " TL");
         }
     }
 
@@ -3933,7 +4210,7 @@ public class OyunYoneticisi : MonoBehaviour
             return;
         }
 
-        float sesDegistiriciFiyat = 10000f;
+        float sesDegistiriciFiyat = SesDegistiriciFiyati();
         if (para >= sesDegistiriciFiyat)
         {
             para -= sesDegistiriciFiyat;
@@ -3941,11 +4218,11 @@ public class OyunYoneticisi : MonoBehaviour
             sesDegistiriciKalanKurban = MAX_GELISTIRME_HAKKI;
             UIGuncelle(true);
             MarketButonlariniGuncelle();
-            Debug.Log("Ses Değiştirici Satın Alındı! 3 kurban boyunca aktif.");
+            Debug.Log("Ses Değiştirici Satın Alındı! (" + (int)sesDegistiriciFiyat + " TL) 3 kurban boyunca aktif.");
         }
         else
         {
-            Debug.Log("Ses Değiştirici için paranız yetersiz!");
+            Debug.Log("Ses Değiştirici için paranız yetersiz! Gereken: " + (int)sesDegistiriciFiyat + " TL");
         }
     }
 
@@ -3980,7 +4257,7 @@ public class OyunYoneticisi : MonoBehaviour
             {
                 t1.text = sesDegistiriciAlindi
                     ? "Ses Değiştirici (Aktif: " + sesDegistiriciKalanKurban + "/3 Hak)"
-                    : "Ses Değiştirici(10.000 TL)";
+                    : "Ses Değiştirici (" + ((int)SesDegistiriciFiyati()).ToString("N0") + " TL)";
             }
         }
 
@@ -4002,7 +4279,7 @@ public class OyunYoneticisi : MonoBehaviour
                 {
                     t2.text = vpnAlindi
                         ? "VPN (Aktif: " + vpnKalanKurban + "/3 Hak)"
-                        : "VPN(2500 TL)";
+                        : "VPN (" + ((int)VpnFiyati()).ToString("N0") + " TL)";
                 }
             }
         }
@@ -4037,8 +4314,8 @@ public class OyunYoneticisi : MonoBehaviour
                 if (tEv != null)
                 {
                     tEv.text = evAlindi
-                        ? "Ev (Kiralandı ✓ +%30 Mutluluk)"
-                        : "Ev (Kira: 20.000 TL | +%30 Mutluluk)";
+                        ? "Ev (Aktif ✓ | 3 Günde 1 +%10 Mutluluk)"
+                        : "Ev (20.000 TL | 3 Günde 1 +%10 Mutluluk)";
                 }
             }
         }
@@ -4060,10 +4337,225 @@ public class OyunYoneticisi : MonoBehaviour
                 if (tAraba != null)
                 {
                     tAraba.text = arabaAlindi
-                        ? "Araba (Alındı ✓ +%20 Mutluluk)"
-                        : "Araba (1.000.000 TL | +%20 Mutluluk)";
+                        ? "Spor Araba (Aktif ✓ | 3 Günde 1 +%20 Mutluluk)"
+                        : "Spor Araba (1.000.000 TL | 3 Günde 1 +%20 Mutluluk)";
                 }
             }
+        }
+
+        // 6. Seviye (Şantaj Sonrası): Spora Git & Enerji İçeceği
+        AltinciSeviyeMarketEsyalariniHazirla();
+        bool sporEnerjiAcik = altinciSeviyeAktif || isimsizSantajOdendi;
+
+        if (sporButonuObjesi != null)
+        {
+            Button bSpor = sporButonuObjesi.GetComponent<Button>();
+            TMP_Text tSpor = sporButonuObjesi.GetComponentInChildren<TMP_Text>();
+            if (!sporEnerjiAcik)
+            {
+                if (bSpor != null) bSpor.interactable = false;
+                if (tSpor != null) tSpor.text = "Spora Git (Şantaj Sonrası Açılır)";
+            }
+            else
+            {
+                if (bSpor != null) bSpor.interactable = true;
+                int temelLimit = 1 + (toplamSporSayisi / 4);
+                if (tSpor != null)
+                {
+                    tSpor.text = "<b>Spora Git (" + ((int)SporFiyati()).ToString("N0") + " TL | +%10 Mutluluk | Gün Biter)</b>\n<size=9>Spor: " + toplamSporSayisi + " | Günlük Event Hakkı: " + temelLimit + " (Her 4 Sporda +1)</size>";
+                }
+            }
+        }
+
+        if (enerjiIcecegiButonuObjesi != null)
+        {
+            Button bEn = enerjiIcecegiButonuObjesi.GetComponent<Button>();
+            TMP_Text tEn = enerjiIcecegiButonuObjesi.GetComponentInChildren<TMP_Text>();
+            if (!sporEnerjiAcik)
+            {
+                if (bEn != null) bEn.interactable = false;
+                if (tEn != null) tEn.text = "Enerji İçeceği (Şantaj Sonrası Açılır)";
+            }
+            else
+            {
+                if (bEn != null) bEn.interactable = true;
+                if (tEn != null)
+                {
+                    tEn.text = "<b>Enerji İçeceği (" + ((int)EnerjiIcecegiFiyati()).ToString("N0") + " TL | Bugün +1 Event | -%10 Mutluluk)</b>\n<size=9>Bugünkü Bonus: +" + bugunEnerjiIcecegiBonusEvent + " Event (Ertesi Gün Normale Döner)</size>";
+                }
+            }
+        }
+    }
+
+    public int GunlukDefneEventLimiti()
+    {
+        int caylakBonus = (yedinciSeviyeAktif && secilenCaylakIndex == 3) ? 1 : 0; // Emre (Hızlı): +1 kalıcı günlük Defne etkinliği
+        return 1 + (toplamSporSayisi / 4) + bugunEnerjiIcecegiBonusEvent + caylakBonus;
+    }
+
+    public void AltinciSeviyeMarketEsyalariniHazirla()
+    {
+        if (marketPaneli == null) return;
+
+        if (sporButonuObjesi == null)
+        {
+            Transform t = marketPaneli.transform.Find("Esya_Spor");
+            if (t != null)
+            {
+                sporButonuObjesi = t.gameObject;
+            }
+            else
+            {
+                sporButonuObjesi = new GameObject("Esya_Spor", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                sporButonuObjesi.transform.SetParent(marketPaneli.transform, false);
+                sporButonuObjesi.GetComponent<Image>().color = new Color(0.16f, 0.44f, 0.28f, 1f);
+
+                GameObject txtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                txtGo.transform.SetParent(sporButonuObjesi.transform, false);
+                var trt = txtGo.GetComponent<RectTransform>();
+                trt.anchorMin = Vector2.zero;
+                trt.anchorMax = Vector2.one;
+                trt.offsetMin = new Vector2(6f, 3f);
+                trt.offsetMax = new Vector2(-6f, -3f);
+
+                var tmp = txtGo.GetComponent<TextMeshProUGUI>();
+                tmp.enableAutoSizing = true;
+                tmp.fontSizeMin = 8f;
+                tmp.fontSizeMax = 11.5f;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.color = Color.white;
+            }
+        }
+        if (sporButonuObjesi != null)
+        {
+            var rt = sporButonuObjesi.GetComponent<RectTransform>();
+            if (rt != null)
+            {
+                rt.anchorMin = new Vector2(0.5f, 0.5f);
+                rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = new Vector2(-193.67f, 82f);
+                rt.sizeDelta = new Vector2(260f, 42f);
+            }
+            Button b = sporButonuObjesi.GetComponent<Button>();
+            if (b != null)
+            {
+                b.onClick = new Button.ButtonClickedEvent();
+                b.onClick.AddListener(SporaGit);
+            }
+        }
+
+        if (enerjiIcecegiButonuObjesi == null)
+        {
+            Transform t = marketPaneli.transform.Find("Esya_EnerjiIcecegi");
+            if (t != null)
+            {
+                enerjiIcecegiButonuObjesi = t.gameObject;
+            }
+            else
+            {
+                enerjiIcecegiButonuObjesi = new GameObject("Esya_EnerjiIcecegi", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                enerjiIcecegiButonuObjesi.transform.SetParent(marketPaneli.transform, false);
+                enerjiIcecegiButonuObjesi.GetComponent<Image>().color = new Color(0.54f, 0.30f, 0.12f, 1f);
+
+                GameObject txtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                txtGo.transform.SetParent(enerjiIcecegiButonuObjesi.transform, false);
+                var trt = txtGo.GetComponent<RectTransform>();
+                trt.anchorMin = Vector2.zero;
+                trt.anchorMax = Vector2.one;
+                trt.offsetMin = new Vector2(6f, 3f);
+                trt.offsetMax = new Vector2(-6f, -3f);
+
+                var tmp = txtGo.GetComponent<TextMeshProUGUI>();
+                tmp.enableAutoSizing = true;
+                tmp.fontSizeMin = 8f;
+                tmp.fontSizeMax = 11.5f;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.color = Color.white;
+            }
+        }
+        if (enerjiIcecegiButonuObjesi != null)
+        {
+            var rt = enerjiIcecegiButonuObjesi.GetComponent<RectTransform>();
+            if (rt != null)
+            {
+                rt.anchorMin = new Vector2(0.5f, 0.5f);
+                rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = new Vector2(195.7f, 82f);
+                rt.sizeDelta = new Vector2(260f, 42f);
+            }
+            Button b = enerjiIcecegiButonuObjesi.GetComponent<Button>();
+            if (b != null)
+            {
+                b.onClick = new Button.ButtonClickedEvent();
+                b.onClick.AddListener(EnerjiIcecegiAl);
+            }
+        }
+    }
+
+    public void SporaGit()
+    {
+        if (!(altinciSeviyeAktif || isimsizSantajOdendi) || oyunBittiMi) return;
+
+        float sporUcreti = SporFiyati();
+        if (para < sporUcreti)
+        {
+            Debug.Log("Spora gitmek için " + (int)sporUcreti + " TL gerekiyor!");
+            return;
+        }
+
+        para -= sporUcreti;
+        mutluluk = Mathf.Clamp(mutluluk + 10f, 0f, 100f);
+        toplamSporSayisi++;
+        int yeniGunlukLimit = 1 + (toplamSporSayisi / 4);
+
+        sonGelistirmeBildirimi +=
+            "<color=#00FF88><b>[SPORA GİDİLDİ!]</b></color> Mutluluğun <b>+%10</b> arttı (Toplam Spor: <b>" + toplamSporSayisi + "</b> | Günlük Defne Etkinlik Hakkı: <b>" + yeniGunlukLimit + "</b>). <i>(Spor yaptığın için gün bitti!)</i>\n";
+
+        if (marketPaneli != null) marketPaneli.SetActive(false);
+        UIGuncelle(true);
+
+        // Spora gitmenin bedeli: Gün direkt biter!
+        if (Application.isPlaying)
+        {
+            StartCoroutine(GunBittiGecisRoutine(suankiGun, suankiGun + 1));
+        }
+        else
+        {
+            suankiGun++;
+            gunIcindeTamamlananKurban = 0;
+            bugunEnerjiIcecegiBonusEvent = 0;
+            bugunYapilanDefneEventSayisi = 0;
+            UIGuncelle(true);
+            UcuncuSeviyeAkisiniYonet();
+        }
+    }
+
+    public void EnerjiIcecegiAl()
+    {
+        if (!(altinciSeviyeAktif || isimsizSantajOdendi) || oyunBittiMi) return;
+
+        float enerjiUcreti = EnerjiIcecegiFiyati();
+        if (para < enerjiUcreti)
+        {
+            Debug.Log("Enerji içeceği için " + (int)enerjiUcreti + " TL gerekiyor!");
+            return;
+        }
+
+        para -= enerjiUcreti;
+        bugunEnerjiIcecegiBonusEvent++;
+        mutluluk = Mathf.Clamp(mutluluk - 10f, 0f, 100f);
+
+        sonGelistirmeBildirimi +=
+            "<color=#FFAA00><b>[ENERJİ İÇECEĞİ İÇİLDİ!]</b></color> Sadece <b>bugün için +1 Defne etkinliği</b> kazandın (Bugünkü Toplam Hak: <b>" + GunlukDefneEventLimiti() + "</b>), ancak <b>Mutluluk -%10</b> düştü! <i>(Ertesi gün normale döner.)</i>\n";
+
+        UIGuncelle(true);
+        MarketButonlariniGuncelle();
+
+        if (mutluluk <= 0f)
+        {
+            DelirdinSonu();
         }
     }
 
@@ -4146,6 +4638,12 @@ public class OyunYoneticisi : MonoBehaviour
         if (isimsizSantajPaneli != null) isimsizSantajPaneli.SetActive(false);
         if (santajOdeButonuObjesi != null) santajOdeButonuObjesi.SetActive(false);
         if (sorguPaneli != null) sorguPaneli.SetActive(false);
+        if (caylakSecimPaneli != null) caylakSecimPaneli.SetActive(false);
+        if (sayginlikSecimPaneli != null) sayginlikSecimPaneli.SetActive(false);
+        if (ponziPaneli != null) ponziPaneli.SetActive(false);
+        if (ponziButonuObjesi != null) ponziButonuObjesi.SetActive(false);
+        if (sistemGuvenBarBg != null) sistemGuvenBarBg.SetActive(false);
+        FinalPanelleriniGizle();
         if (cokluSlotBarObjesi != null) cokluSlotBarObjesi.SetActive(false);
 
         if (yakalandinPaneli != null)
@@ -4177,16 +4675,46 @@ public class OyunYoneticisi : MonoBehaviour
                     panelImg.color = new Color(0.78f, 0.066f, 0.066f, 1f);
             }
 
-            // Panel içindeki Text veya TMP bileşenini bulup mesajı yaz
+            // Panel içindeki Text veya TMP bileşenini bulup ekrana taşmadan sığacak şekilde ayarla
             Text legacyTxt = yakalandinPaneli.GetComponentInChildren<Text>();
-            if (legacyTxt != null)
+            if (legacyTxt != null && (legacyTxt.transform.parent == yakalandinPaneli.transform || legacyTxt.name != "Text"))
             {
+                RectTransform ltRt = legacyTxt.GetComponent<RectTransform>();
+                if (ltRt != null)
+                {
+                    ltRt.anchorMin = new Vector2(0.5f, 0.5f);
+                    ltRt.anchorMax = new Vector2(0.5f, 0.5f);
+                    ltRt.pivot = new Vector2(0.5f, 0.5f);
+                    ltRt.anchoredPosition = new Vector2(0f, 36f);
+                    ltRt.sizeDelta = new Vector2(680f, 235f);
+                }
+                legacyTxt.alignment = TextAnchor.MiddleCenter;
+                legacyTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
+                legacyTxt.verticalOverflow = VerticalWrapMode.Truncate;
+                legacyTxt.resizeTextForBestFit = true;
+                legacyTxt.resizeTextMinSize = 12;
+                legacyTxt.resizeTextMaxSize = 24;
                 legacyTxt.text = baslik + "\n\n" + aciklama;
             }
 
             TMP_Text tmpTxt = yakalandinPaneli.GetComponentInChildren<TMP_Text>();
             if (tmpTxt != null)
             {
+                RectTransform ttRt = tmpTxt.GetComponent<RectTransform>();
+                if (ttRt != null)
+                {
+                    ttRt.anchorMin = new Vector2(0.5f, 0.5f);
+                    ttRt.anchorMax = new Vector2(0.5f, 0.5f);
+                    ttRt.pivot = new Vector2(0.5f, 0.5f);
+                    ttRt.anchoredPosition = new Vector2(0f, 36f);
+                    ttRt.sizeDelta = new Vector2(680f, 235f);
+                }
+                tmpTxt.alignment = TextAlignmentOptions.Center;
+                tmpTxt.textWrappingMode = TextWrappingModes.Normal;
+                tmpTxt.overflowMode = TextOverflowModes.Truncate;
+                tmpTxt.enableAutoSizing = true;
+                tmpTxt.fontSizeMin = 12f;
+                tmpTxt.fontSizeMax = 24f;
                 tmpTxt.text = "<b><color=white>" + baslik + "</color></b>\n\n" + aciklama;
             }
 
@@ -4212,6 +4740,7 @@ public class OyunYoneticisi : MonoBehaviour
     public void RusvetVer()
     {
         float rusvetBedeli = besinciSeviyeAktif ? 50000f : 5000f;
+        if (yedinciSeviyeAktif && secilenCaylakIndex == 2) rusvetBedeli *= 0.75f; // Tarık: %25 pazarlık indirimi
 
         if (para >= rusvetBedeli)
         {
@@ -4253,6 +4782,7 @@ public class OyunYoneticisi : MonoBehaviour
     public void BagisYap()
     {
         float bagisBedeli = besinciSeviyeAktif ? 30000f : 3000f;
+        if (yedinciSeviyeAktif && secilenCaylakIndex == 2) bagisBedeli *= 0.75f; // Tarık: %25 pazarlık indirimi
 
         if (para >= bagisBedeli)
         {
@@ -4262,6 +4792,7 @@ public class OyunYoneticisi : MonoBehaviour
 
             riskSeviyesi = Mathf.Clamp(riskSeviyesi, 0, 100);
             mutluluk = Mathf.Clamp(mutluluk, 0, 100);
+            SayginlikBagisBonusuUygula();
             UIGuncelle(true);
 
             Debug.Log("Bağış yapıldı, imaj tazelendi ve vicdan rahatladı.");
@@ -8737,12 +9268,17 @@ public class OyunYoneticisi : MonoBehaviour
 
         if (kizArkadasBilgiText != null && kizArkadasVerisi != null)
         {
+            int toplamHak = GunlukDefneEventLimiti();
+            int kalanHak = Mathf.Max(0, toplamHak - bugunYapilanDefneEventSayisi);
+            string hakSatiri = "<b><color=#00FFAA>Bugünkü Etkinlik Hakkı: " + kalanHak + "/" + toplamHak + "</color></b> " +
+                               "<size=11>(Spor: " + toplamSporSayisi + " | Enerji İçeceği Bonusu: +" + bugunEnerjiIcecegiBonusEvent + ")</size>\n";
+
             string uyari = defneSuphe > 50f
                 ? "<color=#FF4444><b>[UYARI!] Defne'nin şüphesi çok yükseldi! Hemen bir etkinlik yapmazsan senden ayrılıp seni emniyete ihbar edebilir!</b></color>\n"
-                : "<color=#CCCCCC><i>Aşağıdaki etkinliklerle Defne ile vakit geçirip şüphesini düşürebilirsin. (Bedel: Etkinlik yapıldığı anda gün biter ve yeni güne geçilir!)</i></color>\n";
+                : "<color=#CCCCCC><i>Aşağıdaki etkinliklerle Defne ile vakit geçirip şüphesini düşürebilirsin. (Günlük hak dolduğunda gün biter!)</i></color>\n";
 
             kizArkadasBilgiText.text =
-                uyari + "\n" +
+                hakSatiri + uyari + "\n" +
                 "<b>AD SOYAD:</b> Defne Karahan (29) — Restorasyon Mimarı\n" +
                 "<b>SEVDİKLERİ:</b> Sahaf sokakları, sade filtre kahve, kedisi Poyraz, Bill Evans caz plakları ve Ayvalık'ta kıyı kütüphanesi hayali.";
         }
@@ -8775,16 +9311,32 @@ public class OyunYoneticisi : MonoBehaviour
         defneSuphe = Mathf.Clamp(defneSuphe - supheDususu, 0f, 100f);
         defneMutluluk = Mathf.Clamp(defneMutluluk + defneMutlulukArtis, 0f, 100f);
         mutluluk = Mathf.Clamp(mutluluk + oyuncuMutlulukArtis, 0f, 100f);
+        bugunYapilanDefneEventSayisi++;
+
+        int gunlukLimit = GunlukDefneEventLimiti();
+        bool gunBitsinMi = (bugunYapilanDefneEventSayisi >= gunlukLimit);
+
+        if (!gunBitsinMi)
+        {
+            int kalan = gunlukLimit - bugunYapilanDefneEventSayisi;
+            sonGelistirmeBildirimi +=
+                "<color=#FF88CC><b>[DEFNE İLE ETKİNLİK: " + etkinlikAdi + "]</b></color> " +
+                "Şüphe <b>-%" + (int)supheDususu + "</b>, Mutluluk <b>+%" + (int)defneMutlulukArtis + "</b>! " +
+                "<color=#00FFAA>Bugün <b>" + kalan + " etkinlik hakkın daha</b> kaldı (Gün henüz bitmedi)!</color>\n";
+            KizArkadasBilgiPaneliniGuncelle();
+            UIGuncelle(true);
+            return;
+        }
 
         sonGelistirmeBildirimi +=
             "<color=#FF88CC><b>[DEFNE İLE ETKİNLİK: " + etkinlikAdi + "]</b></color> " +
             "Defne'nin şüphesi <b>-%" + (int)supheDususu + "</b> düştü (Şu an: %" + (int)defneSuphe + "), mutluluğu <b>+%" + (int)defneMutlulukArtis + "</b> arttı! " +
-            "<i>(Tüm günü Defne ile geçirdiğin için gün sona erdi ve yeni güne geçildi.)</i>\n";
+            "<i>(Bugünkü " + gunlukLimit + "/" + gunlukLimit + " etkinlik hakkın dolduğu için gün sona erdi ve yeni güne geçildi.)</i>\n";
 
         if (kizArkadasBilgiPaneli != null) kizArkadasBilgiPaneli.SetActive(false);
         UIGuncelle(true);
 
-        // Etkinlik bedeli: Basıldığı anda gün biter ve geçişli şekilde yeni güne geçilir!
+        // Günlük etkinlik hakkı dolduğunda gün biter ve geçişli şekilde yeni güne geçilir!
         if (Application.isPlaying)
         {
             StartCoroutine(GunBittiGecisRoutine(suankiGun, suankiGun + 1));
@@ -8793,6 +9345,10 @@ public class OyunYoneticisi : MonoBehaviour
         {
             suankiGun++;
             gunIcindeTamamlananKurban = 0;
+            bugunEnerjiIcecegiBonusEvent = 0;
+            bugunYapilanDefneEventSayisi = 0;
+            LuksEsyaUcGunlukMutlulukUygula();
+            CaylakGunlukEtkiUygula();
             UIGuncelle(true);
             UcuncuSeviyeAkisiniYonet();
         }
@@ -9438,6 +9994,245 @@ public class OyunYoneticisi : MonoBehaviour
         }
     }
 
+
+    // =========================================================================
+    // 7. SEVİYE: 3 ÇAYLAK PROFİLİ SEÇİMİ & 3 FARKLI OYUN SENARYOSU
+    // =========================================================================
+    public string CaylakKisaAdi()
+    {
+        if (secilenCaylakIndex == 1) return "Kerem 'Gölge' (Siber / Gizlilik)";
+        if (secilenCaylakIndex == 2) return "Tarık 'Tatlı Dil' (Yüksek Gelir / İkna)";
+        if (secilenCaylakIndex == 3) return "Emre 'Hızlı' (Pasif Gelir / +1 Event)";
+        return "Seçilmedi";
+    }
+
+    public void CaylakGunlukEtkiUygula()
+    {
+        if (!yedinciSeviyeAktif) return;
+
+        // Senaryo 3: Emre "Hızlı" -> Her gün +45.000 TL ekip geliri, -10.000 TL gider (net +35.000 TL) ve +%8 mutluluk!
+        if (secilenCaylakIndex == 3)
+        {
+            float netEkipGeliri = 35000f;
+            para += netEkipGeliri;
+            mutluluk = Mathf.Clamp(mutluluk + 8f, 0f, 100f);
+            sonGelistirmeBildirimi +=
+                "<color=#00FFAA><b>[EMRE EKİP RAPORU]</b></color> Emre arka planda operasyonları yürüttü: <b>+45.000 TL gelir, -10.000 TL gider (Net +35.000 TL)</b> ve <b>+%8 Mutluluk</b>!\n";
+        }
+    }
+
+    private IEnumerator YedinciSeviyeGecisRoutine()
+    {
+        if (seviyeGecisPaneli == null && oyunIciGrubu != null)
+        {
+            Transform sp = oyunIciGrubu.transform.Find("Seviye_Gecis_Paneli");
+            if (sp != null) seviyeGecisPaneli = sp.gameObject;
+        }
+
+        if (seviyeGecisPaneli != null)
+        {
+            SadeceAktifPaneliGoster(seviyeGecisPaneli);
+
+            if (seviyeGecisCanvasGroup == null)
+                seviyeGecisCanvasGroup = seviyeGecisPaneli.GetComponent<CanvasGroup>();
+            if (seviyeGecisText == null)
+                seviyeGecisText = seviyeGecisPaneli.GetComponentInChildren<TMP_Text>();
+
+            if (seviyeGecisText != null)
+                seviyeGecisText.text = "<b>7. SEVİYE</b>";
+
+            if (seviyeGecisCanvasGroup != null)
+            {
+                seviyeGecisCanvasGroup.alpha = 0f;
+                float t = 0f;
+                while (t < 0.6f)
+                {
+                    t += Time.deltaTime;
+                    seviyeGecisCanvasGroup.alpha = Mathf.Clamp01(t / 0.6f);
+                    yield return null;
+                }
+                seviyeGecisCanvasGroup.alpha = 1f;
+
+                yield return new WaitForSeconds(1.2f);
+
+                t = 0f;
+                float fadeOutSure = 1.8f;
+                while (t < fadeOutSure)
+                {
+                    t += Time.deltaTime;
+                    seviyeGecisCanvasGroup.alpha = Mathf.Clamp01(1f - (t / fadeOutSure));
+                    yield return null;
+                }
+                seviyeGecisCanvasGroup.alpha = 0f;
+            }
+            else
+            {
+                yield return new WaitForSeconds(2.5f);
+            }
+
+            seviyeGecisPaneli.SetActive(false);
+        }
+
+        yedinciSeviyeAktif = true;
+        YedinciSeviyeCaylakPaneliniHazirla();
+        UIGuncelle(true);
+        CaylakSecimPaneliniAc();
+    }
+
+    public void YedinciSeviyeCaylakPaneliniHazirla()
+    {
+        if (oyunIciGrubu == null) return;
+
+        if (caylakSecimPaneli == null)
+        {
+            Transform mevcut = oyunIciGrubu.transform.Find("Yedinci_Seviye_Caylak_Secim_Paneli");
+            if (mevcut != null)
+            {
+                caylakSecimPaneli = mevcut.gameObject;
+            }
+            else
+            {
+                caylakSecimPaneli = new GameObject("Yedinci_Seviye_Caylak_Secim_Paneli", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                caylakSecimPaneli.transform.SetParent(oyunIciGrubu.transform, false);
+
+                var rt = caylakSecimPaneli.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.5f, 0.5f);
+                rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = Vector2.zero;
+                rt.sizeDelta = new Vector2(790f, 415f);
+
+                caylakSecimPaneli.GetComponent<Image>().color = new Color(0.06f, 0.09f, 0.14f, 0.99f);
+
+                // Üst Başlık ve Hikaye Yazısı
+                GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                baslikGo.transform.SetParent(caylakSecimPaneli.transform, false);
+                var bRt = baslikGo.GetComponent<RectTransform>();
+                bRt.anchorMin = new Vector2(0.5f, 0.5f);
+                bRt.anchorMax = new Vector2(0.5f, 0.5f);
+                bRt.pivot = new Vector2(0.5f, 0.5f);
+                bRt.anchoredPosition = new Vector2(0f, 152f);
+                bRt.sizeDelta = new Vector2(750f, 88f);
+
+                var bTmp = baslikGo.GetComponent<TextMeshProUGUI>();
+                bTmp.enableAutoSizing = true;
+                bTmp.fontSizeMin = 10.5f;
+                bTmp.fontSizeMax = 15.5f;
+                bTmp.alignment = TextAlignmentOptions.Center;
+                bTmp.color = Color.white;
+                bTmp.text =
+                    "<b><color=#FFD700>★ 7. SEVİYE — EKİBİNİ KUR (3 FARKLI SENARYO) ★</color></b>\n" +
+                    "Artık tek başına değilsin. İşleri büyütmek istiyorsun. 3 tane çaylak adam yanına geldi ve \"Senin yanında çalışmak istiyoruz.\" dediler. Sen 3'ünden birini seçeceksin:";
+
+                // 3 Çaylak Profil Kartı
+                string[] kartYazilari = {
+                    "<b><color=#00FFFF>1) KEREM \"GÖLGE\" (22)</color></b>\n<size=11><i>Siber Güvenlik & Yazılım Çaylağı</i></size>\n\n" +
+                    "<color=#00FF88><b>AVANTAJLAR:</b>\n• Tüm işlemlerde Risk artışı -%35 azalır!\n• Dijital izleri temizler: Defne şüphe artışı yarıya iner (+%6)!</color>\n\n" +
+                    "<color=#FF6666><b>DEZAVANTAJLAR:</b>\n• Teknoloji ve sunucu payı olarak her vurgundan %25 keser.\n• İkna bonusu yoktur.</color>\n\n" +
+                    "<b><color=#FFD700>[SENARYO 1: GİZLİ AĞ SEÇ]</color></b>",
+
+                    "<b><color=#FFAA00>2) TARIK \"TATLI DİL\" (26)</color></b>\n<size=11><i>İkna & Saha Pazarlık Çaylağı</i></size>\n\n" +
+                    "<color=#00FF88><b>AVANTAJLAR:</b>\n• Her vurgundan +%40 ekstra gelir!\n• Yüksek tutarlarda +%20 ikna şansı!\n• Rüşvet ve Bağışta %25 indirim!</color>\n\n" +
+                    "<color=#FF6666><b>DEZAVANTAJLAR:</b>\n• Çok dikkat çeker: Risk artışı +%30 fazladır!\n• Defne şüphe artışı +%16'ya çıkar!</color>\n\n" +
+                    "<b><color=#FFD700>[SENARYO 2: BÜYÜK VURGUN SEÇ]</color></b>",
+
+                    "<b><color=#88FF88>3) EMRE \"HIZLI\" (24)</color></b>\n<size=11><i>Saha Operasyon & Lojistik Çaylağı</i></size>\n\n" +
+                    "<color=#00FF88><b>AVANTAJLAR:</b>\n• Her gün +45.000 TL pasif ekip geliri ve +%8 Mutluluk!\n• Günlük Defne etkinlik hakkına kalıcı +1 bonus!</color>\n\n" +
+                    "<color=#FF6666><b>DEZAVANTAJLAR:</b>\n• Her gün -10.000 TL ekip masrafı kesilir.\n• %18 ihtimalle acemi hatası yapıp +12 Risk ekler!</color>\n\n" +
+                    "<b><color=#FFD700>[SENARYO 3: EKİP SİSTEMİ SEÇ]</color></b>"
+                };
+
+                Color[] kartRenkleri = {
+                    new Color(0.10f, 0.22f, 0.34f, 1f),
+                    new Color(0.32f, 0.20f, 0.10f, 1f),
+                    new Color(0.12f, 0.28f, 0.18f, 1f)
+                };
+
+                for (int i = 0; i < 3; i++)
+                {
+                    GameObject kartGo = new GameObject("Btn_Caylak_" + (i + 1), typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                    kartGo.transform.SetParent(caylakSecimPaneli.transform, false);
+                    var kRt = kartGo.GetComponent<RectTransform>();
+                    kRt.anchorMin = new Vector2(0.5f, 0.5f);
+                    kRt.anchorMax = new Vector2(0.5f, 0.5f);
+                    kRt.pivot = new Vector2(0.5f, 0.5f);
+                    kRt.anchoredPosition = new Vector2(-252f + (i * 252f), -44f);
+                    kRt.sizeDelta = new Vector2(240f, 286f);
+
+                    kartGo.GetComponent<Image>().color = kartRenkleri[i];
+
+                    GameObject ktGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                    ktGo.transform.SetParent(kartGo.transform, false);
+                    var ktRt = ktGo.GetComponent<RectTransform>();
+                    ktRt.anchorMin = Vector2.zero;
+                    ktRt.anchorMax = Vector2.one;
+                    ktRt.offsetMin = new Vector2(10f, 8f);
+                    ktRt.offsetMax = new Vector2(-10f, -8f);
+
+                    var ktTmp = ktGo.GetComponent<TextMeshProUGUI>();
+                    ktTmp.enableAutoSizing = true;
+                    ktTmp.fontSizeMin = 8.5f;
+                    ktTmp.fontSizeMax = 12.5f;
+                    ktTmp.alignment = TextAlignmentOptions.Center;
+                    ktTmp.color = Color.white;
+                    ktTmp.text = kartYazilari[i];
+                }
+            }
+        }
+
+        if (caylakSecimPaneli != null)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                int caylakNo = i + 1;
+                Transform kT = caylakSecimPaneli.transform.Find("Btn_Caylak_" + caylakNo);
+                if (kT != null)
+                {
+                    Button kb = kT.GetComponent<Button>();
+                    if (kb != null)
+                    {
+                        kb.onClick = new Button.ButtonClickedEvent();
+                        kb.onClick.AddListener(() => CaylakSec(caylakNo));
+                    }
+                }
+            }
+        }
+    }
+
+    public void CaylakSecimPaneliniAc()
+    {
+        YedinciSeviyeCaylakPaneliniHazirla();
+        if (caylakSecimPaneli != null)
+        {
+            SadeceAktifPaneliGoster(caylakSecimPaneli);
+        }
+    }
+
+    public void CaylakSec(int caylakNo)
+    {
+        secilenCaylakIndex = Mathf.Clamp(caylakNo, 1, 3);
+        yedinciSeviyeAktif = true;
+
+        string senaryoMesaji = "";
+        if (secilenCaylakIndex == 1)
+        {
+            senaryoMesaji = "<b>Senaryo 1 (Kerem 'Gölge') Başladı!</b> Artık işlemlerin çok daha gizli (Risk -%35, Defne şüphe artışı yarıda), ancak Kerem her vurgundan %25 teknoloji payı alır.";
+        }
+        else if (secilenCaylakIndex == 2)
+        {
+            senaryoMesaji = "<b>Senaryo 2 (Tarık 'Tatlı Dil') Başladı!</b> Gelirlerin +%40 artar, ikna şansın +%20 yükselir ve Rüşvet/Bağışta %25 indirim alırsın; ancak Risk +%30 ve Defne şüphesi daha hızlı artar!";
+        }
+        else
+        {
+            senaryoMesaji = "<b>Senaryo 3 (Emre 'Hızlı') Başladı!</b> Her gün net +35.000 TL ekip geliri, +%8 Mutluluk ve kalıcı +1 günlük Defne etkinliği kazandın; ancak Emre %18 ihtimalle acemi hatası yapıp +12 Risk yükleyebilir!";
+        }
+
+        sonGelistirmeBildirimi += "<color=#FFD700><b>★ [7. SEVİYE EKİP KURULDU!] ★</b></color> " + senaryoMesaji + "\n";
+
+        if (caylakSecimPaneli != null) caylakSecimPaneli.SetActive(false);
+        UIGuncelle(true);
+        UcuncuSeviyeAkisiniYonet();
+    }
 
     public void AnaMenuyeDon()
     {
