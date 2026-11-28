@@ -356,4 +356,157 @@ public static class Tema
         }
         return null;
     }
+
+    // ==================== TEMA 2.0 (9-SLICE SPRITE & SEGMENTLİ BAR YARDIMCILARI) ====================
+
+    /// <summary>
+    /// Tema 2.0 panel stili: 9-slice koyu dolgu + çocuk "Cerceve" (L köşe işaretli ince çerçeve, raycastTarget=false).
+    /// Zaten varsa günceller, çift eklemez.
+    /// </summary>
+    public static void PanelStili2(GameObject go)
+    {
+        PanelStili2(go, Kenarlik);
+    }
+
+    public static void PanelStili2(GameObject go, Color cerceveRengi)
+    {
+        if (go == null) return;
+
+        Image dolgu = go.GetComponent<Image>();
+        if (dolgu != null)
+        {
+            dolgu.sprite = TemaSprite.PanelDolguSprite;
+            dolgu.type = Image.Type.Sliced;
+            dolgu.color = Panel;
+        }
+
+        Outline eskiOl = go.GetComponent<Outline>();
+        if (eskiOl != null) eskiOl.enabled = false;
+
+        CerceveKatmaniUygula(go.transform, TemaSprite.PanelCerceveSprite, cerceveRengi);
+    }
+
+    /// <summary>
+    /// Tema 2.0 buton stili: 9-slice dolgu (beyaz Image + doğrudan ColorBlock) + köşe vurgulu çocuk "Cerceve".
+    /// Not: koseliMetin parametresi geriye dönük uyumluluk içindir; runtime metin güncellemelerini bozmamak adına TMP.text değiştirilmez,
+    /// köşeli "[ ... ]" hissi ButonCerceveSprite köşe işaretleriyle görsel olarak verilir.
+    /// </summary>
+    public static void ButonStili2(Button b, Rol rol = Rol.Normal, bool koseliMetin = false)
+    {
+        if (b == null) return;
+
+        Color rolRengi = rol == Rol.Vurgu ? VurguAmber : (rol == Rol.Tehlike ? Tehlike : AnaYazi);
+
+        Image img = b.targetGraphic as Image;
+        if (img == null) img = b.GetComponent<Image>();
+        if (img != null)
+        {
+            img.sprite = TemaSprite.ButonDolguSprite;
+            img.type = Image.Type.Sliced;
+            img.color = Color.white;
+        }
+
+        Outline eskiOl = b.GetComponent<Outline>();
+        if (eskiOl != null) eskiOl.enabled = false;
+
+        ColorBlock cb = b.colors;
+        cb.normalColor      = Panel;
+        cb.highlightedColor = ButonHover;
+        cb.pressedColor     = ButonPressed;
+        cb.selectedColor    = ButonHover;
+        cb.disabledColor    = ButonDisabled;
+        cb.colorMultiplier  = 1f;
+        b.colors = cb;
+
+        CerceveKatmaniUygula(b.transform, TemaSprite.ButonCerceveSprite, rolRengi);
+
+        TMP_Text tmp = b.GetComponentInChildren<TMP_Text>(true);
+        if (tmp != null)
+        {
+            float mevcutMax = tmp.enableAutoSizing && tmp.fontSizeMax > 0f
+                ? tmp.fontSizeMax
+                : (tmp.fontSize > 0f ? tmp.fontSize : 13f);
+            MetinStili(tmp, rol == Rol.Vurgu);
+            tmp.color = rolRengi;
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMin = Mathf.Min(8f, mevcutMax);
+            tmp.fontSizeMax = Mathf.Max(8f, mevcutMax);
+            tmp.overflowMode = TextOverflowModes.Truncate;
+        }
+    }
+
+    /// <summary>
+    /// Tema 2.0 segmentli bar stili: Background sönük tiled segment, Fill değere göre renkli (0-40 yeşil, 40-70 amber, 70+ kırmızı) tiled segment.
+    /// </summary>
+    public static void BarStili(Slider s, float deger)
+    {
+        if (s == null) return;
+
+        Color dolguRengi = deger >= 70f ? Tehlike : (deger >= 40f ? VurguAmber : AnaYazi);
+
+        Transform bgT = s.transform.Find("Background");
+        if (bgT != null)
+        {
+            Image bgImg = bgT.GetComponent<Image>();
+            if (bgImg != null)
+            {
+                bgImg.sprite = TemaSprite.SegmentSprite;
+                bgImg.type = Image.Type.Tiled;
+                bgImg.color = new Color(AnaYazi.r, AnaYazi.g, AnaYazi.b, 0.16f);
+            }
+            Outline bgOl = bgT.GetComponent<Outline>();
+            if (bgOl != null) bgOl.enabled = false;
+        }
+
+        if (s.fillRect != null)
+        {
+            Image fillImg = s.fillRect.GetComponent<Image>();
+            if (fillImg != null)
+            {
+                fillImg.sprite = TemaSprite.SegmentSprite;
+                fillImg.type = Image.Type.Tiled;
+                fillImg.color = dolguRengi;
+            }
+        }
+
+        if (s.handleRect != null)
+        {
+            Image handleImg = s.handleRect.GetComponent<Image>();
+            if (handleImg != null)
+            {
+                handleImg.color = new Color(dolguRengi.r, dolguRengi.g, dolguRengi.b, 0f);
+            }
+        }
+    }
+
+    private static void CerceveKatmaniUygula(Transform parent, Sprite cerceveSprite, Color renk)
+    {
+        Transform mevcut = parent.Find("Cerceve");
+        GameObject cerceveGo;
+        if (mevcut != null)
+        {
+            cerceveGo = mevcut.gameObject;
+        }
+        else
+        {
+            cerceveGo = new GameObject("Cerceve", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            cerceveGo.transform.SetParent(parent, false);
+        }
+
+        RectTransform rt = cerceveGo.GetComponent<RectTransform>();
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        rt.localScale = Vector3.one;
+
+        Image img = cerceveGo.GetComponent<Image>();
+        if (img == null) img = cerceveGo.AddComponent<Image>();
+        img.sprite = cerceveSprite;
+        img.type = Image.Type.Sliced;
+        img.color = renk;
+        img.raycastTarget = false;
+
+        cerceveGo.transform.SetAsLastSibling();
+    }
 }

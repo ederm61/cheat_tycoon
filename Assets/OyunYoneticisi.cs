@@ -10395,6 +10395,133 @@ public partial class OyunYoneticisi : MonoBehaviour
     public void ButonDusukRisk() { RiskSecimiYap(1); }
     public void ButonYuksekRisk() { RiskSecimiYap(3); }
     public void CevapVer(int secim) { RiskSecimiYap(secim); }
+#if UNITY_EDITOR
+    [ContextMenu("Tema Test: Panel+Buton Ornegi")]
+    private void TemaTestPanelButonOrnegi()
+    {
+        if (!Application.isPlaying)
+        {
+            Debug.LogWarning("[Tema Test] Lütfen Play Mode içinde çalıştırın.");
+            return;
+        }
+
+        Transform hedefParent = null;
+        if (oyunIciGrubu != null && oyunIciGrubu.activeInHierarchy)
+            hedefParent = oyunIciGrubu.transform;
+        else if (anaMenuGrubu != null && anaMenuGrubu.activeInHierarchy)
+        {
+            Canvas c = anaMenuGrubu.GetComponentInChildren<Canvas>(false);
+            hedefParent = c != null ? c.transform : anaMenuGrubu.transform;
+        }
+        if (hedefParent == null)
+        {
+            Canvas anyC = FindFirstObjectByType<Canvas>();
+            if (anyC != null) hedefParent = anyC.transform;
+        }
+        if (hedefParent == null) return;
+
+        Transform eski = hedefParent.Find("Tema_Test_Ornek_Paneli");
+        if (eski != null) Destroy(eski.gameObject);
+
+        GameObject panel = new GameObject("Tema_Test_Ornek_Paneli", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        panel.transform.SetParent(hedefParent, false);
+        RectTransform pRt = panel.GetComponent<RectTransform>();
+        pRt.anchorMin = new Vector2(0.5f, 0.5f);
+        pRt.anchorMax = new Vector2(0.5f, 0.5f);
+        pRt.pivot = new Vector2(0.5f, 0.5f);
+        pRt.anchoredPosition = Vector2.zero;
+        pRt.sizeDelta = new Vector2(540f, 260f);
+        Tema.PanelStili2(panel, Tema.Kenarlik);
+
+        // Başlık
+        GameObject baslikGo = new GameObject("Baslik", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        baslikGo.transform.SetParent(panel.transform, false);
+        RectTransform bRt = baslikGo.GetComponent<RectTransform>();
+        bRt.anchoredPosition = new Vector2(0f, 92f);
+        bRt.sizeDelta = new Vector2(480f, 32f);
+        TextMeshProUGUI bTmp = baslikGo.GetComponent<TextMeshProUGUI>();
+        Tema.MetinStili(bTmp, true);
+        bTmp.alignment = TextAlignmentOptions.Center;
+        bTmp.fontSize = 18f;
+        bTmp.text = "TEMA 2.0 TEST // 9-SLICE + SEGMENT BAR";
+
+        // 3 Örnek Buton (Normal, Vurgu, Tehlike)
+        string[] adlar = { "NORMAL", "VURGU", "TEHLİKE" };
+        Tema.Rol[] roller = { Tema.Rol.Normal, Tema.Rol.Vurgu, Tema.Rol.Tehlike };
+        for (int i = 0; i < 3; i++)
+        {
+            GameObject btnGo = new GameObject("TestBtn_" + i, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            btnGo.transform.SetParent(panel.transform, false);
+            RectTransform rt = btnGo.GetComponent<RectTransform>();
+            rt.anchoredPosition = new Vector2(-160f + (i * 160f), 14f);
+            rt.sizeDelta = new Vector2(142f, 40f);
+
+            GameObject tGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            tGo.transform.SetParent(btnGo.transform, false);
+            RectTransform trt = tGo.GetComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one;
+            trt.offsetMin = new Vector2(8f, 4f); trt.offsetMax = new Vector2(-8f, -4f);
+            TextMeshProUGUI t = tGo.GetComponent<TextMeshProUGUI>();
+            t.alignment = TextAlignmentOptions.Center;
+            t.fontSize = 14f;
+            t.text = adlar[i];
+
+            Tema.ButonStili2(btnGo.GetComponent<Button>(), roller[i]);
+        }
+
+        // Segmentli Bar (Slider) + Yüzde Etiketi
+        GameObject barGo = new GameObject("Test_SegmentBar", typeof(RectTransform), typeof(Slider));
+        barGo.transform.SetParent(panel.transform, false);
+        RectTransform sRt = barGo.GetComponent<RectTransform>();
+        sRt.anchoredPosition = new Vector2(-40f, -66f);
+        sRt.sizeDelta = new Vector2(360f, 22f);
+
+        GameObject bgGo = new GameObject("Background", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        bgGo.transform.SetParent(barGo.transform, false);
+        RectTransform bgRt = bgGo.GetComponent<RectTransform>();
+        bgRt.anchorMin = Vector2.zero; bgRt.anchorMax = Vector2.one;
+        bgRt.offsetMin = Vector2.zero; bgRt.offsetMax = Vector2.zero;
+
+        GameObject fillArea = new GameObject("Fill Area", typeof(RectTransform));
+        fillArea.transform.SetParent(barGo.transform, false);
+        RectTransform faRt = fillArea.GetComponent<RectTransform>();
+        faRt.anchorMin = Vector2.zero; faRt.anchorMax = Vector2.one;
+        faRt.offsetMin = Vector2.zero; faRt.offsetMax = Vector2.zero;
+
+        GameObject fillGo = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        fillGo.transform.SetParent(fillArea.transform, false);
+        RectTransform fRt = fillGo.GetComponent<RectTransform>();
+        fRt.anchorMin = Vector2.zero; fRt.anchorMax = Vector2.one;
+        fRt.offsetMin = Vector2.zero; fRt.offsetMax = Vector2.zero;
+
+        Slider sl = barGo.GetComponent<Slider>();
+        sl.minValue = 0f; sl.maxValue = 100f; sl.value = 65f;
+        sl.fillRect = fRt;
+        sl.interactable = false;
+        Tema.BarStili(sl, 65f);
+
+        GameObject pctGo = new GameObject("Yuzde_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        pctGo.transform.SetParent(panel.transform, false);
+        RectTransform pctRt = pctGo.GetComponent<RectTransform>();
+        pctRt.anchoredPosition = new Vector2(190f, -66f);
+        pctRt.sizeDelta = new Vector2(80f, 24f);
+        TextMeshProUGUI pctTmp = pctGo.GetComponent<TextMeshProUGUI>();
+        Tema.MetinStili(pctTmp, true);
+        pctTmp.color = Tema.VurguAmber;
+        pctTmp.alignment = TextAlignmentOptions.Left;
+        pctTmp.fontSize = 14f;
+        pctTmp.text = "%65";
+
+        panel.transform.SetAsLastSibling();
+        StartCoroutine(TemaTestPaneliniSil(panel, 5f));
+    }
+
+    private System.Collections.IEnumerator TemaTestPaneliniSil(GameObject panel, float sure)
+    {
+        yield return new WaitForSecondsRealtime(sure);
+        if (panel != null) Destroy(panel);
+    }
+#endif
 }
 
 [System.Serializable]
