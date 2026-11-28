@@ -38,6 +38,7 @@ public partial class OyunYoneticisi
     public Button ponziKarPayiBtn;
 
     private PonziYatirimci[] ponziYatirimciHavuzu;
+    private int ponziHavuzYolu = -1;
 
     public void PonziDurumunuSifirla()
     {
@@ -58,7 +59,8 @@ public partial class OyunYoneticisi
 
     private void PonziYatirimcilariHazirla()
     {
-        if (ponziYatirimciHavuzu != null && ponziYatirimciHavuzu.Length >= 12) return;
+        if (ponziYatirimciHavuzu != null && ponziYatirimciHavuzu.Length >= 12 && ponziHavuzYolu == secilenSayginlikYolu) return;
+        ponziHavuzYolu = secilenSayginlikYolu;
 
         ponziYatirimciHavuzu = new PonziYatirimci[]
         {
@@ -90,9 +92,9 @@ public partial class OyunYoneticisi
                 asamalar = new CokAdimliAsama[] {
                     AsamaOlustur("Evlat, ben ömrümde bedava peynirin sadece fare kapanında olduğunu gördüm. Bu yapının dayanağı nedir?",
                         "Bir ayda paranızı üçe katlayan gizli bir uluslararası arbitraj havuzumuz var Albayım.",
-                        "Holdingimizin resmi çatısı altında, ölçülü oranlarla ve düzenli raporlamayla işleyen bir fon kurduk.",
+                        KurumMetni("Holdingimizin", "Kulübümüzün") + " resmi çatısı altında, ölçülü oranlarla ve düzenli raporlamayla işleyen bir fon kurduk.",
                         "Resmi prosedürle vakit kaybetmeden elden nakit toplayıp yüksek marjlı işlemler yapıyoruz.", 2, "", ""),
-                    AsamaOlustur("Holdingin adını duydum ama yine de sorayım: Uçuk kâr dağıtan yerler hep batıyor, sizin çizginiz ne?",
+                    AsamaOlustur(KurumMetni("Holdingin", "Kulübün") + " adını duydum ama yine de sorayım: Uçuk kâr dağıtan yerler hep batıyor, sizin çizginiz ne?",
                         "Sınırlı kontenjanla yüzde 150 garanti getiri veriyoruz, kaybetme ihtimali kesinlikle sıfır.",
                         "Piyasa ne verirse onu paylaşıyoruz, bazen çok büyük vurgun oluyor bazen bekliyoruz.",
                         "Abartılı vaatlerden özellikle kaçınıyoruz; piyasa üstü ama gerçekçi ve sürdürülebilir oranla ilerliyoruz.", 3, "", ""),
@@ -109,7 +111,7 @@ public partial class OyunYoneticisi
                 minVaat = 35, maxVaat = 80, maxButce = 750000f,
                 asamalar = new CokAdimliAsama[] {
                     AsamaOlustur("Fabrika işletiyorum, bana süslü reklam cümlesi kurma. Bu havuzun nakit akışı nereden dönüyor?",
-                        "Holding iştiraklerimizin ticari hacmi ve yeni ortak girişleriyle sürekli dönen bir likidite havuzumuz var.",
+                        KurumMetni("Holding iştiraklerimizin", "Kulüp sponsorluklarımızın") + " ticari hacmi ve yeni ortak girişleriyle sürekli dönen bir likidite havuzumuz var.",
                         "Ticari sır olduğu için işleyişi anlatmıyoruz İhsan Bey, sadece sermaye koyup bekliyorsunuz.",
                         "Toplanan nakdi tamamen yüksek kaldıraçlı kripto işlemlerinde değerlendirip şansımızı deniyoruz.", 1, "", ""),
                     AsamaOlustur("Nakit döngüsü mantıklı görünüyor. Peki mevcut yatırımcıların ödeme takvimi nasıl işliyor?",
@@ -129,7 +131,7 @@ public partial class OyunYoneticisi
                 minVaat = 50, maxVaat = 120, maxButce = 650000f,
                 asamalar = new CokAdimliAsama[] {
                     AsamaOlustur("Tatlım herkes bir fondan bahsediyor, seninkini sıradan banka ürünlerinden ayıran ne?",
-                        "Sadece özel davetle kabul edilen seçkin holding kulübümüz, yüksek getirili elit bir sermaye havuzu sunuyor.",
+                        "Sadece özel davetle kabul edilen seçkin " + KurumMetni("holding kulübümüz", "VIP kulüp locamız") + ", yüksek getirili elit bir sermaye havuzu sunuyor.",
                         "Herkesin küçük tutarlarla katılabildiği, tamamen halka açık standart bir tasarruf fonu kurduk.",
                         "Küçük esnaf ve memurlar için mütevazı oranlı geleneksel bir yardımlaşma sandığı işletiyoruz.", 1, "", ""),
                     AsamaOlustur("Özel davet kısmı kulağa çok hoş geldi! Peki bu kulüpte kimler var, ortam nasıl?",
@@ -150,7 +152,7 @@ public partial class OyunYoneticisi
                 asamalar = new CokAdimliAsama[] {
                     AsamaOlustur("Son zamanlarda çok fon battı, yılların emeğini emanet ederken neye güveneceğim?",
                         "Yüzde 200 kazanç için biraz cesaret gerekir Sevgi Hanım, tereddüt eden fırsat kaçırır.",
-                        "Holdingimizin şehirdeki saygın konumu, abartısız makul oranlarımız ve düzenli ödemelerimiz en büyük güvencemiz.",
+                        KurumMetni("Holdingimizin", "Kulübümüzün") + " şehirdeki saygın konumu, abartısız makul oranlarımız ve düzenli ödemelerimiz en büyük güvencemiz.",
                         "Paraları yurt dışı gizli hesaplara aktarıp vergisiz büyütüyoruz, kimse izini süremez.", 2, "", ""),
                     AsamaOlustur("Peki ileride sistemde bir tıkanma olursa yatırımcıların paniğini nasıl önlüyorsunuz?",
                         "Sistem güven endeksimizi sürekli yüksek tutuyor, kâr payı rezervlerini önceden ayırarak ilerliyoruz.",
@@ -169,7 +171,7 @@ public partial class OyunYoneticisi
                 minVaat = 40, maxVaat = 100, maxButce = 600000f,
                 asamalar = new CokAdimliAsama[] {
                     AsamaOlustur("Kardeşim galeride araba çevirmekten yoruldum, bu işte sıcak para gerçekten hızlı dönüyor mu?",
-                        "Sıcak para döngüsü çok seri Murat Bey; holding havuzumuz nakdi bekletmeden güçlü kâr üretiyor.",
+                        "Sıcak para döngüsü çok seri Murat Bey; " + KurumMetni("holding", "kulüp") + " havuzumuz nakdi bekletmeden güçlü kâr üretiyor.",
                         "Sermayemiz 10 yıllık uzun vadeli arazi projelerinde kilitli kalıyor, sıcak para akışı yok.",
                         "Kazanç olup olmayacağı ancak 2 yıl sonraki şirket bilançosu kapanınca belli olacak.", 1, "", ""),
                     AsamaOlustur("Peki sitedeki diğer galerici dostlarımı da bu havuza getirsem benim kazancım nasıl etkilenir?",
@@ -190,7 +192,7 @@ public partial class OyunYoneticisi
                 asamalar = new CokAdimliAsama[] {
                     AsamaOlustur("Yoğun ameliyat programım arasında zaman ayırdım. Bu yapıda mahremiyet ne kadar korunuyor?",
                         "Üye listelerimiz sosyal medyada reklam olarak paylaşılıyor, herkes kimin ne yatırdığını görüyor.",
-                        "Holding özel portföyümüzde tüm ortaklar gizlilik sözleşmesiyle korunur, isimler kesinlikle dışarı çıkmaz.",
+                        KurumMetni("Holding", "Kulüp") + " özel portföyümüzde tüm ortaklar gizlilik sözleşmesiyle korunur, isimler kesinlikle dışarı çıkmaz.",
                         "Her hafta basın toplantısı düzenleyip yeni katılan doktor ve iş insanlarını duyuruyoruz.", 2, "", ""),
                     AsamaOlustur("Gizlilik tamam. Peki kliniğin kazancını bağlarken getiri açısından tatmin edici olacak mı?",
                         "Banka faizinin altında kalıyor ama en azından gizli bir kulübe üye olmuş olursunuz.",
@@ -198,7 +200,7 @@ public partial class OyunYoneticisi
                         "İlk iki yıl hiç kâr beklemeden sadece sistemi desteklemek için para yatırmanız gerekiyor.", 2, "", ""),
                     AsamaOlustur("Son soru: Bu süreci bizzat takip edecek vaktim yok, yönetim tarafı nasıl işliyor?",
                         "Her gün iki saat toplantıya katılıp yeni üye bulma işini kendiniz yürütmek zorundasınız.",
-                        "Tüm operasyon ve nakit yönetimi holding ekibimizce yürütülür; siz sadece kâr payınızı alırsınız.",
+                        "Tüm operasyon ve nakit yönetimi " + KurumMetni("holding", "kulüp") + " ekibimizce yürütülür; siz sadece kâr payınızı alırsınız.",
                         "Kendi muhasebecinizle birlikte her hafta şubemize gelip evrak imzalamanız gerekiyor.", 2, "", "")
                 }
             },
@@ -210,7 +212,7 @@ public partial class OyunYoneticisi
                 asamalar = new CokAdimliAsama[] {
                     AsamaOlustur("Evladım bu para torunlarımın okul birikimi. Büyük konuşanlardan çok korkarım, neden size güveneyim?",
                         "Hemen bugün yatırırsanız üç ayda lüks villa alacak kadar paranızı katlarız teyzeciğim!",
-                        "Sizi hiç acele ettirmiyoruz Nermin Hanım; holdingimizin istikrarlı ve ölçülü birikim planıyla yanınızdayız.",
+                        "Sizi hiç acele ettirmiyoruz Nermin Hanım; " + KurumMetni("holdingimizin", "kulübümüzün") + " istikrarlı ve ölçülü birikim planıyla yanınızdayız.",
                         "Korkarak zengin olunmaz, bütün birikiminizi tek hamlede yüksek riskli havuza koymalısınız.", 2, "", ""),
                     AsamaOlustur("Çok naziksiniz. Peki bu sistemde abartılı kazançlar mı veriliyor, yoksa makul bir düzen mi var?",
                         "Tamamen gerçekçi, torunlarınızın geleceğini riske atmayan dengeli ve düzenli bir getiri sunuyoruz.",
@@ -229,12 +231,12 @@ public partial class OyunYoneticisi
                 minVaat = 35, maxVaat = 75, maxButce = 700000f,
                 asamalar = new CokAdimliAsama[] {
                     AsamaOlustur("Tır filosu yönetiyorum, küçük işlerle vaktimi harcamam. Bu havuzun ölçeği ne kadar büyük?",
-                        "Holding çatısı altında milyonluk sermaye akışıyla büyüyen, güçlü ortaklıklı kurumsal bir havuz kurduk.",
+                        KurumMetni("Holding", "Kulüp") + " çatısı altında milyonluk sermaye akışıyla büyüyen, güçlü ortaklıklı kurumsal bir havuz kurduk.",
                         "Şimdilik üç beş arkadaş arasında küçük tutarlarla deneme yaptığımız ufak bir grubuz.",
                         "Henüz sermayemiz yok, sizin yatıracağınız parayla ilk defa bir sistem kurmayı deneyeceğiz.", 1, "", ""),
                     AsamaOlustur("Güzel. Peki bana uçuk hayaller değil, ticari mantığa oturan bir kazanç modeli anlat.",
                         "Bir gecede paranızı ikiye katlıyoruz Kemal Bey, ticari mantığı boş verin siz kâra bakın.",
-                        "Sürekli genişleyen yatırımcı hacmi ve holding güvencesiyle dengeli ama güçlü bir temettü üretiyoruz.",
+                        "Sürekli genişleyen yatırımcı hacmi ve " + KurumMetni("holding", "kulüp") + " güvencesiyle dengeli ama güçlü bir temettü üretiyoruz.",
                         "Banka faizinin yarısı kadar getiri veriyoruz ama çok heyecanlı bir iş.", 2, "", ""),
                     AsamaOlustur("Sistemin devamlılığı için nakit rezervini nasıl koruyorsunuz?",
                         "Hiç rezerv tutmuyoruz, gelen parayı anında harcıyoruz ama yenisi mutlaka gelir.",
@@ -270,7 +272,7 @@ public partial class OyunYoneticisi
                 asamalar = new CokAdimliAsama[] {
                     AsamaOlustur("Ben antika işindeyim, sahteyi ilk bakışta tanırım. Bu yatırım yapısında acelecilik var mı?",
                         "Hemen 5 dakikada karar vermezseniz kapı kapanır, bu çılgın kazancı kaçırırsınız!",
-                        "Hiç acelemiz yok Selim Bey; köklü holding itibarımızla sakin, ölçülü ve güvene dayalı büyüyoruz.",
+                        "Hiç acelemiz yok Selim Bey; köklü " + KurumMetni("holding", "kulüp") + " itibarımızla sakin, ölçülü ve güvene dayalı büyüyoruz.",
                         "Bütün dükkanı satıp tek seferde yüzde 200 getiri için hemen girmeniz lazım!", 2, "", ""),
                     AsamaOlustur("Sakin tavrınız hoşuma gitti. Peki vaatleriniz ne kadar ayağı yere basan cinsten?",
                         "Göz boyayan abartılı rakamlardan uzağız; istikrarlı ve gerçekçi bir kâr paylaşımı sunuyoruz.",
@@ -285,17 +287,17 @@ public partial class OyunYoneticisi
             // 12) Otel Zinciri Sahibi Banu Hanım — Yüksek sermaye & kurumsal denge (örtük profil)
             new PonziYatirimci {
                 ad = "Otel Zinciri Sahibi Banu Hanım (49)",
-                biyografiNotu = "Ege kıyılarında 4 butik otelin sahibi. Sezon dışı dönemde elindeki yüksek nakdi değerlendirmek istiyor. Hem güçlü getiri hem de holding düzeyinde kurumsal ciddiyet arıyor.",
+                biyografiNotu = "Ege kıyılarında 4 butik otelin sahibi. Sezon dışı dönemde elindeki yüksek nakdi değerlendirmek istiyor. Hem güçlü getiri hem de " + KurumMetni("holding", "kulüp") + " düzeyinde kurumsal ciddiyet arıyor.",
                 minVaat = 40, maxVaat = 85, maxButce = 900000f,
                 asamalar = new CokAdimliAsama[] {
-                    AsamaOlustur("Sezon kapanınca elimde ciddi bir nakit kalıyor. Sizin holding havuzunuz bu ölçeği kaldırabilir mi?",
-                        "Holding yapımız tam olarak sizin gibi yüksek sermayeli yatırımcılar için tasarlandı Banu Hanım.",
+                    AsamaOlustur("Sezon kapanınca elimde ciddi bir nakit kalıyor. Sizin " + KurumMetni("holding", "kulüp") + " havuzunuz bu ölçeği kaldırabilir mi?",
+                        KurumMetni("Holding", "Kulüp") + " yapımız tam olarak sizin gibi yüksek sermayeli yatırımcılar için tasarlandı Banu Hanım.",
                         "Büyük tutarları yönetmekte biraz zorlanıyoruz, daha çok küçük birikimler topluyoruz.",
                         "Kurumsal bir yapımız yok ama güvenilir arkadaş çevremizle elden idare ediyoruz.", 1, "", ""),
                     AsamaOlustur("Güzel. Peki sezon açılmadan önce hem güçlü hem de inandırıcı bir getiri sunabilecek misiniz?",
                         "Yüzde 300 garanti kâr veriyoruz, otellerinizi bile satıp buraya koyabilirsiniz!",
                         "Banka mevduatının oldukça üzerinde, ancak kurumsal gerçekçiliği koruyan güçlü bir getiri planlıyoruz.",
-                        "Getiri oranı çok düşük ama holdingimizle fotoğraf çektirmiş olursunuz.", 2, "", ""),
+                        "Getiri oranı çok düşük ama " + KurumMetni("holdingimizle", "kulübümüzle") + " fotoğraf çektirmiş olursunuz.", 2, "", ""),
                     AsamaOlustur("Son olarak: Ödeme disiplini ve güven konusunda bana nasıl bir tablo sunuyorsunuz?",
                         "Ödemelerimiz sistem güven endeksimizin temelidir; kâr payları düzenli dağıtılarak güven korunur.",
                         "Bazen likidite sıkışınca ödemeleri birkaç ay erteleyebiliyoruz, anlayışla karşılarsınız.",
@@ -1132,7 +1134,7 @@ public partial class OyunYoneticisi
     {
         OyunBittiEkraniGoster(
             "PONZİ SİSTEMİ ÇÖKTÜ!",
-            "Sistemdeki yatırımcıların güveni %0'a düştü!\nHerkes aynı anda parasını çekmek istedi, büyük panik başladı ve emniyet güçleri holdingine baskın düzenledi.\n\nOyun Bitti!"
+            "Sistemdeki yatırımcıların güveni %0'a düştü!\nHerkes aynı anda parasını çekmek istedi, büyük panik başladı ve emniyet güçleri " + KurumMetni("holdingine", "kulübüne") + " baskın düzenledi.\n\nOyun Bitti!"
         );
     }
 

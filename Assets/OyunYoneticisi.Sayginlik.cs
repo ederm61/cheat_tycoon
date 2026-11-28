@@ -76,6 +76,17 @@ public partial class OyunYoneticisi
         return "Yok";
     }
 
+    public bool FutbolKulubuYolundaMi()
+    {
+        return secilenSayginlikYolu == 2;
+    }
+
+    // Holding yolunda metinler birebir aynı kalır; Futbol Kulübü yolunda Türkçe ek uyumlu karşılık döner.
+    public string KurumMetni(string holdingMetin, string kulupMetin)
+    {
+        return FutbolKulubuYolundaMi() ? kulupMetin : holdingMetin;
+    }
+
     public string SayginlikHudMetni()
     {
         float riskDususu = sayginlik * 0.25f;

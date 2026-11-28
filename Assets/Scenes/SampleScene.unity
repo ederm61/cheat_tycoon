@@ -6498,7 +6498,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>\u26A0\uFE0F \u015EEHR\u0130N E\u015EK\u0130YASI: VURDURAN TEZCAN \u26A0\uFE0F</b>"
+  m_text: "<b>(!) \u015EEHR\u0130N E\u015EK\u0130YASI: VURDURAN TEZCAN (!)</b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -10618,7 +10618,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b><color=#FFD700>\u2605 L\xDCKS MARKET \u2605</color></b>"
+  m_text: "<b><color=#FFD700>* L\xDCKS MARKET *</color></b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -11896,7 +11896,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>\u2605 KIZ ARKADA\u015E PANEL\u0130: DEFNE KARAHAN \u2605</b>"
+  m_text: "<b>* KIZ ARKADA\u015E PANEL\u0130: DEFNE KARAHAN *</b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -22023,7 +22023,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>\u21C4 Hedef De\u011Fi\u015Ftir</b>"
+  m_text: "<b><-> Hedef De\u011Fi\u015Ftir</b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -24532,7 +24532,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#00FF88>[\u2713 TAMAMLANDI] 1. Fon \xDCyelik ve Hesap Aktivasyonu
+  m_text: "<color=#00FF88>[+ TAMAMLANDI] 1. Fon \xDCyelik ve Hesap Aktivasyonu
     (300.000 TL)</color>\r\n<color=#00FF88>[\u2713 TAMAMLANDI] 2. \u0130htiya\xE7
     Sahipleri \u0130lk Yard\u0131m Dilimi (350.000 TL)</color>\r\n<color=#00FF88>[\u2713
     TAMAMLANDI] 3. VIP Futbolcu Havuzu Kat\u0131l\u0131m Pay\u0131 (400.000 TL)</color>\r\n<color=#00FF88>[\u2713
@@ -28870,7 +28870,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>\u2605 B\u0130R KADINLA TANI\u015ETIN VE A\u015EIK OLDUN! \u2605</b>"
+  m_text: "<b>* B\u0130R KADINLA TANI\u015ETIN VE A\u015EIK OLDUN! *</b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -33965,7 +33965,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>[ADIM 1/3 TAMAMLANDI \u2713] Yurt D\u0131\u015F\u0131 Korumal\u0131
+  m_text: "<b>[ADIM 1/3 TAMAMLANDI +] Yurt D\u0131\u015F\u0131 Korumal\u0131
     Bahis Sunucusu Al\u0131nd\u0131</b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -34717,7 +34717,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>[ADIM 2/3 TAMAMLANDI \u2713] Bahis Altyap\u0131 ve Yaz\u0131l\u0131m
+  m_text: "<b>[ADIM 2/3 TAMAMLANDI +] Bahis Altyap\u0131 ve Yaz\u0131l\u0131m
     Ekipmanlar\u0131 Al\u0131nd\u0131</b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -36491,7 +36491,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b><color=#00FFFF>1. Plastik Cerrah K\xFCr\u015Fat Bey (37) [\u2605 Hat
+  m_text: "<b><color=#00FFFF>1. Plastik Cerrah K\xFCr\u015Fat Bey (37) [* Hat
     1 - Ad\u0131m 1/5]</color></b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

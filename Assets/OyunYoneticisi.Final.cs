@@ -28,6 +28,7 @@ public partial class OyunYoneticisi
     public Button finalDefneDevamBtn;
 
     private CokAdimliAsama[] tvProgramSorulari;
+    private int tvSoruYolu = -1;
 
     public void FinalDurumunuSifirla()
     {
@@ -87,7 +88,8 @@ public partial class OyunYoneticisi
 
     private void TvProgramSorulariniHazirla()
     {
-        if (tvProgramSorulari != null && tvProgramSorulari.Length == 10) return;
+        if (tvProgramSorulari != null && tvProgramSorulari.Length == 10 && tvSoruYolu == secilenSayginlikYolu) return;
+        tvSoruYolu = secilenSayginlikYolu;
 
         tvProgramSorulari = new CokAdimliAsama[]
         {
@@ -113,7 +115,7 @@ public partial class OyunYoneticisi
                 "Sunucu: \"Hayırseverliğinizin suistimal edilmesi halkta sempati uyandırdı.\"",
                 "Sunucu kaşlarını çattı: \"Bu sözler canlı yayında büyük tartışma yaratacak!\""),
             AsamaOlustur(
-                "Sunucu: \"Holdinginizin arkasında yüksek kâr vaat eden bir Ponzi ağı kurduğunuz yönünde ihbarlar var!\"",
+                "Sunucu: \"" + KurumMetni("Holdinginizin", "Kulübünüzün") + " arkasında yüksek kâr vaat eden bir Ponzi ağı kurduğunuz yönünde ihbarlar var!\"",
                 "Yatırımcılarımız düzenli kâr payı alan kurumsal ortaklarımızdır; şeffaf bilançomuz denetime açıktır.",
                 "Sisteme yeni adam girdikçe eskilere para ödüyoruz, piyasadaki herkes böyle yapıyor.",
                 "İhbar edenler kıskanç rakipler, zaten yakında bütün parayı toplayıp kapatacağım.", 1,
@@ -616,7 +618,7 @@ public partial class OyunYoneticisi
             finalDefneKonusmaText.text =
                 "<b><color=#FF88CC>[2/3] DOSYA MASADA</color></b>\n\n" +
                 "Defne çantasından kalın bir klasör çıkarıp masaya koydu:\n\n" +
-                "<i>\"Bir süredir tüm hareketlerinden, kurduğun paravan ağlardan ve holdinginin arkasındaki gizli para trafiğinden şüpheleniyorlardı. Yanında kalarak her şeyi adım adım belgeledim.\"</i>";
+                "<i>\"Bir süredir tüm hareketlerinden, kurduğun paravan ağlardan ve " + KurumMetni("holdinginin", "kulübünün") + " arkasındaki gizli para trafiğinden şüpheleniyorlardı. Yanında kalarak her şeyi adım adım belgeledim.\"</i>";
             if (btnTxt != null) btnTxt.text = "<b>DEVAM ET</b>";
         }
         else
@@ -646,7 +648,7 @@ public partial class OyunYoneticisi
         {
             OyunBittiEkraniGoster(
                 "TEBRİKLER! FİNAL — YURT DIŞINA KAÇTIN!",
-                "Teslim oldun ancak %" + (int)sayginlik + " seviyesindeki yüksek Saygınlığın ve kurumsal itibarın sayesinde mahkeme tutuksuz yargılanmana karar verdi!\n" +
+                "Teslim oldun ancak %" + (int)sayginlik + " seviyesindeki yüksek Saygınlığın ve " + KurumMetni("kurumsal itibarın", "kulüp itibarın") + " sayesinde mahkeme tutuksuz yargılanmana karar verdi!\n" +
                 "İlk fırsatta tüm servetinle yurt dışına kaçtın ve yakalanmadan yeni bir hayata başladın.\n\nOyun Bitti — Özgürsün!",
                 true
             );
@@ -656,7 +658,7 @@ public partial class OyunYoneticisi
             OyunBittiEkraniGoster(
                 "FİNAL — MÜEBBET HAPİS!",
                 "Defne'nin emniyete sunduğu eksiksiz belgelerle hakim karşısına çıktın.\n" +
-                "Saygınlığın %" + (int)sayginlik + " seviyesinde kaldığı (%80'in altında) için hiçbir kamuoyu veya kurumsal koruma sağlayamadın ve doğrudan MÜEBBET HAPİS cezasına çarptırıldın!\n\nOyun Bitti!",
+                "Saygınlığın %" + (int)sayginlik + " seviyesinde kaldığı (%80'in altında) için hiçbir kamuoyu veya " + KurumMetni("kurumsal koruma", "camia koruması") + " sağlayamadın ve doğrudan MÜEBBET HAPİS cezasına çarptırıldın!\n\nOyun Bitti!",
                 true
             );
         }
