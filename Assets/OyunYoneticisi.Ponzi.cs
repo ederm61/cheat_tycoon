@@ -401,7 +401,7 @@ public partial class OyunYoneticisi
                 bgRt.pivot = new Vector2(0.5f, 0.5f);
                 bgRt.anchoredPosition = new Vector2(280f, 146f);
                 bgRt.sizeDelta = new Vector2(185f, 16f);
-                sistemGuvenBarBg.GetComponent<Image>().color = new Color(0.14f, 0.14f, 0.20f, 0.95f);
+                Tema.PanelStili(sistemGuvenBarBg);
 
                 GameObject fillGo = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 fillGo.transform.SetParent(sistemGuvenBarBg.transform, false);
@@ -425,7 +425,7 @@ public partial class OyunYoneticisi
                 sistemGuvenBarText.fontSizeMin = 8f;
                 sistemGuvenBarText.fontSizeMax = 11f;
                 sistemGuvenBarText.alignment = TextAlignmentOptions.Center;
-                sistemGuvenBarText.color = Color.white;
+                sistemGuvenBarText.color = Tema.AnaYazi;
             }
         }
         if (sistemGuvenBarBg != null)
@@ -475,7 +475,7 @@ public partial class OyunYoneticisi
                 tmp.fontSizeMin = 8.5f;
                 tmp.fontSizeMax = 12f;
                 tmp.alignment = TextAlignmentOptions.Center;
-                tmp.color = Color.white;
+                tmp.color = Tema.AnaYazi;
                 tmp.text = "<b>Ponzi Sistemi (8. Sv)</b>";
             }
         }
@@ -508,7 +508,7 @@ public partial class OyunYoneticisi
                 rt.pivot = new Vector2(0.5f, 0.5f);
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(790f, 415f);
-                ponziPaneli.GetComponent<Image>().color = new Color(0.07f, 0.06f, 0.13f, 0.99f);
+                Tema.PanelStili(ponziPaneli);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(ponziPaneli.transform, false);
@@ -532,7 +532,7 @@ public partial class OyunYoneticisi
                 ponziDurumText.fontSizeMin = 9.5f;
                 ponziDurumText.fontSizeMax = 13f;
                 ponziDurumText.alignment = TextAlignmentOptions.Center;
-                ponziDurumText.color = Color.white;
+                ponziDurumText.color = Tema.AnaYazi;
 
                 GameObject soruGo = new GameObject("Profil_Soru_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 soruGo.transform.SetParent(ponziPaneli.transform, false);
@@ -544,7 +544,7 @@ public partial class OyunYoneticisi
                 ponziProfilVeSoruText.fontSizeMin = 9.5f;
                 ponziProfilVeSoruText.fontSizeMax = 13.5f;
                 ponziProfilVeSoruText.alignment = TextAlignmentOptions.Center;
-                ponziProfilVeSoruText.color = Color.white;
+                ponziProfilVeSoruText.color = Tema.AnaYazi;
 
                 ponziDiyalogButonlari = new Button[3];
                 float[] yPos = { -16f, -66f, -116f };
@@ -569,7 +569,7 @@ public partial class OyunYoneticisi
                     tmp.fontSizeMin = 9f;
                     tmp.fontSizeMax = 13f;
                     tmp.alignment = TextAlignmentOptions.Center;
-                    tmp.color = Color.white;
+                    tmp.color = Tema.AnaYazi;
                 }
 
                 ponziTeklifGrubu = new GameObject("Ponzi_Teklif_Grubu", typeof(RectTransform));
@@ -628,7 +628,7 @@ public partial class OyunYoneticisi
                     tmp.fontSizeMin = 9.5f;
                     tmp.fontSizeMax = 13.5f;
                     tmp.alignment = TextAlignmentOptions.Center;
-                    tmp.color = Color.white;
+                    tmp.color = Tema.AnaYazi;
                     tmp.text = tBtnYazi[i];
                 }
 
@@ -648,7 +648,7 @@ public partial class OyunYoneticisi
                 ktTmp.fontSizeMin = 9f;
                 ktTmp.fontSizeMax = 13f;
                 ktTmp.alignment = TextAlignmentOptions.Center;
-                ktTmp.color = Color.white;
+                ktTmp.color = Tema.AnaYazi;
 
                 GameObject kpGo = new GameObject("Btn_PonziKapat", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 kpGo.transform.SetParent(ponziPaneli.transform, false);
@@ -666,7 +666,7 @@ public partial class OyunYoneticisi
                 kptTmp.fontSizeMin = 9.5f;
                 kptTmp.fontSizeMax = 13.5f;
                 kptTmp.alignment = TextAlignmentOptions.Center;
-                kptTmp.color = Color.white;
+                kptTmp.color = Tema.AnaYazi;
                 kptTmp.text = "<b>GERİ DÖN (Defne / Market / Ana Ekran)</b>";
             }
         }

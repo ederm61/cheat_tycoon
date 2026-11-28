@@ -749,6 +749,7 @@ public partial class OyunYoneticisi
             Button devBtn = devamEtMenuButonuObjesi.GetComponent<Button>();
             if (devBtn != null)
             {
+                Tema.ButonStili(devBtn, Tema.Rol.Vurgu);
                 devBtn.onClick = new Button.ButtonClickedEvent();
                 devBtn.onClick.AddListener(AnaMenuDevamEtButonunaBasildi);
             }
@@ -760,8 +761,10 @@ public partial class OyunYoneticisi
                 if (devTmp != null)
                 {
                     devTmp.enableAutoSizing = true;
-                    devTmp.fontSizeMin = 10f;
-                    devTmp.fontSizeMax = 18f;
+                    devTmp.fontSizeMin = 8f;
+                    devTmp.fontSizeMax = 15f;
+                    devTmp.textWrappingMode = TextWrappingModes.NoWrap;
+                    devTmp.overflowMode = TextOverflowModes.Truncate;
                     devTmp.raycastTarget = false;
                 }
                 Text devLeg = devamEtMenuButonuObjesi.GetComponentInChildren<Text>(true);
@@ -882,7 +885,7 @@ public partial class OyunYoneticisi
                 kRt.pivot = new Vector2(0.5f, 0.5f);
                 kRt.anchoredPosition = Vector2.zero;
                 kRt.sizeDelta = new Vector2(440f, 185f);
-                kutuGo.GetComponent<Image>().color = new Color(0.10f, 0.12f, 0.18f, 0.99f);
+                Tema.PanelStili(kutuGo);
 
                 // Metin
                 GameObject txtGo = new GameObject("Soru_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -899,7 +902,7 @@ public partial class OyunYoneticisi
                 tmp.fontSizeMin = 13f;
                 tmp.fontSizeMax = 20f;
                 tmp.alignment = TextAlignmentOptions.Center;
-                tmp.color = Color.white;
+                tmp.color = Tema.AnaYazi;
                 tmp.text = "<b>Mevcut kayıt silinecek, emin misin?</b>";
 
                 // Evet Butonu
@@ -923,10 +926,12 @@ public partial class OyunYoneticisi
                 var etTmp = etGo.GetComponent<TextMeshProUGUI>();
                 etTmp.alignment = TextAlignmentOptions.Center;
                 etTmp.fontSize = 16f;
-                etTmp.color = Color.white;
+                etTmp.color = Tema.AnaYazi;
                 etTmp.text = "<b>Evet</b>";
 
-                evetGo.GetComponent<Button>().onClick.AddListener(YeniOyunOnayla);
+                var evetBtn = evetGo.GetComponent<Button>();
+                Tema.ButonStili(evetBtn, Tema.Rol.Tehlike);
+                evetBtn.onClick.AddListener(YeniOyunOnayla);
 
                 // Hayır Butonu
                 GameObject hayirGo = new GameObject("Btn_OnayHayir", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -949,10 +954,12 @@ public partial class OyunYoneticisi
                 var htTmp = htGo.GetComponent<TextMeshProUGUI>();
                 htTmp.alignment = TextAlignmentOptions.Center;
                 htTmp.fontSize = 16f;
-                htTmp.color = Color.white;
+                htTmp.color = Tema.AnaYazi;
                 htTmp.text = "<b>Hayır</b>";
 
-                hayirGo.GetComponent<Button>().onClick.AddListener(YeniOyunIptal);
+                var hayirBtn = hayirGo.GetComponent<Button>();
+                Tema.ButonStili(hayirBtn, Tema.Rol.Normal);
+                hayirBtn.onClick.AddListener(YeniOyunIptal);
             }
         }
 

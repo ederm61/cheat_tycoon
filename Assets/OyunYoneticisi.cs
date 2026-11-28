@@ -318,7 +318,11 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         // Oyun başlar başlamaz ana menüyü aç
         if (anaMenuGrubu != null) anaMenuGrubu.SetActive(true);
+        if (paraText != null && paraText.font != null) Tema.FontAta(paraText.font, null);
         AnaMenuKayitArayuzunuGuncelle();
+        Tema.SahneyeKenarlikEkle(anaMenuGrubu, oyunIciGrubu, rehberGrubu);
+        Tema.SahneyeButonStiliUygula(anaMenuGrubu, oyunIciGrubu, rehberGrubu);
+        Tema.SliderStili(riskSlideri, riskSeviyesi);
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (rehberGrubu != null) rehberGrubu.SetActive(false);
         if (yakalandinPaneli != null) yakalandinPaneli.SetActive(false);
@@ -559,7 +563,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     anaMenuCikisButonuObjesi = new GameObject("Button_AnaMenuCikis", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                     anaMenuCikisButonuObjesi.transform.SetParent(kurbanPaneli.transform, false);
 
-                    anaMenuCikisButonuObjesi.GetComponent<Image>().color = new Color(0.58f, 0.14f, 0.16f, 1f);
+                    Tema.ButonStili(anaMenuCikisButonuObjesi.GetComponent<Button>(), Tema.Rol.Tehlike);
 
                     GameObject cTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                     cTxtGo.transform.SetParent(anaMenuCikisButonuObjesi.transform, false);
@@ -574,7 +578,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     ctTmp.fontSizeMin = 9f;
                     ctTmp.fontSizeMax = 12.5f;
                     ctTmp.alignment = TextAlignmentOptions.Center;
-                    ctTmp.color = Color.white;
+                    ctTmp.color = Tema.AnaYazi;
                     ctTmp.text = "<b>Ana Menüye Çık</b>";
                 }
             }
@@ -627,7 +631,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             // Koyu opak arka plan kartı ekle ki hiçbir arka metinle karışmasın
             Image mgImg = miktarGirisPaneli.GetComponent<Image>();
             if (mgImg == null) mgImg = miktarGirisPaneli.AddComponent<Image>();
-            mgImg.color = new Color(0.08f, 0.11f, 0.16f, 0.97f);
+            Tema.PanelStili(mgImg.gameObject);
 
             Transform bilgiT = miktarGirisPaneli.transform.Find("Bilgi-Text");
             if (bilgiT != null)
@@ -1276,6 +1280,8 @@ public partial class OyunYoneticisi : MonoBehaviour
             oyunIciGrubu.SetActive(true);
             Transform opMerkezi = oyunIciGrubu.transform.Find("Operasyon_Merkezi");
             if (opMerkezi != null) opMerkezi.gameObject.SetActive(true);
+            Tema.SahneyeKenarlikEkle(anaMenuGrubu, oyunIciGrubu, rehberGrubu);
+        Tema.SahneyeButonStiliUygula(anaMenuGrubu, oyunIciGrubu, rehberGrubu);
         }
         if (kurbanPaneli != null) kurbanPaneli.SetActive(true);
         if (anaMenuCikisButonuObjesi != null) anaMenuCikisButonuObjesi.SetActive(true);
@@ -1380,7 +1386,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         riskEtiketText.fontSizeMin = 9f;
         riskEtiketText.fontSizeMax = 13f;
         riskEtiketText.alignment = TextAlignmentOptions.Left;
-        riskEtiketText.color = Color.white;
+        riskEtiketText.color = Tema.AnaYazi;
         riskEtiketText.raycastTarget = false;
         riskEtiketText.textWrappingMode = TextWrappingModes.NoWrap;
         riskEtiketText.overflowMode = TextOverflowModes.Truncate;
@@ -1402,7 +1408,11 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         if (zorla || Mathf.Abs(riskSeviyesi - sonRisk) > 0.01f)
         {
-            if (riskSlideri != null) riskSlideri.value = riskSeviyesi;
+            if (riskSlideri != null)
+            {
+                riskSlideri.value = riskSeviyesi;
+                Tema.SliderStili(riskSlideri, riskSeviyesi);
+            }
             if (riskEtiketText == null) RiskEtiketiniHazirla();
             if (riskEtiketText != null) riskEtiketText.text = "Risk: %" + Mathf.RoundToInt(riskSeviyesi);
             sonRisk = riskSeviyesi;
@@ -3287,7 +3297,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 pRt.sizeDelta = new Vector2(760f, 360f);
 
                 var pImg = vurduranTezcanPaneli.GetComponent<Image>();
-                pImg.color = new Color(0.12f, 0.08f, 0.10f, 0.98f);
+                Tema.PanelStili(pImg.gameObject);
 
                 // Başlık
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -3322,7 +3332,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 vurduranTezcanAciklamaText.fontSizeMin = 11f;
                 vurduranTezcanAciklamaText.fontSizeMax = 16f;
                 vurduranTezcanAciklamaText.alignment = TextAlignmentOptions.Center;
-                vurduranTezcanAciklamaText.color = Color.white;
+                vurduranTezcanAciklamaText.color = Tema.AnaYazi;
 
                 // Kabul Et Butonu
                 GameObject kabulGo = new GameObject("Button_TezcanKabul", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -3353,7 +3363,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 ktTmp.fontSizeMin = 10f;
                 ktTmp.fontSizeMax = 15f;
                 ktTmp.alignment = TextAlignmentOptions.Center;
-                ktTmp.color = Color.white;
+                ktTmp.color = Tema.AnaYazi;
                 ktTmp.text = "<b>KABUL ET (Paranın Yarısını Ver)\n<size=12>Seni rahat bırakır, kaldığın yerden devam et</size></b>";
 
                 // Reddet Butonu
@@ -3385,7 +3395,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rtTmp.fontSizeMin = 10f;
                 rtTmp.fontSizeMax = 15f;
                 rtTmp.alignment = TextAlignmentOptions.Center;
-                rtTmp.color = Color.white;
+                rtTmp.color = Tema.AnaYazi;
                 rtTmp.text = "<b>KABUL ETME (Haraç Verme!)\n<size=12>Karşı çık ve sonuçlarına katlan</size></b>";
             }
         }
@@ -3545,7 +3555,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bRt.sizeDelta = new Vector2(190f, 28f);
 
                 var bImg = kacakBahisButonuObjesi.GetComponent<Image>();
-                bImg.color = new Color(0.45f, 0.16f, 0.58f, 1f);
+                Tema.ButonStili(kacakBahisButonuObjesi.GetComponent<Button>(), Tema.Rol.Normal);
 
                 GameObject bTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bTxtGo.transform.SetParent(kacakBahisButonuObjesi.transform, false);
@@ -3560,7 +3570,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 btTmp.fontSizeMin = 8.5f;
                 btTmp.fontSizeMax = 12f;
                 btTmp.alignment = TextAlignmentOptions.Center;
-                btTmp.color = Color.white;
+                btTmp.color = Tema.AnaYazi;
                 btTmp.text = "<b>Kaçak Bahis Sitesi</b>";
             }
         }
@@ -3597,7 +3607,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 pRt.sizeDelta = new Vector2(760f, 380f);
 
                 var pImg = kacakBahisPaneli.GetComponent<Image>();
-                pImg.color = new Color(0.09f, 0.08f, 0.16f, 0.98f);
+                Tema.PanelStili(pImg.gameObject);
 
                 // Başlık
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -3632,7 +3642,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 kacakBahisDurumText.fontSizeMin = 10f;
                 kacakBahisDurumText.fontSizeMax = 14f;
                 kacakBahisDurumText.alignment = TextAlignmentOptions.Center;
-                kacakBahisDurumText.color = Color.white;
+                kacakBahisDurumText.color = Tema.AnaYazi;
 
                 // 3 Adımlı Görev Butonları
                 string[] btnAdlari = { "Btn_Adim1_Sunucu", "Btn_Adim2_Ekipman", "Btn_Adim3_Reklam" };
@@ -3665,7 +3675,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     atTmp.fontSizeMin = 10f;
                     atTmp.fontSizeMax = 14.5f;
                     atTmp.alignment = TextAlignmentOptions.Center;
-                    atTmp.color = Color.white;
+                    atTmp.color = Tema.AnaYazi;
                 }
 
                 // Çıkış Butonu
@@ -3694,7 +3704,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 kptTmp.fontSizeMin = 10f;
                 kptTmp.fontSizeMax = 14f;
                 kptTmp.alignment = TextAlignmentOptions.Center;
-                kptTmp.color = Color.white;
+                kptTmp.color = Tema.AnaYazi;
                 kptTmp.text = "<b>GERİ DÖN (Dolandırıcılığa Devam Et)</b>";
             }
         }
@@ -4357,7 +4367,9 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.sizeDelta = new Vector2(560f, 38f);
 
                 var bg = yetersizBakiyeUyariObjesi.GetComponent<Image>();
-                bg.color = new Color(0.55f, 0.08f, 0.10f, 0.96f);
+                Tema.PanelStili(yetersizBakiyeUyariObjesi);
+                var uyariOl = yetersizBakiyeUyariObjesi.GetComponent<Outline>();
+                if (uyariOl != null) uyariOl.effectColor = Tema.Tehlike;
                 bg.raycastTarget = false;
 
                 GameObject txtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -4374,7 +4386,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 tmp.fontSizeMin = 10f;
                 tmp.fontSizeMax = 15f;
                 tmp.alignment = TextAlignmentOptions.Center;
-                tmp.color = new Color(1f, 0.90f, 0.90f, 1f);
+                tmp.color = Tema.Tehlike;
                 tmp.raycastTarget = false;
                 yetersizBakiyeUyariText = tmp;
             }
@@ -4436,7 +4448,11 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             TMP_Text t1 = esya1.GetComponentInChildren<TMP_Text>();
             Button b1 = esya1.GetComponent<Button>();
-            if (b1 != null) b1.interactable = !sesDegistiriciAlindi;
+            if (b1 != null)
+            {
+                Tema.ButonStili(b1, Tema.Rol.Normal);
+                b1.interactable = !sesDegistiriciAlindi;
+            }
 
             if (t1 != null)
             {
@@ -4451,6 +4467,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             TMP_Text t2 = esya2.GetComponentInChildren<TMP_Text>();
             Button b2 = esya2.GetComponent<Button>();
+            if (b2 != null) Tema.ButonStili(b2, Tema.Rol.Normal);
 
             if (!vpnKilidiAcildi)
             {
@@ -4467,6 +4484,13 @@ public partial class OyunYoneticisi : MonoBehaviour
                         : "VPN (" + ((int)VpnFiyati()).ToString("N0") + " TL)";
                 }
             }
+        }
+
+        Transform marketCikis = marketPaneli.transform.Find("Çıkış_Butonu");
+        if (marketCikis != null)
+        {
+            Button bCikis = marketCikis.GetComponent<Button>();
+            if (bCikis != null) Tema.ButonStili(bCikis, Tema.Rol.Tehlike);
         }
 
         // Lüks Market Başlığı ve Butonları
@@ -4487,6 +4511,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             TMP_Text tEv = esyaEv.GetComponentInChildren<TMP_Text>();
             Button bEv = esyaEv.GetComponent<Button>();
+            if (bEv != null) Tema.ButonStili(bEv, Tema.Rol.Vurgu);
 
             if (!luksMarketAcildi)
             {
@@ -4510,6 +4535,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             TMP_Text tAraba = esyaAraba.GetComponentInChildren<TMP_Text>();
             Button bAraba = esyaAraba.GetComponent<Button>();
+            if (bAraba != null) Tema.ButonStili(bAraba, Tema.Rol.Vurgu);
 
             if (!luksMarketAcildi)
             {
@@ -4593,7 +4619,6 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 sporButonuObjesi = new GameObject("Esya_Spor", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 sporButonuObjesi.transform.SetParent(marketPaneli.transform, false);
-                sporButonuObjesi.GetComponent<Image>().color = new Color(0.16f, 0.44f, 0.28f, 1f);
 
                 GameObject txtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 txtGo.transform.SetParent(sporButonuObjesi.transform, false);
@@ -4608,7 +4633,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 tmp.fontSizeMin = 8f;
                 tmp.fontSizeMax = 11.5f;
                 tmp.alignment = TextAlignmentOptions.Center;
-                tmp.color = Color.white;
+                tmp.color = Tema.AnaYazi;
             }
         }
         if (sporButonuObjesi != null)
@@ -4625,6 +4650,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             Button b = sporButonuObjesi.GetComponent<Button>();
             if (b != null)
             {
+                Tema.ButonStili(b, Tema.Rol.Normal);
                 b.onClick = new Button.ButtonClickedEvent();
                 b.onClick.AddListener(SporaGit);
             }
@@ -4641,7 +4667,6 @@ public partial class OyunYoneticisi : MonoBehaviour
             {
                 enerjiIcecegiButonuObjesi = new GameObject("Esya_EnerjiIcecegi", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 enerjiIcecegiButonuObjesi.transform.SetParent(marketPaneli.transform, false);
-                enerjiIcecegiButonuObjesi.GetComponent<Image>().color = new Color(0.54f, 0.30f, 0.12f, 1f);
 
                 GameObject txtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 txtGo.transform.SetParent(enerjiIcecegiButonuObjesi.transform, false);
@@ -4656,7 +4681,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 tmp.fontSizeMin = 8f;
                 tmp.fontSizeMax = 11.5f;
                 tmp.alignment = TextAlignmentOptions.Center;
-                tmp.color = Color.white;
+                tmp.color = Tema.AnaYazi;
             }
         }
         if (enerjiIcecegiButonuObjesi != null)
@@ -4673,6 +4698,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             Button b = enerjiIcecegiButonuObjesi.GetComponent<Button>();
             if (b != null)
             {
+                Tema.ButonStili(b, Tema.Rol.Normal);
                 b.onClick = new Button.ButtonClickedEvent();
                 b.onClick.AddListener(EnerjiIcecegiAl);
             }
@@ -6517,7 +6543,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     stTmp.fontSizeMin = 7.5f;
                     stTmp.fontSizeMax = 11.5f;
                     stTmp.alignment = TextAlignmentOptions.Center;
-                    stTmp.color = Color.white;
+                    stTmp.color = Tema.AnaYazi;
                     stTmp.text = "<b>Hat " + (i + 1) + ": [+ Ekle]</b>";
                 }
 
@@ -6532,7 +6558,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 dRt.sizeDelta = new Vector2(112f, 28f);
 
                 var dImg = degistirBtnGo.GetComponent<Image>();
-                dImg.color = new Color(0.55f, 0.35f, 0.12f, 1f);
+                Tema.ButonStili(degistirBtnGo.GetComponent<Button>(), Tema.Rol.Vurgu);
 
                 var dBtn = degistirBtnGo.GetComponent<Button>();
                 dBtn.onClick.AddListener(HedefDegistirListesiniAc);
@@ -6550,7 +6576,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 dtTmp.fontSizeMin = 7.5f;
                 dtTmp.fontSizeMax = 11f;
                 dtTmp.alignment = TextAlignmentOptions.Center;
-                dtTmp.color = Color.white;
+                dtTmp.color = Tema.AnaYazi;
                 dtTmp.text = "<b><-> Hedef Değiştir</b>";
             }
         }
@@ -6599,7 +6625,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 dRt.sizeDelta = new Vector2(112f, 28f);
 
                 var dImg = degistirBtnGo.GetComponent<Image>();
-                dImg.color = new Color(0.55f, 0.35f, 0.12f, 1f);
+                Tema.ButonStili(degistirBtnGo.GetComponent<Button>(), Tema.Rol.Vurgu);
 
                 GameObject dTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 dTxtGo.transform.SetParent(degistirBtnGo.transform, false);
@@ -6614,7 +6640,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 dtTmp.fontSizeMin = 7.5f;
                 dtTmp.fontSizeMax = 11f;
                 dtTmp.alignment = TextAlignmentOptions.Center;
-                dtTmp.color = Color.white;
+                dtTmp.color = Tema.AnaYazi;
                 dtTmp.text = "<b><-> Hedef Değiştir</b>";
                 degT = degistirBtnGo.transform;
             }
@@ -6660,12 +6686,8 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (slot != null && slot.doluMu && slot.kurban != null)
             {
                 bool secili = (suankiSeciliSlot == i);
-                if (img != null)
-                {
-                    img.color = secili
-                        ? new Color(0.15f, 0.55f, 0.30f, 1f)
-                        : new Color(0.22f, 0.32f, 0.48f, 1f);
-                }
+                Button sBtn = bT.GetComponent<Button>();
+                if (sBtn != null) Tema.ButonStili(sBtn, secili ? Tema.Rol.Vurgu : Tema.Rol.Normal);
 
                 string durumEk = slot.asama == 1
                     ? " [Miktar]"
@@ -6678,7 +6700,8 @@ public partial class OyunYoneticisi : MonoBehaviour
             }
             else
             {
-                if (img != null) img.color = new Color(0.18f, 0.20f, 0.26f, 0.9f);
+                Button sBtnEmpty = bT.GetComponent<Button>();
+                if (sBtnEmpty != null) Tema.ButonStili(sBtnEmpty, Tema.Rol.Normal);
                 if (tmp != null) tmp.text = "<color=#33E0E0><b>+ Hat " + (i + 1) + " (Hedef Seç)</b></color>";
             }
         }
@@ -6774,7 +6797,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.sizeDelta = new Vector2(760f, 380f);
 
                 var img = ikiliSecimPaneli.GetComponent<Image>();
-                img.color = new Color(0.08f, 0.11f, 0.17f, 0.98f);
+                Tema.PanelStili(img.gameObject);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(ikiliSecimPaneli.transform, false);
@@ -6790,7 +6813,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bTmp.fontSizeMin = 12f;
                 bTmp.fontSizeMax = 19f;
                 bTmp.alignment = TextAlignmentOptions.Center;
-                bTmp.color = Color.white;
+                bTmp.color = Tema.AnaYazi;
 
                 for (int i = 0; i < 2; i++)
                 {
@@ -6823,7 +6846,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     ktTmp.fontSizeMin = 10f;
                     ktTmp.fontSizeMax = 14.5f;
                     ktTmp.alignment = TextAlignmentOptions.Center;
-                    ktTmp.color = Color.white;
+                    ktTmp.color = Tema.AnaYazi;
                 }
             }
         }
@@ -6866,7 +6889,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.sizeDelta = new Vector2(760f, 360f);
 
                 var img = bahaddinTelefonPaneli.GetComponent<Image>();
-                img.color = new Color(0.11f, 0.06f, 0.08f, 0.98f);
+                Tema.PanelStili(img.gameObject);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(bahaddinTelefonPaneli.transform, false);
@@ -6899,7 +6922,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 aTmp.fontSizeMin = 11f;
                 aTmp.fontSizeMax = 15.5f;
                 aTmp.alignment = TextAlignmentOptions.Center;
-                aTmp.color = Color.white;
+                aTmp.color = Tema.AnaYazi;
                 aTmp.text =
                     "Büyük servetin yeraltı dünyasının kulağına gitti! Gizli numaradan telefonun çalıyor...\n" +
                     "Arayan şehrin en büyük mafya babası <b><color=#FF4D4D>BAHADDİN UMAN</color></b>:\n\n" +
@@ -6931,7 +6954,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 ktTmp.fontSizeMin = 10f;
                 ktTmp.fontSizeMax = 15f;
                 ktTmp.alignment = TextAlignmentOptions.Center;
-                ktTmp.color = Color.white;
+                ktTmp.color = Tema.AnaYazi;
                 ktTmp.text = "<b>KABUL ET\n<size=12>Bahaddin Uman ile görüşmeye git</size></b>";
 
                 // Kabul Etme (Öldürülürsün)
@@ -6960,7 +6983,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rtTmp.fontSizeMin = 10f;
                 rtTmp.fontSizeMax = 15f;
                 rtTmp.alignment = TextAlignmentOptions.Center;
-                rtTmp.color = Color.white;
+                rtTmp.color = Tema.AnaYazi;
                 rtTmp.text = "<b>KABUL ETME\n<size=12>Telefonu yüzüne kapat</size></b>";
             }
         }
@@ -7003,7 +7026,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.sizeDelta = new Vector2(760f, 385f);
 
                 var img = bahaddinGorusmePaneli.GetComponent<Image>();
-                img.color = new Color(0.10f, 0.07f, 0.09f, 0.98f);
+                Tema.PanelStili(img.gameObject);
 
                 // Başlık
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -7038,7 +7061,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bahaddinGorusmeText.fontSizeMin = 10f;
                 bahaddinGorusmeText.fontSizeMax = 14.5f;
                 bahaddinGorusmeText.alignment = TextAlignmentOptions.Center;
-                bahaddinGorusmeText.color = Color.white;
+                bahaddinGorusmeText.color = Tema.AnaYazi;
 
                 // Pazarlık Durum Metni
                 GameObject pazarlikDurumGo = new GameObject("Pazarlik_Durum_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -7102,7 +7125,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     tTmp.fontSizeMin = 9.5f;
                     tTmp.fontSizeMax = 14.5f;
                     tTmp.alignment = TextAlignmentOptions.Center;
-                    tTmp.color = Color.white;
+                    tTmp.color = Tema.AnaYazi;
                     tTmp.text = btnYazilari[i];
                 }
             }
@@ -7169,7 +7192,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 ftTmp.fontSizeMin = 8.5f;
                 ftTmp.fontSizeMax = 12.5f;
                 ftTmp.alignment = TextAlignmentOptions.Center;
-                ftTmp.color = Color.white;
+                ftTmp.color = Tema.AnaYazi;
                 ftTmp.text = "<b>[HEDEF FOTO]\n\nProfili İncele\n(Tıkla)</b>";
             }
         }
@@ -7203,7 +7226,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 pRt.anchoredPosition = Vector2.zero;
                 pRt.sizeDelta = new Vector2(740f, 380f);
 
-                kurbanProfilPaneli.GetComponent<Image>().color = new Color(0.08f, 0.10f, 0.15f, 0.98f);
+                Tema.PanelStili(kurbanProfilPaneli);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(kurbanProfilPaneli.transform, false);
@@ -7236,7 +7259,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 kurbanProfilDetayText.fontSizeMin = 10.5f;
                 kurbanProfilDetayText.fontSizeMax = 14.5f;
                 kurbanProfilDetayText.alignment = TextAlignmentOptions.TopLeft;
-                kurbanProfilDetayText.color = Color.white;
+                kurbanProfilDetayText.color = Tema.AnaYazi;
 
                 GameObject kapatGo = new GameObject("Button_ProfilKapat", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 kapatGo.transform.SetParent(kurbanProfilPaneli.transform, false);
@@ -7262,7 +7285,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 kptTmp.fontSizeMin = 10f;
                 kptTmp.fontSizeMax = 14f;
                 kptTmp.alignment = TextAlignmentOptions.Center;
-                kptTmp.color = Color.white;
+                kptTmp.color = Tema.AnaYazi;
                 kptTmp.text = "<b>DOSYAYI KAPAT</b>";
             }
         }
@@ -7999,7 +8022,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bRt.sizeDelta = new Vector2(190f, 28f);
 
                 var bImg = yatirimFonuButonuObjesi.GetComponent<Image>();
-                bImg.color = new Color(0.10f, 0.45f, 0.38f, 1f);
+                Tema.ButonStili(yatirimFonuButonuObjesi.GetComponent<Button>(), Tema.Rol.Normal);
 
                 GameObject bTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bTxtGo.transform.SetParent(yatirimFonuButonuObjesi.transform, false);
@@ -8014,7 +8037,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 btTmp.fontSizeMin = 8.5f;
                 btTmp.fontSizeMax = 12f;
                 btTmp.alignment = TextAlignmentOptions.Center;
-                btTmp.color = Color.white;
+                btTmp.color = Tema.AnaYazi;
                 btTmp.text = "<b>Yatırım Fonu (0/10)</b>";
             }
         }
@@ -8050,7 +8073,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.sizeDelta = new Vector2(760f, 380f);
 
                 var img = bahaddinOlumHaberPaneli.GetComponent<Image>();
-                img.color = new Color(0.11f, 0.06f, 0.08f, 0.98f);
+                Tema.PanelStili(img.gameObject);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(bahaddinOlumHaberPaneli.transform, false);
@@ -8083,7 +8106,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 iTmp.fontSizeMin = 11f;
                 iTmp.fontSizeMax = 15.5f;
                 iTmp.alignment = TextAlignmentOptions.Center;
-                iTmp.color = Color.white;
+                iTmp.color = Tema.AnaYazi;
                 iTmp.text =
                     "Yeraltı dünyasını sarsan haber bütün kanallarda son dakika olarak geçiyor:\n" +
                     "Ünlü mafya babası <b><color=#FF4D4D>Bahaddin Uman</color></b> gece yarısı düzenlenen silahlı pusuda öldürüldü!\n\n" +
@@ -8117,7 +8140,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 dtTmp.fontSizeMin = 11f;
                 dtTmp.fontSizeMax = 15.5f;
                 dtTmp.alignment = TextAlignmentOptions.Center;
-                dtTmp.color = Color.white;
+                dtTmp.color = Tema.AnaYazi;
                 dtTmp.text = "<b>DEVAM ET (Bankacı Ersan Seçil ile Görüş)</b>";
             }
         }
@@ -8156,7 +8179,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.sizeDelta = new Vector2(760f, 390f);
 
                 var img = ersanSecilTanitimPaneli.GetComponent<Image>();
-                img.color = new Color(0.07f, 0.13f, 0.17f, 0.98f);
+                Tema.PanelStili(img.gameObject);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(ersanSecilTanitimPaneli.transform, false);
@@ -8189,7 +8212,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 iTmp.fontSizeMin = 10.5f;
                 iTmp.fontSizeMax = 15f;
                 iTmp.alignment = TextAlignmentOptions.Center;
-                iTmp.color = Color.white;
+                iTmp.color = Tema.AnaYazi;
                 iTmp.text =
                     "Özel bankacılık müdürü <b><color=#FFB000>Ersan Seçil</color></b> son derece güven veren bir ifadeyle dosyasını açtı:\n\n" +
                     "<i>\"Merhaba, büyük servetinizi değerlendirmeniz için gizli ve seçkin bir <b>İhtiyaç Sahipleri Yatırım Fonu</b> kurduk. " +
@@ -8224,7 +8247,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 ktTmp.fontSizeMin = 11f;
                 ktTmp.fontSizeMax = 15.5f;
                 ktTmp.alignment = TextAlignmentOptions.Center;
-                ktTmp.color = Color.white;
+                ktTmp.color = Tema.AnaYazi;
                 ktTmp.text = "<b>GÜVENDİM! 10 ADIMLI YATIRIM FONU GÖREVİNE BAŞLA</b>";
             }
         }
@@ -8263,7 +8286,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.sizeDelta = new Vector2(780f, 410f);
 
                 var img = yatirimFonuPaneli.GetComponent<Image>();
-                img.color = new Color(0.06f, 0.11f, 0.15f, 0.98f);
+                Tema.PanelStili(img.gameObject);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(yatirimFonuPaneli.transform, false);
@@ -8296,7 +8319,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 yatirimFonuDurumText.fontSizeMin = 9.5f;
                 yatirimFonuDurumText.fontSizeMax = 13.5f;
                 yatirimFonuDurumText.alignment = TextAlignmentOptions.Center;
-                yatirimFonuDurumText.color = Color.white;
+                yatirimFonuDurumText.color = Tema.AnaYazi;
 
                 GameObject listeGo = new GameObject("Adim_Listesi_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 listeGo.transform.SetParent(yatirimFonuPaneli.transform, false);
@@ -8312,7 +8335,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 yatirimFonuAdimListesiText.fontSizeMin = 9f;
                 yatirimFonuAdimListesiText.fontSizeMax = 13f;
                 yatirimFonuAdimListesiText.alignment = TextAlignmentOptions.TopLeft;
-                yatirimFonuAdimListesiText.color = Color.white;
+                yatirimFonuAdimListesiText.color = Tema.AnaYazi;
 
                 // Aktif Adımı Yatır Butonu
                 GameObject yatirGo = new GameObject("Button_FonYatir", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -8340,7 +8363,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 ytTmp.fontSizeMin = 10f;
                 ytTmp.fontSizeMax = 14.5f;
                 ytTmp.alignment = TextAlignmentOptions.Center;
-                ytTmp.color = Color.white;
+                ytTmp.color = Tema.AnaYazi;
 
                 // Geri Dön Butonu
                 GameObject kapatGo = new GameObject("Button_FonKapat", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -8368,7 +8391,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 kptTmp.fontSizeMin = 10f;
                 kptTmp.fontSizeMax = 14f;
                 kptTmp.alignment = TextAlignmentOptions.Center;
-                kptTmp.color = Color.white;
+                kptTmp.color = Tema.AnaYazi;
                 kptTmp.text = "<b>GERİ DÖN (Dolandırıcılığa Devam Et)</b>";
             }
         }
@@ -8426,7 +8449,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.offsetMax = Vector2.zero;
 
                 var img = ersanSecilSonucPaneli.GetComponent<Image>();
-                img.color = new Color(0.07f, 0.02f, 0.03f, 0.99f);
+                Tema.PanelStili(img.gameObject);
 
                 GameObject sonucGo = new GameObject("Sonuc_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 sonucGo.transform.SetParent(ersanSecilSonucPaneli.transform, false);
@@ -8442,7 +8465,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 ersanSecilSonucText.fontSizeMin = 18f;
                 ersanSecilSonucText.fontSizeMax = 30f;
                 ersanSecilSonucText.alignment = TextAlignmentOptions.Center;
-                ersanSecilSonucText.color = Color.white;
+                ersanSecilSonucText.color = Tema.AnaYazi;
 
                 GameObject menuGo = new GameObject("Button_SonucAnaMenu", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 menuGo.transform.SetParent(ersanSecilSonucPaneli.transform, false);
@@ -8469,7 +8492,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 mtTmp.fontSizeMin = 12f;
                 mtTmp.fontSizeMax = 16f;
                 mtTmp.alignment = TextAlignmentOptions.Center;
-                mtTmp.color = Color.white;
+                mtTmp.color = Tema.AnaYazi;
                 mtTmp.text = "<b>DEVAM ET (5. SEVİYEYE GEÇ)</b>";
             }
         }
@@ -8902,7 +8925,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(760f, 380f);
 
-                askTanismaPaneli.GetComponent<Image>().color = new Color(0.14f, 0.07f, 0.12f, 0.98f);
+                Tema.PanelStili(askTanismaPaneli);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(askTanismaPaneli.transform, false);
@@ -8935,7 +8958,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 iTmp.fontSizeMin = 11f;
                 iTmp.fontSizeMax = 15.5f;
                 iTmp.alignment = TextAlignmentOptions.Center;
-                iTmp.color = Color.white;
+                iTmp.color = Tema.AnaYazi;
                 iTmp.text =
                     "Emniyet baskısını atlatıp risk barını <b>%30'a düşürdüğün</b> akşam, kafa dağıtmak için girdiğin bir sanat galerisinde " +
                     "<b><color=#FF88CC>Defne Karahan (29)</color></b> ile tanıştın ve ilk görüşte ona aşık oldun!\n\n" +
@@ -8967,7 +8990,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 dtTmp.fontSizeMin = 11f;
                 dtTmp.fontSizeMax = 15.5f;
                 dtTmp.alignment = TextAlignmentOptions.Center;
-                dtTmp.color = Color.white;
+                dtTmp.color = Tema.AnaYazi;
                 dtTmp.text = "<b>DEFNE İLE KONUŞMAYA BAŞLA (7 DİYALOG)</b>";
             }
         }
@@ -9005,7 +9028,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bRt.anchoredPosition = new Vector2(280f, -56f);
                 bRt.sizeDelta = new Vector2(190f, 28f);
 
-                kizArkadasButonuObjesi.GetComponent<Image>().color = new Color(0.68f, 0.18f, 0.44f, 1f);
+                Tema.ButonStili(kizArkadasButonuObjesi.GetComponent<Button>(), Tema.Rol.Normal);
 
                 GameObject bTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bTxtGo.transform.SetParent(kizArkadasButonuObjesi.transform, false);
@@ -9020,7 +9043,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 btTmp.fontSizeMin = 8.5f;
                 btTmp.fontSizeMax = 12f;
                 btTmp.alignment = TextAlignmentOptions.Center;
-                btTmp.color = Color.white;
+                btTmp.color = Tema.AnaYazi;
                 btTmp.text = "<b>Kız Arkadaş: Defne</b>";
             }
         }
@@ -9070,7 +9093,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             rt.anchoredPosition = Vector2.zero;
             rt.sizeDelta = new Vector2(780f, 415f);
 
-            kizArkadasBilgiPaneli.GetComponent<Image>().color = new Color(0.12f, 0.06f, 0.11f, 0.98f);
+            Tema.PanelStili(kizArkadasBilgiPaneli);
 
             // Başlık
             GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -9123,7 +9146,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             defneMutlulukBarText.fontSizeMin = 9.5f;
             defneMutlulukBarText.fontSizeMax = 13f;
             defneMutlulukBarText.alignment = TextAlignmentOptions.Center;
-            defneMutlulukBarText.color = Color.white;
+            defneMutlulukBarText.color = Tema.AnaYazi;
 
             // 2) Defne Şüphe Barı (Sağ Üst - Risk Barı gibi!)
             GameObject sBg = new GameObject("Defne_Suphe_BarBg", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -9164,7 +9187,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             kptTmp.fontSizeMin = 10f;
             kptTmp.fontSizeMax = 14f;
             kptTmp.alignment = TextAlignmentOptions.Center;
-            kptTmp.color = Color.white;
+            kptTmp.color = Tema.AnaYazi;
             kptTmp.text = "<b>GERİ DÖN</b>";
         }
         if (kizArkadasBilgiPaneli != null)
@@ -9499,7 +9522,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 gRt.anchoredPosition = new Vector2(-312f, 166f);
                 gRt.sizeDelta = new Vector2(165f, 30f);
 
-                gunSayaciObjesi.GetComponent<Image>().color = new Color(0.08f, 0.14f, 0.22f, 0.94f);
+                Tema.PanelStili(gunSayaciObjesi);
 
                 GameObject gTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 gTxtGo.transform.SetParent(gunSayaciObjesi.transform, false);
@@ -9514,7 +9537,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 gunSayaciText.fontSizeMin = 9f;
                 gunSayaciText.fontSizeMax = 13.5f;
                 gunSayaciText.alignment = TextAlignmentOptions.Center;
-                gunSayaciText.color = Color.white;
+                gunSayaciText.color = Tema.AnaYazi;
                 gunSayaciText.text = "<b>GÜN 1</b>";
             }
         }
@@ -9550,7 +9573,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bRt.anchoredPosition = new Vector2(280f, -24f);
                 bRt.sizeDelta = new Vector2(190f, 28f);
 
-                santajOdeButonuObjesi.GetComponent<Image>().color = new Color(0.76f, 0.14f, 0.14f, 1f);
+                Tema.ButonStili(santajOdeButonuObjesi.GetComponent<Button>(), Tema.Rol.Tehlike);
 
                 GameObject bTxtGo = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bTxtGo.transform.SetParent(santajOdeButonuObjesi.transform, false);
@@ -9565,7 +9588,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 btTmp.fontSizeMin = 8f;
                 btTmp.fontSizeMax = 11.5f;
                 btTmp.alignment = TextAlignmentOptions.Center;
-                btTmp.color = Color.white;
+                btTmp.color = Tema.AnaYazi;
                 btTmp.text = "<b>Şantajı Öde</b>";
             }
         }
@@ -9600,7 +9623,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(760f, 380f);
 
-                isimsizSantajPaneli.GetComponent<Image>().color = new Color(0.12f, 0.04f, 0.05f, 0.98f);
+                Tema.PanelStili(isimsizSantajPaneli);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(isimsizSantajPaneli.transform, false);
@@ -9633,7 +9656,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 isimsizSantajText.fontSizeMin = 11f;
                 isimsizSantajText.fontSizeMax = 16f;
                 isimsizSantajText.alignment = TextAlignmentOptions.Center;
-                isimsizSantajText.color = Color.white;
+                isimsizSantajText.color = Tema.AnaYazi;
 
                 GameObject tamamGo = new GameObject("Button_SantajTamam", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 tamamGo.transform.SetParent(isimsizSantajPaneli.transform, false);
@@ -9659,7 +9682,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 dtTmp.fontSizeMin = 11f;
                 dtTmp.fontSizeMax = 15.5f;
                 dtTmp.alignment = TextAlignmentOptions.Center;
-                dtTmp.color = Color.white;
+                dtTmp.color = Tema.AnaYazi;
                 dtTmp.text = "<b>ANLADIM (20 GÜN SÜREN BAŞLADI)</b>";
             }
         }
@@ -9839,7 +9862,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(780f, 415f);
 
-                sorguPaneli.GetComponent<Image>().color = new Color(0.06f, 0.08f, 0.13f, 0.99f);
+                Tema.PanelStili(sorguPaneli);
 
                 // Başlık
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -9873,7 +9896,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 sorguSoruText.fontSizeMin = 10.5f;
                 sorguSoruText.fontSizeMax = 15f;
                 sorguSoruText.alignment = TextAlignmentOptions.Center;
-                sorguSoruText.color = Color.white;
+                sorguSoruText.color = Tema.AnaYazi;
 
                 // 3 Adet Geniş Sorgu Cevap Butonu (Dikey dizilim, tam okunaklı)
                 sorguSecenekButonlari = new Button[3];
@@ -9904,7 +9927,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     tmp.fontSizeMin = 9.5f;
                     tmp.fontSizeMax = 13.5f;
                     tmp.alignment = TextAlignmentOptions.Center;
-                    tmp.color = Color.white;
+                    tmp.color = Tema.AnaYazi;
                 }
             }
         }
@@ -10225,7 +10248,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(790f, 415f);
 
-                caylakSecimPaneli.GetComponent<Image>().color = new Color(0.06f, 0.09f, 0.14f, 0.99f);
+                Tema.PanelStili(caylakSecimPaneli);
 
                 // Üst Başlık ve Hikaye Yazısı
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -10242,7 +10265,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 bTmp.fontSizeMin = 10.5f;
                 bTmp.fontSizeMax = 15.5f;
                 bTmp.alignment = TextAlignmentOptions.Center;
-                bTmp.color = Color.white;
+                bTmp.color = Tema.AnaYazi;
                 bTmp.text =
                     "<b><color=#FFB000>* 7. SEVİYE — EKİBİNİ KUR (3 FARKLI SENARYO) *</color></b>\n" +
                     "Artık tek başına değilsin. İşleri büyütmek istiyorsun. 3 tane çaylak adam yanına geldi ve \"Senin yanında çalışmak istiyoruz.\" dediler. Sen 3'ünden birini seçeceksin:";
@@ -10297,7 +10320,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     ktTmp.fontSizeMin = 8.5f;
                     ktTmp.fontSizeMax = 12.5f;
                     ktTmp.alignment = TextAlignmentOptions.Center;
-                    ktTmp.color = Color.white;
+                    ktTmp.color = Tema.AnaYazi;
                     ktTmp.text = kartYazilari[i];
                 }
             }

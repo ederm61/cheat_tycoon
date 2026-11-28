@@ -183,7 +183,7 @@ public partial class OyunYoneticisi
                 var rt = tvDavetPaneli.GetComponent<RectTransform>();
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(760f, 380f);
-                tvDavetPaneli.GetComponent<Image>().color = new Color(0.06f, 0.11f, 0.20f, 0.99f);
+                Tema.PanelStili(tvDavetPaneli);
 
                 GameObject bGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bGo.transform.SetParent(tvDavetPaneli.transform, false);
@@ -202,7 +202,7 @@ public partial class OyunYoneticisi
                 irt.sizeDelta = new Vector2(690f, 165f);
                 var iTmp = iGo.GetComponent<TextMeshProUGUI>();
                 iTmp.enableAutoSizing = true; iTmp.fontSizeMin = 11f; iTmp.fontSizeMax = 15.5f;
-                iTmp.alignment = TextAlignmentOptions.Center; iTmp.color = Color.white;
+                iTmp.alignment = TextAlignmentOptions.Center; iTmp.color = Tema.AnaYazi;
                 iTmp.text =
                     "Saygınlığın <b><color=#33FF66>%90'ı aştı</color></b>! Ülkenin en çok izlenen canlı tartışma programından özel davet aldın!\n\n" +
                     "• Canlı yayında <b>10 zorlu soru-cevap diyaloguna</b> çıkacaksın.\n" +
@@ -221,7 +221,7 @@ public partial class OyunYoneticisi
                 ktrt.anchorMin = Vector2.zero; ktrt.anchorMax = Vector2.one;
                 var ktTmp = ktGo.GetComponent<TextMeshProUGUI>();
                 ktTmp.enableAutoSizing = true; ktTmp.fontSizeMin = 11f; ktTmp.fontSizeMax = 15.5f;
-                ktTmp.alignment = TextAlignmentOptions.Center; ktTmp.color = Color.white;
+                ktTmp.alignment = TextAlignmentOptions.Center; ktTmp.color = Tema.AnaYazi;
                 ktTmp.text = "<b>CANLI YAYINA KATIL (10 DİYALOG)</b>";
             }
         }
@@ -242,7 +242,7 @@ public partial class OyunYoneticisi
                 var rt = tvProgramPaneli.GetComponent<RectTransform>();
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(790f, 415f);
-                tvProgramPaneli.GetComponent<Image>().color = new Color(0.05f, 0.08f, 0.16f, 0.99f);
+                Tema.PanelStili(tvProgramPaneli);
 
                 GameObject bGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bGo.transform.SetParent(tvProgramPaneli.transform, false);
@@ -260,7 +260,7 @@ public partial class OyunYoneticisi
                 drt.sizeDelta = new Vector2(750f, 28f);
                 tvDurumText = dGo.GetComponent<TextMeshProUGUI>();
                 tvDurumText.enableAutoSizing = true; tvDurumText.fontSizeMin = 10f; tvDurumText.fontSizeMax = 13.5f;
-                tvDurumText.alignment = TextAlignmentOptions.Center; tvDurumText.color = Color.white;
+                tvDurumText.alignment = TextAlignmentOptions.Center; tvDurumText.color = Tema.AnaYazi;
 
                 GameObject sGo = new GameObject("Soru_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 sGo.transform.SetParent(tvProgramPaneli.transform, false);
@@ -269,7 +269,7 @@ public partial class OyunYoneticisi
                 srt.sizeDelta = new Vector2(740f, 108f);
                 tvSoruText = sGo.GetComponent<TextMeshProUGUI>();
                 tvSoruText.enableAutoSizing = true; tvSoruText.fontSizeMin = 10f; tvSoruText.fontSizeMax = 14.5f;
-                tvSoruText.alignment = TextAlignmentOptions.Center; tvSoruText.color = Color.white;
+                tvSoruText.alignment = TextAlignmentOptions.Center; tvSoruText.color = Tema.AnaYazi;
 
                 tvSecenekButonlari = new Button[3];
                 float[] yPos = { -22f, -84f, -146f };
@@ -289,7 +289,7 @@ public partial class OyunYoneticisi
                     trt.offsetMin = new Vector2(10f, 3f); trt.offsetMax = new Vector2(-10f, -3f);
                     var tmp = tGo.GetComponent<TextMeshProUGUI>();
                     tmp.enableAutoSizing = true; tmp.fontSizeMin = 9f; tmp.fontSizeMax = 13.5f;
-                    tmp.alignment = TextAlignmentOptions.Center; tmp.color = Color.white;
+                    tmp.alignment = TextAlignmentOptions.Center; tmp.color = Tema.AnaYazi;
                 }
             }
         }
@@ -323,7 +323,7 @@ public partial class OyunYoneticisi
                 var rt = finalDefneSecimPaneli.GetComponent<RectTransform>();
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(760f, 380f);
-                finalDefneSecimPaneli.GetComponent<Image>().color = new Color(0.12f, 0.05f, 0.10f, 0.99f);
+                Tema.PanelStili(finalDefneSecimPaneli);
 
                 GameObject bGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 bGo.transform.SetParent(finalDefneSecimPaneli.transform, false);
@@ -342,7 +342,7 @@ public partial class OyunYoneticisi
                 irt.sizeDelta = new Vector2(680f, 140f);
                 var iTmp = iGo.GetComponent<TextMeshProUGUI>();
                 iTmp.enableAutoSizing = true; iTmp.fontSizeMin = 12f; iTmp.fontSizeMax = 17f;
-                iTmp.alignment = TextAlignmentOptions.Center; iTmp.color = Color.white;
+                iTmp.alignment = TextAlignmentOptions.Center; iTmp.color = Tema.AnaYazi;
                 iTmp.text =
                     "15 operasyonun ardından akşam ofisinde otururken telefonuna bir mesaj düştü:\n\n" +
                     "<b>Defne:</b> <i>\"Seninle acilen yüz yüze konuşmam gerekiyor. Her şeyi bitirecek bir konu var... Görüşebilir miyiz?\"</i>";
@@ -358,7 +358,7 @@ public partial class OyunYoneticisi
                 var etrt = etGo.GetComponent<RectTransform>(); etrt.anchorMin = Vector2.zero; etrt.anchorMax = Vector2.one;
                 var etTmp = etGo.GetComponent<TextMeshProUGUI>();
                 etTmp.enableAutoSizing = true; etTmp.fontSizeMin = 11f; etTmp.fontSizeMax = 16f;
-                etTmp.alignment = TextAlignmentOptions.Center; etTmp.color = Color.white;
+                etTmp.alignment = TextAlignmentOptions.Center; etTmp.color = Tema.AnaYazi;
                 etTmp.text = "<b>EVET\n<size=11>(Defne ile Yüz Yüze Konuş)</size></b>";
 
                 GameObject hayirGo = new GameObject("Btn_FinalHayir", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -372,7 +372,7 @@ public partial class OyunYoneticisi
                 var htrt = htGo.GetComponent<RectTransform>(); htrt.anchorMin = Vector2.zero; htrt.anchorMax = Vector2.one;
                 var htTmp = htGo.GetComponent<TextMeshProUGUI>();
                 htTmp.enableAutoSizing = true; htTmp.fontSizeMin = 11f; htTmp.fontSizeMax = 16f;
-                htTmp.alignment = TextAlignmentOptions.Center; htTmp.color = Color.white;
+                htTmp.alignment = TextAlignmentOptions.Center; htTmp.color = Tema.AnaYazi;
                 htTmp.text = "<b>HAYIR\n<size=11>(Konuşmayı Reddet)</size></b>";
             }
         }
@@ -394,7 +394,7 @@ public partial class OyunYoneticisi
                 var rt = finalDefneKonusmaPaneli.GetComponent<RectTransform>();
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(760f, 380f);
-                finalDefneKonusmaPaneli.GetComponent<Image>().color = new Color(0.08f, 0.05f, 0.12f, 0.99f);
+                Tema.PanelStili(finalDefneKonusmaPaneli);
 
                 GameObject kGo = new GameObject("Konusma_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 kGo.transform.SetParent(finalDefneKonusmaPaneli.transform, false);
@@ -403,7 +403,7 @@ public partial class OyunYoneticisi
                 krt.sizeDelta = new Vector2(700f, 220f);
                 finalDefneKonusmaText = kGo.GetComponent<TextMeshProUGUI>();
                 finalDefneKonusmaText.enableAutoSizing = true; finalDefneKonusmaText.fontSizeMin = 12f; finalDefneKonusmaText.fontSizeMax = 18f;
-                finalDefneKonusmaText.alignment = TextAlignmentOptions.Center; finalDefneKonusmaText.color = Color.white;
+                finalDefneKonusmaText.alignment = TextAlignmentOptions.Center; finalDefneKonusmaText.color = Tema.AnaYazi;
 
                 GameObject dGo = new GameObject("Btn_FinalDevam", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 dGo.transform.SetParent(finalDefneKonusmaPaneli.transform, false);
@@ -416,7 +416,7 @@ public partial class OyunYoneticisi
                 var dtrt = dtGo.GetComponent<RectTransform>(); dtrt.anchorMin = Vector2.zero; dtrt.anchorMax = Vector2.one;
                 var dtTmp = dtGo.GetComponent<TextMeshProUGUI>();
                 dtTmp.enableAutoSizing = true; dtTmp.fontSizeMin = 11f; dtTmp.fontSizeMax = 15.5f;
-                dtTmp.alignment = TextAlignmentOptions.Center; dtTmp.color = Color.white;
+                dtTmp.alignment = TextAlignmentOptions.Center; dtTmp.color = Tema.AnaYazi;
                 dtTmp.text = "<b>DEVAM ET</b>";
             }
         }

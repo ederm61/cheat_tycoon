@@ -189,7 +189,7 @@ public partial class OyunYoneticisi
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(790f, 415f);
 
-                sayginlikSecimPaneli.GetComponent<Image>().color = new Color(0.06f, 0.08f, 0.14f, 0.99f);
+                Tema.PanelStili(sayginlikSecimPaneli);
 
                 GameObject baslikGo = new GameObject("Baslik_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 baslikGo.transform.SetParent(sayginlikSecimPaneli.transform, false);
@@ -205,7 +205,7 @@ public partial class OyunYoneticisi
                 bTmp.fontSizeMin = 10.5f;
                 bTmp.fontSizeMax = 15.5f;
                 bTmp.alignment = TextAlignmentOptions.Center;
-                bTmp.color = Color.white;
+                bTmp.color = Tema.AnaYazi;
                 bTmp.text =
                     "<b><color=#FFB000>* YENİ DÖNEM — SAYGINLIK SİSTEMİ AÇILIYOR *</color></b>\n" +
                     "Artık iyi bir dolandırıcıdan çok daha fazlasını, saygın bir iş adamı olmayı istiyorsun. Bunun için önünde iki seçenek var: Kendi holdingini kur veya bir futbol kulübü satın al.\n" +
@@ -266,7 +266,7 @@ public partial class OyunYoneticisi
                     ktTmp.fontSizeMin = 8.5f;
                     ktTmp.fontSizeMax = 12.5f;
                     ktTmp.alignment = TextAlignmentOptions.Center;
-                    ktTmp.color = Color.white;
+                    ktTmp.color = Tema.AnaYazi;
                     ktTmp.text = kartYazilari[i];
                 }
             }

@@ -41,9 +41,10 @@ public static class Tema
     private static bool _regularArandi;
     private static bool _boldArandi;
 
-    // Koyu Panel (#0F1A12 = 15,26,18) üzerine #1A2E1F (26,46,31) ve #2A4A32 (42,74,50) hedefleyen ColorBlock çarpanları
-    private static readonly Color HoverCarpan   = new Color(26f / 15f, 46f / 26f, 31f / 18f, 1f);
-    private static readonly Color PressedCarpan = new Color(42f / 15f, 74f / 26f, 50f / 18f, 1f);
+    // Doğrudan ColorBlock hedefleri (Image.color = Color.white iken net renkler)
+    public static readonly Color ButonHover    = new Color(0.1020f, 0.1804f, 0.1216f, 1f); // #1A2E1F
+    public static readonly Color ButonPressed  = new Color(0.1647f, 0.2902f, 0.1961f, 1f); // #2A4A32
+    public static readonly Color ButonDisabled = new Color(0.0588f, 0.1020f, 0.0706f, 0.5f); // #0F1A12 a=0.5
 
     /// <summary>
     /// Standalone build'de sahnedeki bir bileşenden font asset referanslarını önceden bağlamak için opsiyonel yardımcı.
@@ -117,7 +118,8 @@ public static class Tema
     }
 
     /// <summary>
-    /// Buton gövdesini #0F1A12, kenarlık ve yazıyı role göre (Normal: yeşil, Vurgu: amber, Tehlike: kırmızı) ayarlar.
+    /// Buton Image rengini beyaz bırakır, koyu zemin (#0F1A12) ve hover/pressed (#1A2E1F / #2A4A32) renklerini ColorBlock'tan uygular.
+    /// Kenarlık (Outline) ve yazı rengini role göre (Normal: yeşil, Vurgu: amber, Tehlike: kırmızı) ayarlar.
     /// </summary>
     public static void ButonStili(Button b, Rol rol = Rol.Normal)
     {
@@ -129,7 +131,7 @@ public static class Tema
         if (img == null) img = b.GetComponent<Image>();
         if (img != null)
         {
-            img.color = Panel;
+            img.color = Color.white;
         }
 
         Outline ol = b.GetComponent<Outline>();
@@ -139,19 +141,26 @@ public static class Tema
         ol.useGraphicAlpha = false;
 
         ColorBlock cb = b.colors;
-        cb.normalColor      = Color.white;
-        cb.highlightedColor = HoverCarpan;
-        cb.pressedColor     = PressedCarpan;
-        cb.selectedColor    = HoverCarpan;
-        cb.disabledColor    = new Color(0.55f, 0.55f, 0.55f, 0.60f);
+        cb.normalColor      = Panel;
+        cb.highlightedColor = ButonHover;
+        cb.pressedColor     = ButonPressed;
+        cb.selectedColor    = ButonHover;
+        cb.disabledColor    = ButonDisabled;
         cb.colorMultiplier  = 1f;
         b.colors = cb;
 
         TMP_Text tmp = b.GetComponentInChildren<TMP_Text>(true);
         if (tmp != null)
         {
+            float mevcutMax = tmp.enableAutoSizing && tmp.fontSizeMax > 0f
+                ? tmp.fontSizeMax
+                : (tmp.fontSize > 0f ? tmp.fontSize : 13f);
             MetinStili(tmp, rol == Rol.Vurgu);
             tmp.color = rolRengi;
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMin = Mathf.Min(8f, mevcutMax);
+            tmp.fontSizeMax = Mathf.Max(8f, mevcutMax);
+            tmp.overflowMode = TextOverflowModes.Truncate;
         }
     }
 
@@ -171,5 +180,180 @@ public static class Tema
             t.fontStyle &= ~FontStyles.Bold;
 
         t.color = AnaYazi;
+    }
+
+    /// <summary>
+    /// Bir UI objesine (varsa güncelleyerek, yoksa ekleyerek) ince Outline kenarlık uygular.
+    /// </summary>
+    public static void KenarlikEkle(GameObject go, Color renk)
+    {
+        if (go == null) return;
+        Outline ol = go.GetComponent<Outline>();
+        if (ol == null) ol = go.AddComponent<Outline>();
+        ol.effectColor = renk;
+        ol.effectDistance = new Vector2(1.5f, -1.5f);
+        ol.useGraphicAlpha = false;
+    }
+
+    /// <summary>
+    /// Risk Slider görsel stilini uygular: Background Zemin+Kenarlık, Fill risk eşiğine göre (0-40 yeşil, 40-70 amber, 70+ kırmızı), Handle yeşil.
+    /// </summary>
+    public static void SliderStili(Slider s, float risk)
+    {
+        if (s == null) return;
+
+        Transform bgT = s.transform.Find("Background");
+        if (bgT != null)
+        {
+            Image bgImg = bgT.GetComponent<Image>();
+            if (bgImg != null) bgImg.color = Zemin;
+            KenarlikEkle(bgT.gameObject, Kenarlik);
+        }
+
+        if (s.fillRect != null)
+        {
+            Image fillImg = s.fillRect.GetComponent<Image>();
+            if (fillImg != null)
+            {
+                fillImg.color = risk >= 70f ? Tehlike : (risk >= 40f ? VurguAmber : AnaYazi);
+            }
+        }
+
+        if (s.handleRect != null)
+        {
+            Image handleImg = s.handleRect.GetComponent<Image>();
+            if (handleImg != null) handleImg.color = AnaYazi;
+        }
+    }
+
+    /// <summary>
+    /// Sahnedeki statik ana butonlara ve statik panellere runtime'da ince Outline kenarlık ekler (çift eklemez).
+    /// Slider, Yakalandin_Paneli, Test_*_Button ve anlam rengi taşıyan butonlar hariç tutulur.
+    /// </summary>
+    public static void SahneyeKenarlikEkle(GameObject anaMenu, GameObject oyunIci, GameObject rehber)
+    {
+        if (anaMenu != null)
+        {
+            ButonKenarlikBulVeEkle(anaMenu.transform, "Oyna_Button", Kenarlik);
+            ButonKenarlikBulVeEkle(anaMenu.transform, "Button_DevamEt", VurguAmber);
+            ButonKenarlikBulVeEkle(anaMenu.transform, "Rehber_Button", Kenarlik);
+        }
+
+        if (oyunIci != null)
+        {
+            // Statik paneller
+            PanelKenarlikBulVeEkle(oyunIci.transform, "Kurban_Paneli", Kenarlik);
+            PanelKenarlikBulVeEkle(oyunIci.transform, "Market_Paneli", Kenarlik);
+
+            // Statik ana butonlar (anlam rengi taşıyan Button_AnaMenuCikis vb. hariç)
+            string[] yesilButonlar = {
+                "Button_Hediye", "Button_Banka", "Button_Polis",
+                "Market", "Rüsvet_Ver", "Bagıs_Yap", "Operasyona_Basla_Button",
+                "Esya_1", "Esya_2", "Esya_Spor", "Esya_EnerjiIcecegi"
+            };
+            for (int i = 0; i < yesilButonlar.Length; i++)
+            {
+                ButonKenarlikBulVeEkle(oyunIci.transform, yesilButonlar[i], Kenarlik);
+            }
+
+            ButonKenarlikBulVeEkle(oyunIci.transform, "Devam_Et_Button", VurguAmber);
+            ButonKenarlikBulVeEkle(oyunIci.transform, "Esya_Ev", VurguAmber);
+            ButonKenarlikBulVeEkle(oyunIci.transform, "Esya_Araba", VurguAmber);
+            ButonKenarlikBulVeEkle(oyunIci.transform, "Çıkış_Butonu", Tehlike);
+        }
+
+        if (rehber != null)
+        {
+            // Bilgi_Panel arka planı (Canvas'ın doğrudan altındaki Image objesi) ve Geri butonu
+            Transform icPanel = rehber.transform.Find("Bilgi_Panel");
+            if (icPanel != null && icPanel.GetComponent<Image>() != null)
+                KenarlikEkle(icPanel.gameObject, Kenarlik);
+            ButonKenarlikBulVeEkle(rehber.transform, "Button", Kenarlik);
+        }
+    }
+
+    /// <summary>
+    /// Sahnede kayıtlı kalan tema dışı butonlara runtime'da Tema.ButonStili (ColorBlock + Outline + Autosize) uygular.
+    /// Yakalandin_Paneli ve Test_*_Button hariç tutulur.
+    /// </summary>
+    public static void SahneyeButonStiliUygula(GameObject anaMenu, GameObject oyunIci, GameObject rehber)
+    {
+        if (anaMenu != null)
+        {
+            ButonStiliBulVeUygula(anaMenu.transform, "Oyna_Button", Rol.Normal);
+            ButonStiliBulVeUygula(anaMenu.transform, "Button_DevamEt", Rol.Vurgu);
+            ButonStiliBulVeUygula(anaMenu.transform, "Rehber_Button", Rol.Normal);
+        }
+
+        if (oyunIci != null)
+        {
+            string[] normalButonlar = {
+                "Button_Hediye", "Button_Banka", "Button_Polis",
+                "Market", "Rüsvet_Ver", "Bagıs_Yap", "Operasyona_Basla_Button",
+                "Esya_1", "Esya_2", "Esya_Spor", "Esya_EnerjiIcecegi",
+                "Button_KacakBahis", "Button_Envanter", "Button_GizemliListe",
+                "Button_YatirimFonu", "Button_KizArkadas",
+                "SlotBtn_0", "SlotBtn_1", "SlotBtn_2",
+                "Btn_DefneEtkinlik_0", "Btn_DefneEtkinlik_1", "Btn_DefneEtkinlik_2",
+                "Button_BahaddinKabul", "Button_FonYatir"
+            };
+            for (int i = 0; i < normalButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, normalButonlar[i], Rol.Normal);
+
+            string[] vurguButonlar = {
+                "Devam_Et_Button", "Btn_HedefDegistir", "Esya_Ev", "Esya_Araba"
+            };
+            for (int i = 0; i < vurguButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, vurguButonlar[i], Rol.Vurgu);
+
+            string[] tehlikeButonlar = {
+                "Button_AnaMenuCikis", "Button_SantajOde",
+                "Button_BahaddinReddet", "Button_FonKapat",
+                "Button_TezcanReddet", "Button_Reddet",
+                "Button_KizArkadasKapat", "Çıkış_Butonu"
+            };
+            for (int i = 0; i < tehlikeButonlar.Length; i++)
+                ButonStiliBulVeUygula(oyunIci.transform, tehlikeButonlar[i], Rol.Tehlike);
+        }
+
+        if (rehber != null)
+        {
+            ButonStiliBulVeUygula(rehber.transform, "Button", Rol.Normal);
+        }
+    }
+
+    private static void ButonStiliBulVeUygula(Transform kok, string ad, Rol rol)
+    {
+        Transform hedef = DerinBul(kok, ad);
+        if (hedef == null) return;
+        Button btn = hedef.GetComponent<Button>();
+        if (btn != null) ButonStili(btn, rol);
+    }
+
+    private static void PanelKenarlikBulVeEkle(Transform kok, string ad, Color renk)
+    {
+        Transform hedef = DerinBul(kok, ad);
+        if (hedef != null && hedef.GetComponent<Image>() != null)
+            KenarlikEkle(hedef.gameObject, renk);
+    }
+
+    private static void ButonKenarlikBulVeEkle(Transform kok, string ad, Color renk)
+    {
+        Transform hedef = DerinBul(kok, ad);
+        if (hedef != null && hedef.GetComponent<Button>() != null)
+            KenarlikEkle(hedef.gameObject, renk);
+    }
+
+    private static Transform DerinBul(Transform kok, string ad)
+    {
+        if (kok == null) return null;
+        for (int i = 0; i < kok.childCount; i++)
+        {
+            Transform ch = kok.GetChild(i);
+            if (ch.name == ad) return ch;
+            Transform alt = DerinBul(ch, ad);
+            if (alt != null) return alt;
+        }
+        return null;
     }
 }
