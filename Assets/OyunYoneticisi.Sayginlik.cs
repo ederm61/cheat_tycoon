@@ -4,6 +4,12 @@ using TMPro;
 
 public partial class OyunYoneticisi
 {
+    // --- MARKET FİYAT ÜST SINIRLARI (CAP) ---
+    public const float VPN_FIYAT_UST_SINIR = 150000f;
+    public const float SES_DEGISTIRICI_FIYAT_UST_SINIR = 300000f;
+    public const float SPOR_FIYAT_UST_SINIR = 200000f;
+    public const float ENERJI_ICECEGI_FIYAT_UST_SINIR = 120000f;
+
     [Header("25 Kurban Sonrası: Holding vs Futbol Kulübü & Saygınlık Sistemi")]
     public int yedinciSeviyeTamamlananKurban = 0; // 7. seviyede 25 kurban dolandırılınca Holding/Futbol Kulübü seçimi açılır
     public bool sayginlikSecimiGosterildi = false;
@@ -29,24 +35,28 @@ public partial class OyunYoneticisi
 
     public float VpnFiyati()
     {
-        return 2500f * Mathf.Pow(3f, Mathf.Max(0, MevcutSeviyeNumarasi() - 1));
+        float hesaplanan = 2500f * Mathf.Pow(3f, Mathf.Max(0, MevcutSeviyeNumarasi() - 1));
+        return Mathf.Min(hesaplanan, VPN_FIYAT_UST_SINIR);
     }
 
     public float SesDegistiriciFiyati()
     {
-        return 10000f * Mathf.Pow(3f, Mathf.Max(0, MevcutSeviyeNumarasi() - 1));
+        float hesaplanan = 10000f * Mathf.Pow(3f, Mathf.Max(0, MevcutSeviyeNumarasi() - 1));
+        return Mathf.Min(hesaplanan, SES_DEGISTIRICI_FIYAT_UST_SINIR);
     }
 
     public float SporFiyati()
     {
-        // 6. Seviyede açılır -> 6. Sv: 15.000 TL, 7. Sv: 45.000 TL, 8. Sv: 135.000 TL (her seviyede 3 kat!)
-        return 15000f * Mathf.Pow(3f, Mathf.Max(0, MevcutSeviyeNumarasi() - 6));
+        // 6. Seviyede açılır -> 6. Sv: 15.000 TL, 7. Sv: 45.000 TL, 8. Sv: 135.000 TL (üst sınır: 200.000 TL)
+        float hesaplanan = 15000f * Mathf.Pow(3f, Mathf.Max(0, MevcutSeviyeNumarasi() - 6));
+        return Mathf.Min(hesaplanan, SPOR_FIYAT_UST_SINIR);
     }
 
     public float EnerjiIcecegiFiyati()
     {
-        // 6. Seviyede açılır -> 6. Sv: 10.000 TL, 7. Sv: 30.000 TL, 8. Sv: 90.000 TL (her seviyede 3 kat!)
-        return 10000f * Mathf.Pow(3f, Mathf.Max(0, MevcutSeviyeNumarasi() - 6));
+        // 6. Seviyede açılır -> 6. Sv: 10.000 TL, 7. Sv: 30.000 TL, 8. Sv: 90.000 TL (üst sınır: 120.000 TL)
+        float hesaplanan = 10000f * Mathf.Pow(3f, Mathf.Max(0, MevcutSeviyeNumarasi() - 6));
+        return Mathf.Min(hesaplanan, ENERJI_ICECEGI_FIYAT_UST_SINIR);
     }
 
     // --- SAYGINLIK SİSTEMİ ---
