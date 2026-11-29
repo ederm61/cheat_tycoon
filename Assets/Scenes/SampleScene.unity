@@ -7360,8 +7360,8 @@ MonoBehaviour:
     Bahis Sitesi:</color></b> <color=#FF5555>\xC7\xF6kt\xFC! (4. Seviyede Kapat\u0131ld\u0131
     - Pasif Gelir Bitti)</color>\n\n<b><color=#00FFAA>Yat\u0131r\u0131m Fonu (Ersan
     Se\xE7il):</color></b> <color=#FF5555>Ersan Se\xE7il Yurt D\u0131\u015F\u0131na
-    Ka\xE7t\u0131! (T\xFCm Para Kaybedildi)</color>\n\n<b><color=#FFCC00>\U0001F4DC
-    Kurban Listesi:</color></b> <color=#FFD700>Aktif \u2713 (0/20 Kurban Tamamland\u0131
+    Ka\xE7t\u0131! (T\xFCm Para Kaybedildi)</color>\n\n<b><color=#FFCC00>[*]
+    Kurban Listesi:</color></b> <color=#FFD700>Aktif [+] (0/20 Kurban Tamamland\u0131
     - A\u015Fa\u011F\u0131dan Se\xE7)</color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1f62277a51ddfb54b853abb7b0b186c6, type: 2}
@@ -19075,7 +19075,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<b>BAHADD\u0130N UMAN \u0130LE G\xD6R\xDC\u015EME & PAZARLIK
-    MASASI \U0001F943</b>"
+    MASASI</b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fe4cf4fe4247fe94f811053432c35851, type: 2}
   m_sharedMaterial: {fileID: 3757831315195123105, guid: fe4cf4fe4247fe94f811053432c35851, type: 2}
@@ -21481,8 +21481,8 @@ MonoBehaviour:
     ula\u015Ft\u0131\u011F\u0131nda ise yurt d\u0131\u015F\u0131na ka\xE7t\u0131\u011F\u0131n\u0131
     s\xF6ylediler. Emniyet soru\u015Fturma ba\u015Flatt\u0131 ve yat\u0131rd\u0131\u011F\u0131n
     t\xFCm paray\u0131 kaybettin.</b></color>\n\n<size=18><color=#FFD700>Fona Yat\u0131r\u0131l\u0131p
-    Kaybedilen Toplam Tutar: 6.000.000 TL</color>\n<color=#00FFAA>\u2605 4. SEV\u0130YE
-    B\u0130TT\u0130 \u2605</color></size>"
+    Kaybedilen Toplam Tutar: 6.000.000 TL</color>\n<color=#00FFAA>* 4. SEV\u0130YE
+    B\u0130TT\u0130 *</color></size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1f62277a51ddfb54b853abb7b0b186c6, type: 2}
   m_sharedMaterial: {fileID: -6318724421844232842, guid: 1f62277a51ddfb54b853abb7b0b186c6, type: 2}
@@ -24533,14 +24533,14 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<color=#00FF88>[+ TAMAMLANDI] 1. Fon \xDCyelik ve Hesap Aktivasyonu
-    (300.000 TL)</color>\r\n<color=#00FF88>[\u2713 TAMAMLANDI] 2. \u0130htiya\xE7
-    Sahipleri \u0130lk Yard\u0131m Dilimi (350.000 TL)</color>\r\n<color=#00FF88>[\u2713
-    TAMAMLANDI] 3. VIP Futbolcu Havuzu Kat\u0131l\u0131m Pay\u0131 (400.000 TL)</color>\r\n<color=#00FF88>[\u2713
-    TAMAMLANDI] 4. Banka \xD6zel Teminat Yat\u0131r\u0131m\u0131 (450.000 TL)</color>\r\n<color=#00FF88>[\u2713
-    TAMAMLANDI] 5. Y\xFCksek Getiri (5x) Kald\u0131ra\xE7 Dilimi (500.000 TL)</color>\r\n<color=#00FF88>[\u2713
-    TAMAMLANDI] 6. Uluslararas\u0131 Fon Takas Katk\u0131s\u0131 (600.000 TL)</color>\r\n<color=#00FF88>[\u2713
-    TAMAMLANDI] 7. Ferhat Kerim & Ayla Torun Ortak Dilimi (700.000 TL)</color>\r\n<color=#00FF88>[\u2713
-    TAMAMLANDI] 8. Francesco Mesilla \xD6zel Avrupa Dilimi (800.000 TL)</color>\r\n<color=#00FF88>[\u2713
+    (300.000 TL)</color>\r\n<color=#00FF88>[+ TAMAMLANDI] 2. \u0130htiya\xE7
+    Sahipleri \u0130lk Yard\u0131m Dilimi (350.000 TL)</color>\r\n<color=#00FF88>[+
+    TAMAMLANDI] 3. VIP Futbolcu Havuzu Kat\u0131l\u0131m Pay\u0131 (400.000 TL)</color>\r\n<color=#00FF88>[+
+    TAMAMLANDI] 4. Banka \xD6zel Teminat Yat\u0131r\u0131m\u0131 (450.000 TL)</color>\r\n<color=#00FF88>[+
+    TAMAMLANDI] 5. Y\xFCksek Getiri (5x) Kald\u0131ra\xE7 Dilimi (500.000 TL)</color>\r\n<color=#00FF88>[+
+    TAMAMLANDI] 6. Uluslararas\u0131 Fon Takas Katk\u0131s\u0131 (600.000 TL)</color>\r\n<color=#00FF88>[+
+    TAMAMLANDI] 7. Ferhat Kerim & Ayla Torun Ortak Dilimi (700.000 TL)</color>\r\n<color=#00FF88>[+
+    TAMAMLANDI] 8. Francesco Mesilla \xD6zel Avrupa Dilimi (800.000 TL)</color>\r\n<color=#00FF88>[+
     TAMAMLANDI] 9. Vergi Muafiyeti ve B\xFCy\xFCk Kapan\u0131\u015F Pay\u0131 (900.000
     TL)</color>\r\n<b><color=#FFD700>[> SIRADAK\u0130 ADIM] 10. 5 Kat\u0131 Kazan\xE7
     \xC7ekim \xD6ncesi Son Yat\u0131r\u0131m \u2014 1.000.000 TL</color></b>\r\n"
@@ -25159,7 +25159,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<b>KA\xC7AK BAH\u0130S S\u0130TES\u0130 KURULUM MERKEZ\u0130
-    (PAS\u0130F GEL\u0130R G\xD6REV\u0130) \U0001F3B0</b>"
+    (PAS\u0130F GEL\u0130R G\xD6REV\u0130)</b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fe4cf4fe4247fe94f811053432c35851, type: 2}
   m_sharedMaterial: {fileID: 3757831315195123105, guid: fe4cf4fe4247fe94f811053432c35851, type: 2}
@@ -30604,8 +30604,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Yeralt\u0131 d\xFCnyas\u0131n\u0131 sarsan haber b\xFCt\xFCn kanallarda
     son dakika olarak ge\xE7iyor:\n\xDCnl\xFC mafya babas\u0131 <b><color=#FF5555>Bahaddin
-    Uman</color></b> gece yar\u0131s\u0131 d\xFCzenlenen silahl\u0131 pusuda \xF6ld\xFCr\xFCld\xFC!\n\n<color=#00FF88><b>\u2605
-    ARTIK BAHADD\u0130N UMAN'IN BASKISINDAN TAMAMEN KURTULDUN! \u2605</b></color>\nBundan
+    Uman</color></b> gece yar\u0131s\u0131 d\xFCzenlenen silahl\u0131 pusuda \xF6ld\xFCr\xFCld\xFC!\n\n<color=#00FF88><b>*
+    ARTIK BAHADD\u0130N UMAN'IN BASKISINDAN TAMAMEN KURTULDUN! *</b></color>\nBundan
     sonra 4 g\xFCnde bir mafya masas\u0131na oturmak ve pay vermek zorunda de\u011Filsin.\n\n<color=#FFAA00><b>[D\u0130KKAT]</b></color>
     Emniyetin b\xFCy\xFCk temizlik operasyonunda <b>Ka\xE7ak Bahis Siten \xE7\xF6kt\xFC</b>
     ve kapat\u0131ld\u0131 (art\u0131k pasif gelir vermeyecek). Tam bu s\u0131rada

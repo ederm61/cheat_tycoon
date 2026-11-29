@@ -1612,8 +1612,35 @@ public partial class OyunYoneticisi : MonoBehaviour
             psRt.anchoredPosition = new Vector2(0f, 10f);
             psRt.sizeDelta = new Vector2(68f, 68f);
             portreSiluetImage = psGo.GetComponent<Image>();
+            portreSiluetImage.type = Image.Type.Simple;
             portreSiluetImage.preserveAspect = true;
             portreSiluetImage.raycastTarget = false;
+
+            // Portre alanı üzerine kırpılmış tarama çizgisi overlay'i (alfa 0.12)
+            Transform pScanT = psGo.transform.Find("Portre_Tarama");
+            GameObject pScanGo = pScanT != null ? pScanT.gameObject : new GameObject("Portre_Tarama", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            if (pScanT == null) pScanGo.transform.SetParent(psGo.transform, false);
+            RectTransform pScanRt = pScanGo.GetComponent<RectTransform>();
+            pScanRt.anchorMin = Vector2.zero; pScanRt.anchorMax = Vector2.one;
+            pScanRt.offsetMin = Vector2.zero; pScanRt.offsetMax = Vector2.zero;
+            Image pScanImg = pScanGo.GetComponent<Image>();
+            pScanImg.sprite = TemaSprite.TaramaCizgisiSprite;
+            pScanImg.type = Image.Type.Tiled;
+            pScanImg.color = new Color(Tema.AnaYazi.r, Tema.AnaYazi.g, Tema.AnaYazi.b, 0.12f);
+            pScanImg.raycastTarget = false;
+
+            // Gerçek PNG yüklendiğinde de 4 köşe tarama işaretlerini koruyan katman
+            Transform pKoseT = psGo.transform.Find("Portre_KoseIsaret");
+            GameObject pKoseGo = pKoseT != null ? pKoseT.gameObject : new GameObject("Portre_KoseIsaret", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            if (pKoseT == null) pKoseGo.transform.SetParent(psGo.transform, false);
+            RectTransform pKoseRt = pKoseGo.GetComponent<RectTransform>();
+            pKoseRt.anchorMin = Vector2.zero; pKoseRt.anchorMax = Vector2.one;
+            pKoseRt.offsetMin = Vector2.zero; pKoseRt.offsetMax = Vector2.zero;
+            Image pKoseImg = pKoseGo.GetComponent<Image>();
+            pKoseImg.sprite = TemaSprite.ButonCerceveSprite;
+            pKoseImg.type = Image.Type.Sliced;
+            pKoseImg.color = new Color(Tema.AnaYazi.r, Tema.AnaYazi.g, Tema.AnaYazi.b, 0.65f);
+            pKoseImg.raycastTarget = false;
 
             Transform paT = portreCerceveObjesi.transform.Find("Portre_Ad_Text");
             GameObject paGo = paT != null ? paT.gameObject : new GameObject("Portre_Ad_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -1794,10 +1821,14 @@ public partial class OyunYoneticisi : MonoBehaviour
 
                 if (portreSiluetImage != null)
                 {
-                    Sprite hedefSp = portreSpriteOverride != null ? portreSpriteOverride : TemaSprite.SiluetSprite;
+                    Sprite ozelVeyaHavuz = portreSpriteOverride != null
+                        ? portreSpriteOverride
+                        : TemaPortre.PortreGetir(suankiKurban.kurbanTanimi);
+                    bool gercekPortre = ozelVeyaHavuz != null;
+                    Sprite hedefSp = gercekPortre ? ozelVeyaHavuz : TemaSprite.SiluetSprite;
                     if (portreSiluetImage.sprite != hedefSp) portreSiluetImage.sprite = hedefSp;
-                    portreSiluetImage.color = portreSpriteOverride != null
-                        ? Color.white
+                    portreSiluetImage.color = gercekPortre
+                        ? Tema.AnaYazi
                         : new Color(Tema.AnaYazi.r, Tema.AnaYazi.g, Tema.AnaYazi.b, 0.35f);
                 }
                 if (portreAdText != null)
@@ -11109,6 +11140,45 @@ public partial class OyunYoneticisi : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(sure);
         if (panel != null) Destroy(panel);
+    }
+
+    [ContextMenu("Portre Test: Tum Anahtarlar")]
+    private void PortreTestTumAnahtarlar()
+    {
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        sb.AppendLine("=== PORTRE TEST: RESOURCES/PORTRELER (14 ANAHTAR) ===");
+        int bulunan = 0;
+        for (int i = 0; i < TemaPortre.TumAnahtarlar.Length; i++)
+        {
+            string k = TemaPortre.TumAnahtarlar[i];
+            Sprite sp = TemaPortre.AnahtardanYukle(k);
+            bool varMi = sp != null;
+            if (varMi) bulunan++;
+            sb.AppendLine("  " + k + " -> " + (varMi ? "BULUNDU" : "EKSIK (siluet fallback)"));
+        }
+        sb.AppendLine("Toplam bulunan: " + bulunan + "/" + TemaPortre.TumAnahtarlar.Length);
+
+        sb.AppendLine("=== ORNEK 12 KURBAN ESLEMESI ===");
+        string[] ornekler = new string[]
+        {
+            "Emekli Memur Osman Bey(65)",
+            "Üniversite Öğrencisi Tuncer(23)",
+            "Sekreter Dürdane Hanım(29)",
+            "Ev Hanımı Safiye Hanım (52)",
+            "Holding Patronu Servet Bey (58)",
+            "Defne Karahan (29)",
+            "Influencer Melis (26)",
+            "Sosyetik Modacı Çağla (41)",
+            "Fabrikatör Orhan Bey (47)",
+            "Yat Brokerı Aylin Hanım (38)",
+            "Emekli Mualla Hanım (67)",
+            "Emekli Öğretmen Nermin Hanım (64)"
+        };
+        for (int i = 0; i < ornekler.Length; i++)
+        {
+            sb.AppendLine("  " + ornekler[i] + " => " + TemaPortre.AnahtarBul(ornekler[i]));
+        }
+        Debug.Log(sb.ToString());
     }
 #endif
 }
