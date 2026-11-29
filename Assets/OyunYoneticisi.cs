@@ -5594,7 +5594,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             kutuRt.anchorMin = new Vector2(0.5f, 0.5f);
             kutuRt.anchorMax = new Vector2(0.5f, 0.5f);
             kutuRt.pivot = new Vector2(0.5f, 0.5f);
-            kutuRt.anchoredPosition = new Vector2(0f, -24f);
+            kutuRt.anchoredPosition = Vector2.zero;
             kutuRt.sizeDelta = new Vector2(720f, 410f);
             Tema.PanelStili2(kutuGo, vurguRengi);
             Image kutuImg = kutuGo.GetComponent<Image>();
@@ -5611,7 +5611,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             durumRt.anchorMin = new Vector2(0.5f, 0.5f);
             durumRt.anchorMax = new Vector2(0.5f, 0.5f);
             durumRt.pivot = new Vector2(0.5f, 0.5f);
-            durumRt.anchoredPosition = new Vector2(0f, 160f);
+            durumRt.anchoredPosition = new Vector2(0f, 182f);
             durumRt.sizeDelta = new Vector2(660f, 20f);
             TextMeshProUGUI durumTmp = durumGo.GetComponent<TextMeshProUGUI>();
             Tema.MetinStili(durumTmp, false);
@@ -5643,11 +5643,11 @@ public partial class OyunYoneticisi : MonoBehaviour
             mesajRt.anchorMin = new Vector2(0.5f, 0.5f);
             mesajRt.anchorMax = new Vector2(0.5f, 0.5f);
             mesajRt.pivot = new Vector2(0.5f, 0.5f);
-            mesajRt.anchoredPosition = new Vector2(0f, 44f);
-            mesajRt.sizeDelta = new Vector2(660f, 196f);
+            mesajRt.anchoredPosition = new Vector2(0f, 68f);
+            mesajRt.sizeDelta = new Vector2(660f, 190f);
             TextMeshProUGUI mesajTmp = mesajGo.GetComponent<TextMeshProUGUI>();
             Tema.MetinStili(mesajTmp, false);
-            mesajTmp.color = Tema.AnaYazi;
+            mesajTmp.color = vurguRengi;
             mesajTmp.alignment = TextAlignmentOptions.Center;
             mesajTmp.textWrappingMode = TextWrappingModes.Normal;
             mesajTmp.overflowMode = TextOverflowModes.Truncate;

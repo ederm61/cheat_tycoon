@@ -31,6 +31,7 @@ public partial class OyunYoneticisi
     private GameObject ayarlarCanvasObjesi;
     private GameObject ayarlarPaneli;
     private GameObject anaMenuAyarlarButonuObjesi;
+    private GameObject anaMenuOyundanCikButonuObjesi;
 
     private Slider sliderAnaSes;
     private Slider sliderMuzik;
@@ -488,6 +489,36 @@ public partial class OyunYoneticisi
             pos, size, Tema.Rol.Normal, out _);
         btn.onClick.AddListener(() => AyarlarPaneliniAc(false));
         anaMenuAyarlarButonuObjesi = btn.gameObject;
+
+        // Oyundan Çık butonu (Ayarlar butonunun 12 px altında)
+        Transform mevcutCik = hedefParent.Find("Button_AnaMenuOyundanCik");
+        if (mevcutCik != null)
+        {
+            anaMenuOyundanCikButonuObjesi = mevcutCik.gameObject;
+            Button cikBtnMevcut = anaMenuOyundanCikButonuObjesi.GetComponent<Button>();
+            if (cikBtnMevcut != null)
+            {
+                Tema.ButonStili2(cikBtnMevcut, Tema.Rol.Tehlike);
+                cikBtnMevcut.onClick = new Button.ButtonClickedEvent();
+                cikBtnMevcut.onClick.AddListener(OyundanCik);
+            }
+        }
+        else
+        {
+            Vector2 cikPos = new Vector2(pos.x, pos.y - size.y - 12f);
+            Button cikBtn = AyarButonOlustur(hedefParent, "Button_AnaMenuOyundanCik", "Oyundan Çık",
+                cikPos, size, Tema.Rol.Tehlike, out _);
+            cikBtn.onClick.AddListener(OyundanCik);
+            anaMenuOyundanCikButonuObjesi = cikBtn.gameObject;
+        }
+    }
+
+    public void OyundanCik()
+    {
+        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
     }
 
     private Slider AyarSliderSatiriOlustur(Transform parent, string adEk, string etiket, float yPos, out TMP_Text yuzdeText)
