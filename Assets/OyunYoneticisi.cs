@@ -349,6 +349,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         Tema.BarStili(mutlulukBari, mutluluk, true);
         atmosferAcik = PlayerPrefs.GetInt(PREF_ATMOSFER_ACIK, 1) == 1;
         Tema2Adim3Hazirla();
+        AyarlarVeDuraklatmaHazirla();
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (rehberGrubu != null) rehberGrubu.SetActive(false);
         if (yakalandinPaneli != null) yakalandinPaneli.SetActive(false);
@@ -1387,6 +1388,13 @@ public partial class OyunYoneticisi : MonoBehaviour
             atmosferKatmaniObjesi.SetActive(atmosferAcik);
         if (atmosferMenuObjesi != null && atmosferMenuObjesi.activeSelf != atmosferAcik)
             atmosferMenuObjesi.SetActive(atmosferAcik);
+
+        AyarlarVeDuraklatmaGuncelle();
+        if (oyunDuraklatildi)
+        {
+            Tema2Adim3Guncelle();
+            return;
+        }
 
         if (oyunBittiMi || (anaMenuGrubu != null && anaMenuGrubu.activeSelf))
         {
@@ -5417,6 +5425,7 @@ public partial class OyunYoneticisi : MonoBehaviour
 
     private void OyunBittiEkraniGoster(string baslik, string aciklama, bool finalSonuMu = false)
     {
+        DuraklatmaVeAyarlariKapatSifirla();
         oyunBittiMi = true;
         if (finalSonuMu && !testModuAktif) KayitSil();
 
@@ -11004,6 +11013,7 @@ public partial class OyunYoneticisi : MonoBehaviour
 
     public void AnaMenuyeDon()
     {
+        DuraklatmaVeAyarlariKapatSifirla();
         StopAllCoroutines();
         if (ersanSecilSonucPaneli != null) ersanSecilSonucPaneli.SetActive(false);
         if (yakalandinPaneli != null) yakalandinPaneli.SetActive(false);
