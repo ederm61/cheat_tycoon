@@ -5552,14 +5552,15 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         if (yakalandinPaneli != null)
         {
-            // Panel içindeki diğer tüm kardeş objeleri kapat (Operasyon Merkezi, rüşvet/bağış butonları vb.)
+            // Panel içindeki diğer tüm kardeş objeleri kapat (Atmosfer_Katmani hariç)
             Transform parent = yakalandinPaneli.transform.parent;
             if (parent != null)
             {
                 for (int i = 0; i < parent.childCount; i++)
                 {
                     Transform sibling = parent.GetChild(i);
-                    if (sibling != yakalandinPaneli.transform)
+                    if (sibling != yakalandinPaneli.transform &&
+                        (atmosferKatmaniObjesi == null || sibling != atmosferKatmaniObjesi.transform))
                     {
                         sibling.gameObject.SetActive(false);
                     }
@@ -5567,72 +5568,130 @@ public partial class OyunYoneticisi : MonoBehaviour
             }
 
             yakalandinPaneli.transform.SetAsLastSibling();
+            if (atmosferKatmaniObjesi != null && atmosferKatmaniObjesi.transform.parent == parent)
+                atmosferKatmaniObjesi.transform.SetAsLastSibling();
             yakalandinPaneli.SetActive(true);
 
-            // Renk ayarı: Tebrikler ise koyu yeşil, yakalandın/delirdin ise kırmızı
+            bool zaferMi = baslik.Contains("TEBRİKLER");
+            Color vurguRengi = zaferMi ? Tema.AnaYazi : Tema.Tehlike;
+            string baslikHex = zaferMi ? Tema.HEX_ANA : Tema.HEX_TEHLIKE;
+
+            // Tam ekran koyu terminal zemini (#0A0F0A)
             Image panelImg = yakalandinPaneli.GetComponent<Image>();
             if (panelImg != null)
             {
-                if (baslik.Contains("TEBRİKLER"))
-                    panelImg.color = new Color(0.12f, 0.45f, 0.22f, 1f);
-                else
-                    panelImg.color = new Color(0.78f, 0.066f, 0.066f, 1f);
+                panelImg.sprite = null;
+                panelImg.color = Tema.Zemin;
             }
 
-            // Panel içindeki Text veya TMP bileşenini bulup ekrana taşmadan sığacak şekilde ayarla
-            Text legacyTxt = yakalandinPaneli.GetComponentInChildren<Text>();
-            if (legacyTxt != null && (legacyTxt.transform.parent == yakalandinPaneli.transform || legacyTxt.name != "Text"))
+            // Ortalanmış Tema 2.0 terminal çerçeve kutusu (720x410)
+            Transform kutuT = yakalandinPaneli.transform.Find("OyunSonu_Kutu");
+            GameObject kutuGo = kutuT != null
+                ? kutuT.gameObject
+                : new GameObject("OyunSonu_Kutu", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            if (kutuT == null) kutuGo.transform.SetParent(yakalandinPaneli.transform, false);
+            RectTransform kutuRt = kutuGo.GetComponent<RectTransform>();
+            kutuRt.anchorMin = new Vector2(0.5f, 0.5f);
+            kutuRt.anchorMax = new Vector2(0.5f, 0.5f);
+            kutuRt.pivot = new Vector2(0.5f, 0.5f);
+            kutuRt.anchoredPosition = new Vector2(0f, -24f);
+            kutuRt.sizeDelta = new Vector2(720f, 410f);
+            Tema.PanelStili2(kutuGo, vurguRengi);
+            Image kutuImg = kutuGo.GetComponent<Image>();
+            if (kutuImg != null) kutuImg.raycastTarget = false;
+            kutuGo.transform.SetAsFirstSibling();
+
+            // Üst terminal durum etiketi
+            Transform durumT = yakalandinPaneli.transform.Find("OyunSonu_Durum_Text");
+            GameObject durumGo = durumT != null
+                ? durumT.gameObject
+                : new GameObject("OyunSonu_Durum_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            if (durumT == null) durumGo.transform.SetParent(yakalandinPaneli.transform, false);
+            RectTransform durumRt = durumGo.GetComponent<RectTransform>();
+            durumRt.anchorMin = new Vector2(0.5f, 0.5f);
+            durumRt.anchorMax = new Vector2(0.5f, 0.5f);
+            durumRt.pivot = new Vector2(0.5f, 0.5f);
+            durumRt.anchoredPosition = new Vector2(0f, 160f);
+            durumRt.sizeDelta = new Vector2(660f, 20f);
+            TextMeshProUGUI durumTmp = durumGo.GetComponent<TextMeshProUGUI>();
+            Tema.MetinStili(durumTmp, false);
+            durumTmp.color = zaferMi ? Tema.SolukYazi : new Color(Tema.Tehlike.r, Tema.Tehlike.g, Tema.Tehlike.b, 0.85f);
+            durumTmp.enableAutoSizing = true;
+            durumTmp.fontSizeMin = 8f;
+            durumTmp.fontSizeMax = 10f;
+            durumTmp.alignment = TextAlignmentOptions.Center;
+            durumTmp.raycastTarget = false;
+            durumTmp.text = zaferMi
+                ? "// SESSION_COMPLETE // STATUS: SUCCESS"
+                : "// SYSTEM_HALT // STATUS: TERMINATED";
+
+            // Sahnedeki eski legacy ana mesaj Text'i varsa gizle (IBM Plex Mono TMP kullanılacak)
+            Text[] legacyMetinler = yakalandinPaneli.GetComponentsInChildren<Text>(true);
+            for (int i = 0; i < legacyMetinler.Length; i++)
             {
-                RectTransform ltRt = legacyTxt.GetComponent<RectTransform>();
-                if (ltRt != null)
-                {
-                    ltRt.anchorMin = new Vector2(0.5f, 0.5f);
-                    ltRt.anchorMax = new Vector2(0.5f, 0.5f);
-                    ltRt.pivot = new Vector2(0.5f, 0.5f);
-                    ltRt.anchoredPosition = new Vector2(0f, 36f);
-                    ltRt.sizeDelta = new Vector2(680f, 235f);
-                }
-                legacyTxt.alignment = TextAnchor.MiddleCenter;
-                legacyTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
-                legacyTxt.verticalOverflow = VerticalWrapMode.Truncate;
-                legacyTxt.resizeTextForBestFit = true;
-                legacyTxt.resizeTextMinSize = 12;
-                legacyTxt.resizeTextMaxSize = 24;
-                legacyTxt.text = baslik + "\n\n" + aciklama;
+                if (legacyMetinler[i] != null && legacyMetinler[i].GetComponentInParent<Button>() == null)
+                    legacyMetinler[i].gameObject.SetActive(false);
             }
 
-            TMP_Text tmpTxt = yakalandinPaneli.GetComponentInChildren<TMP_Text>();
-            if (tmpTxt != null)
-            {
-                RectTransform ttRt = tmpTxt.GetComponent<RectTransform>();
-                if (ttRt != null)
-                {
-                    ttRt.anchorMin = new Vector2(0.5f, 0.5f);
-                    ttRt.anchorMax = new Vector2(0.5f, 0.5f);
-                    ttRt.pivot = new Vector2(0.5f, 0.5f);
-                    ttRt.anchoredPosition = new Vector2(0f, 36f);
-                    ttRt.sizeDelta = new Vector2(680f, 235f);
-                }
-                tmpTxt.alignment = TextAlignmentOptions.Center;
-                tmpTxt.textWrappingMode = TextWrappingModes.Normal;
-                tmpTxt.overflowMode = TextOverflowModes.Truncate;
-                tmpTxt.enableAutoSizing = true;
-                tmpTxt.fontSizeMin = 12f;
-                tmpTxt.fontSizeMax = 24f;
-                tmpTxt.text = "<b><color=white>" + baslik + "</color></b>\n\n" + aciklama;
-            }
+            // Tema 2.0 IBM Plex Mono ana oyun sonu metni
+            Transform mesajT = yakalandinPaneli.transform.Find("OyunSonu_Mesaj_Text");
+            GameObject mesajGo = mesajT != null
+                ? mesajT.gameObject
+                : new GameObject("OyunSonu_Mesaj_Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            if (mesajT == null) mesajGo.transform.SetParent(yakalandinPaneli.transform, false);
+            RectTransform mesajRt = mesajGo.GetComponent<RectTransform>();
+            mesajRt.anchorMin = new Vector2(0.5f, 0.5f);
+            mesajRt.anchorMax = new Vector2(0.5f, 0.5f);
+            mesajRt.pivot = new Vector2(0.5f, 0.5f);
+            mesajRt.anchoredPosition = new Vector2(0f, 44f);
+            mesajRt.sizeDelta = new Vector2(660f, 196f);
+            TextMeshProUGUI mesajTmp = mesajGo.GetComponent<TextMeshProUGUI>();
+            Tema.MetinStili(mesajTmp, false);
+            mesajTmp.color = Tema.AnaYazi;
+            mesajTmp.alignment = TextAlignmentOptions.Center;
+            mesajTmp.textWrappingMode = TextWrappingModes.Normal;
+            mesajTmp.overflowMode = TextOverflowModes.Truncate;
+            mesajTmp.enableAutoSizing = true;
+            mesajTmp.fontSizeMin = 11f;
+            mesajTmp.fontSizeMax = 20f;
+            mesajTmp.raycastTarget = false;
+            mesajTmp.text = "<size=130%><b><color=" + baslikHex + ">" + baslik + "</color></b></size>\n\n" + aciklama;
 
-            // Yeniden Başlat butonunun yazısını ayarla
+            // Yeniden Başlat butonunu Tema 2.0 stiline uyarla
             Transform btn = yakalandinPaneli.transform.Find("Button_YenidenBaslat");
             if (btn != null)
             {
-                Text btnText = btn.GetComponentInChildren<Text>();
+                Button btnComp = btn.GetComponent<Button>();
+                Tema.Rol btnRol = zaferMi ? Tema.Rol.Vurgu : Tema.Rol.Tehlike;
+                Color btnYaziRengi = zaferMi ? Tema.VurguAmber : Tema.Tehlike;
+                if (btnComp != null) Tema.ButonStili2(btnComp, btnRol);
+
+                string btnEtiket = zaferMi ? "TEKRAR OYNA" : "YENİDEN DENE";
+                TMP_Text btnTmp = btn.GetComponentInChildren<TMP_Text>(true);
+                if (btnTmp != null) btnTmp.text = btnEtiket;
+                Text btnText = btn.GetComponentInChildren<Text>(true);
                 if (btnText != null)
                 {
-                    btnText.text = baslik.Contains("TEBRİKLER") ? "TEKRAR OYNA" : "YENİDEN DENE";
+                    btnText.text = btnEtiket;
+                    btnText.color = btnYaziRengi;
+                    btnText.fontStyle = FontStyle.Bold;
                 }
             }
+
             GameOverDevamEtButonunuGuncelle(finalSonuMu);
+
+            // Son Kayıttan Devam Et butonunu da Tema 2.0 stiline uyarla
+            if (gameOverDevamEtButonuObjesi != null)
+            {
+                Button devComp = gameOverDevamEtButonuObjesi.GetComponent<Button>();
+                if (devComp != null) Tema.ButonStili2(devComp, Tema.Rol.Vurgu);
+                Text devLeg = gameOverDevamEtButonuObjesi.GetComponentInChildren<Text>(true);
+                if (devLeg != null)
+                {
+                    devLeg.color = Tema.VurguAmber;
+                    devLeg.fontStyle = FontStyle.Bold;
+                }
+            }
         }
     }
 
@@ -8161,7 +8220,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                         "Kuveyt ve Katar büyükelçiliklerine resmi yazı yazıp akreditasyon puanınızın düştüğünü şeffafça hemen bildirin.",
                         "Eksik altı puanı JCI Dijital Hasta Güvenliği modülüyle bugün tamamlayıp VIP havuzda kalın.", 3,
                         "Fast-Track Dijital Hasta Güvenliği Modülü mü? Bugün 100 puana çıkıp havuzda kalacaksak hemen yapalım!",
-                        "6 ay hasta kabul etmemek veya elçiliğe puan düştü demek intihar olur!"),
+                        "6 ay hasta kabul etmemek veya elçiliğe puan düştü demek kliniğin sonu olur!"),
                     AsamaOlustur("Peki bu Fast-Track modülünü hastanenin kalite direktörüne devredeyim, haftaya inceleyip onaylasın mı?",
                         "Evet, kalite direktörünüz iki hafta içinde teknik şartnameyi okuyup yönetim kuruluna sunsun, bekleriz.",
                         "Körfez VIP listesi bu gece güncelleniyor; haftaya kalırsa kontenjanınız Nişantaşı'ndaki rakip gruba aktarılır.",
@@ -10045,7 +10104,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             OyunBittiEkraniGoster(
                 "OYUN BİTTİ",
                 "Defne: \"" + asama.basarisizTepki + "\"\n\n" +
-                "Onu tavlayamadın... Mutluluk durumun %0'a düştü ve karakterin bu acıya dayanamayıp kendini öldürdü.\n\nOyun Bitti!"
+                "Onu tavlayamadın... Mutluluk durumun %0'a düştü. Defne seni bir daha görmek istemediğini söyleyip hayatından çıktı, geriye pişmanlık ve boşluk kaldı.\n\nOyun Bitti!"
             );
         }
     }
