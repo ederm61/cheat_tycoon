@@ -351,6 +351,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         Tema2Adim3Hazirla();
         SesYoneticisi.Baslat(transform);
         AyarlarVeDuraklatmaHazirla();
+        RehberMetniniGuncelle();
         SesYoneticisi.MuzikGecis("muzik_menu");
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (rehberGrubu != null) rehberGrubu.SetActive(false);
@@ -1376,13 +1377,74 @@ public partial class OyunYoneticisi : MonoBehaviour
     {
         if (rehberGrubu != null)
         {
-            if (durum) rehberGrubu.transform.SetAsLastSibling();
+            if (durum)
+            {
+                RehberMetniniGuncelle();
+                rehberGrubu.transform.SetAsLastSibling();
+            }
             rehberGrubu.SetActive(durum);
         }
         else
         {
             Debug.LogError("Rehber grubu kutusu GameManager'da atanmamış!");
         }
+    }
+
+    private void RehberMetniniGuncelle()
+    {
+        if (rehberGrubu == null) return;
+
+        Transform txtT = rehberGrubu.transform.Find("Bilgi_Panel/Text (TMP)");
+        TMP_Text rehberTmp = txtT != null ? txtT.GetComponent<TMP_Text>() : null;
+        if (rehberTmp == null)
+        {
+            TMP_Text[] tumTmp = rehberGrubu.GetComponentsInChildren<TMP_Text>(true);
+            for (int i = 0; i < tumTmp.Length; i++)
+            {
+                if (tumTmp[i] != null && tumTmp[i].GetComponentInParent<Button>() == null)
+                {
+                    rehberTmp = tumTmp[i];
+                    break;
+                }
+            }
+        }
+        if (rehberTmp == null) return;
+
+        RectTransform rt = rehberTmp.GetComponent<RectTransform>();
+        if (rt != null)
+        {
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(0f, 34f);
+            rt.sizeDelta = new Vector2(720f, 440f);
+        }
+
+        Tema.MetinStili(rehberTmp, false);
+        rehberTmp.color = Tema.AnaYazi;
+        rehberTmp.enableAutoSizing = true;
+        rehberTmp.fontSizeMin = 10f;
+        rehberTmp.fontSizeMax = 13.5f;
+        rehberTmp.alignment = TextAlignmentOptions.TopLeft;
+        rehberTmp.textWrappingMode = TextWrappingModes.Normal;
+        rehberTmp.overflowMode = TextOverflowModes.Truncate;
+        rehberTmp.raycastTarget = false;
+        rehberTmp.text =
+            "<color=#33FF66><b>[ CHEAT TYCOON // OPERASYON REHBERİ ]</b></color>\n" +
+            "<color=#2E9E4F>Bu oyun tamamen kurgusal bir strateji ve karar simülasyonudur; gerçek hayatta dolandırıcılık suçtur.</color>\n\n" +
+            "<color=#FFB000><b>1. NASIL OYNANIR?</b></color>\n" +
+            "- Her kurbanın konuşmasını, profilini ve zayıf noktasını dikkatle oku; üç yöntemden (<b>Hediye/SMS</b>, <b>Banka/Kredi</b>, <b>Polis/Savcı</b>) en uygun olanını seç.\n" +
+            "- Kurbanı ikna ettiğinde isteyeceğin tutarı belirle. Kurbanın bütçesini aşırı zorlarsan şüphelenir ve işlem başarısız olur.\n\n" +
+            "<color=#FFB000><b>2. RİSK, MUTLULUK VE SAYGINLIK</b></color>\n" +
+            "- <b>Risk:</b> Yanlış seçim ve açgözlü talepler riski artırır. Risk yükseldikçe yakalanma sorgusu ihtimali artar; <b>Rüşvet</b> ile riski düşürebilirsin.\n" +
+            "- <b>Mutluluk:</b> %0'a düşerse oyunu kaybedersin. <b>Bağış</b>, <b>Lüks Market</b> (Ev/Araba) ve <b>Defne</b> etkinlikleriyle mutluluğunu dengede tut.\n" +
+            "- <b>Saygınlık:</b> İlerleyen seviyelerde bağışlarla yükselir ve final aşamalarının kilidini açar.\n\n" +
+            "<color=#FFB000><b>3. GELİŞİM, EKİP VE 10 SEVİYELİK HİKAYE</b></color>\n" +
+            "- <b>Market & Envanter:</b> VPN, Ses Değiştirici, Kurban Listesi ve Kaçak Bahis gibi araçlarla operasyonlarını güçlendir.\n" +
+            "- <b>Çoklu Hat:</b> 2. seviyeden itibaren aynı anda 3 hedefe kadar yönetebilir; ileri seviyelerde mafya pazarlığı, yatırım fonu, çaylak ekibi, Ponzi sistemi ve canlı TV sınavıyla büyük finale ulaşabilirsin.\n\n" +
+            "<color=#33E0E0><b>4. KONTROLLER VE KAYIT</b></color>\n" +
+            "- <b>ESC:</b> Oyunu duraklatır; ses, tam ekran ve tarama çizgileri ayarlarına erişebilirsin.\n" +
+            "- <b>Otomatik Kayıt:</b> İlerlemen kritik noktalarda otomatik kaydedilir; ana menüdeki <b>Devam Et</b> ile kaldığın yerden sürdürebilirsin.";
     }
 
     void Update()
@@ -1995,7 +2057,7 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         if (zorla || Mathf.Abs(mutluluk - sonMutluluk) > 0.01f)
         {
-            if (mutlulukText != null) mutlulukText.text = "Mutluluk: %" + (int)mutluluk;
+            if (mutlulukText != null) mutlulukText.text = "Mutluluk";
             if (mutlulukBari == null || mutlulukYuzdeText == null) RiskYuzdeVeMutlulukBariniHazirla();
             if (mutlulukBari != null)
             {
@@ -2018,7 +2080,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                 Tema.BarStili(riskSlideri, riskSeviyesi, false);
             }
             if (riskEtiketText == null) RiskEtiketiniHazirla();
-            if (riskEtiketText != null) riskEtiketText.text = "Risk: %" + Mathf.RoundToInt(riskSeviyesi);
+            if (riskEtiketText != null) riskEtiketText.text = "Risk";
             if (riskYuzdeText == null) RiskYuzdeVeMutlulukBariniHazirla();
             if (riskYuzdeText != null)
             {
