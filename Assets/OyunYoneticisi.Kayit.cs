@@ -561,6 +561,7 @@ public partial class OyunYoneticisi
         // Mevcut oyun durumunu ve panelleri temizle (YeniKurbanGetir çağırmadan; testModuAktif = false yapılır)
         OyunDurumunuVePanelleriSifirla();
         KayitVerisiniUygula(veri);
+        SesYoneticisi.MuzikGecis("muzik_oyun");
 
         if (ucuncuSeviyeAktif || sekizinciSeviyeAktif || dokuzuncuSeviyeAktif || onuncuSeviyeAktif)
         {

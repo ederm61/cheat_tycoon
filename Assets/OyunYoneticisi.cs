@@ -351,6 +351,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         Tema2Adim3Hazirla();
         SesYoneticisi.Baslat(transform);
         AyarlarVeDuraklatmaHazirla();
+        SesYoneticisi.MuzikGecis("muzik_menu");
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (rehberGrubu != null) rehberGrubu.SetActive(false);
         if (yakalandinPaneli != null) yakalandinPaneli.SetActive(false);
@@ -1366,6 +1367,7 @@ public partial class OyunYoneticisi : MonoBehaviour
     public void OyunuBaslat()
     {
         OyunDurumunuVePanelleriSifirla();
+        SesYoneticisi.MuzikGecis("muzik_oyun");
         UIGuncelle(true);
         YeniKurbanGetir();
     }
@@ -5441,6 +5443,7 @@ public partial class OyunYoneticisi : MonoBehaviour
     {
         DuraklatmaVeAyarlariKapatSifirla();
         oyunBittiMi = true;
+        SesYoneticisi.MuzikDurdur(1f);
         SesYoneticisi.Cal(finalSonuMu ? "onay" : "oyun_sonu");
         if (finalSonuMu && !testModuAktif) KayitSil();
 
@@ -11035,6 +11038,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (anaMenuGrubu != null) anaMenuGrubu.SetActive(true);
         AnaMenuKayitArayuzunuGuncelle();
+        SesYoneticisi.MuzikGecis("muzik_menu");
     }
 
     // Sahnedeki eski butonlar için geriye dönük uyumluluk

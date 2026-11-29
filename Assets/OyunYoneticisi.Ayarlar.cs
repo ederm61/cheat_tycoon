@@ -51,6 +51,7 @@ public partial class OyunYoneticisi
         {
             oyunDuraklatildi = false;
             Time.timeScale = 1f;
+            SesYoneticisi.MuzikDuraklatmaAyarla(false);
         }
     }
 
@@ -121,6 +122,7 @@ public partial class OyunYoneticisi
 
         oyunDuraklatildi = true;
         Time.timeScale = 0f;
+        SesYoneticisi.MuzikDuraklatmaAyarla(true);
         duraklatmaPaneli.SetActive(true);
         duraklatmaPaneli.transform.SetAsLastSibling();
     }
@@ -132,6 +134,7 @@ public partial class OyunYoneticisi
         if (duraklatmaPaneli != null) duraklatmaPaneli.SetActive(false);
         oyunDuraklatildi = false;
         Time.timeScale = 1f;
+        SesYoneticisi.MuzikDuraklatmaAyarla(false);
     }
 
     /// <summary>
@@ -144,6 +147,7 @@ public partial class OyunYoneticisi
         if (duraklatmaPaneli != null) duraklatmaPaneli.SetActive(false);
         oyunDuraklatildi = false;
         Time.timeScale = 1f;
+        SesYoneticisi.MuzikDuraklatmaAyarla(false);
     }
 
     private void DuraklatmadanAnaMenuyeDon()
