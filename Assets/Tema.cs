@@ -163,6 +163,7 @@ public static class Tema
             tmp.fontSizeMax = Mathf.Max(8f, mevcutMax);
             tmp.overflowMode = TextOverflowModes.Truncate;
         }
+        SesYoneticisi.ButonaTikSesiBagla(b);
     }
 
     /// <summary>
@@ -459,6 +460,7 @@ public static class Tema
             tmp.fontSizeMax = Mathf.Max(8f, mevcutMax);
             tmp.overflowMode = TextOverflowModes.Truncate;
         }
+        SesYoneticisi.ButonaTikSesiBagla(b);
     }
 
     /// <summary>

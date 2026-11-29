@@ -349,6 +349,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         Tema.BarStili(mutlulukBari, mutluluk, true);
         atmosferAcik = PlayerPrefs.GetInt(PREF_ATMOSFER_ACIK, 1) == 1;
         Tema2Adim3Hazirla();
+        SesYoneticisi.Baslat(transform);
         AyarlarVeDuraklatmaHazirla();
         if (oyunIciGrubu != null) oyunIciGrubu.SetActive(false);
         if (rehberGrubu != null) rehberGrubu.SetActive(false);
@@ -3127,6 +3128,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         else
         {
             // İkna olmadı! Risk artar ve yakalanma riski kontrol edilir
+            SesYoneticisi.Cal("hata");
             riskSeviyesi += 15f;
             UIGuncelle(true);
 
@@ -3204,6 +3206,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         else
         {
             // Yanlış seçim yapıldı!
+            SesYoneticisi.Cal("hata");
             SecenekButonlariniGizle();
             riskSeviyesi += 20f;
             mutluluk -= 10f;
@@ -3500,6 +3503,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             }
 
             SucIsle(5f + miktarRiski, netEklenecekGelir, -10f);
+            SesYoneticisi.Cal("onay");
 
             // Eğer Kaçak Bahis Sitesi kurulduysa (ve 4. seviyede çökmediyse) her başarılı dolandırıcılık işleminde ekstra pasif gelir kasaya eklenir!
             string pasifGelirNotu = "";
@@ -3531,6 +3535,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         else
         {
             // Kurban aşırı miktardan şüphelendi ve parayı vermeyi reddetti!
+            SesYoneticisi.Cal("hata");
             riskSeviyesi += 20f;
             mutluluk -= 5f;
             UIGuncelle(true);
@@ -4477,6 +4482,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             para -= BAHIS_SUNUCU_FIYAT;
             bahisSunucuAlindi = true;
+            SesYoneticisi.Cal("onay");
             UIGuncelle(true);
             KacakBahisPaneliniGuncelle();
             EnvanterGuncelle();
@@ -4496,6 +4502,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             para -= BAHIS_EKIPMAN_FIYAT;
             bahisEkipmanAlindi = true;
+            SesYoneticisi.Cal("onay");
             UIGuncelle(true);
             KacakBahisPaneliniGuncelle();
             EnvanterGuncelle();
@@ -4515,6 +4522,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             para -= BAHIS_REKLAM_FIYAT;
             bahisReklamAlindi = true;
+            SesYoneticisi.Cal("onay");
             kacakBahisSitesiKuruldu = true;
             UIGuncelle(true);
             KacakBahisPaneliniGuncelle();
@@ -4829,6 +4837,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             para -= evKira;
             evAlindi = true;
+            SesYoneticisi.Cal("onay");
             sonLuksMutlulukGunu = suankiGun;
             UIGuncelle(true);
             MarketButonlariniGuncelle();
@@ -4861,6 +4870,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             para -= arabaFiyat;
             arabaAlindi = true;
+            SesYoneticisi.Cal("onay");
             sonLuksMutlulukGunu = suankiGun;
             UIGuncelle(true);
             MarketButonlariniGuncelle();
@@ -4914,6 +4924,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             para -= vpnFiyat;
             vpnAlindi = true;
+            SesYoneticisi.Cal("onay");
             vpnKalanKurban = MAX_GELISTIRME_HAKKI;
             UIGuncelle(true);
             MarketButonlariniGuncelle();
@@ -4939,6 +4950,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             para -= sesDegistiriciFiyat;
             sesDegistiriciAlindi = true;
+            SesYoneticisi.Cal("onay");
             sesDegistiriciKalanKurban = MAX_GELISTIRME_HAKKI;
             UIGuncelle(true);
             MarketButonlariniGuncelle();
@@ -4953,6 +4965,7 @@ public partial class OyunYoneticisi : MonoBehaviour
 
     public void YetersizBakiyeUyarisiGoster(float gerekenMiktar)
     {
+        SesYoneticisi.Cal("hata");
         if (oyunIciGrubu == null) return;
 
         if (yetersizBakiyeUyariObjesi == null)
@@ -5367,6 +5380,7 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         para -= enerjiUcreti;
         bugunEnerjiIcecegiBonusEvent++;
+        SesYoneticisi.Cal("onay");
         mutluluk = Mathf.Clamp(mutluluk - 10f, 0f, 100f);
 
         sonGelistirmeBildirimi +=
@@ -5427,6 +5441,7 @@ public partial class OyunYoneticisi : MonoBehaviour
     {
         DuraklatmaVeAyarlariKapatSifirla();
         oyunBittiMi = true;
+        SesYoneticisi.Cal(finalSonuMu ? "onay" : "oyun_sonu");
         if (finalSonuMu && !testModuAktif) KayitSil();
 
         // Ekranda kalan diğer tüm buton ve panelleri tamamen gizle

@@ -210,6 +210,7 @@ public partial class OyunYoneticisi
     private void MuzikSesiDegisti(float deger)
     {
         MuzikSeviyesi = Mathf.Clamp01(deger);
+        SesYoneticisi.MuzikSeviyesiniGuncelle();
         PlayerPrefs.SetFloat(PREF_SES_MUZIK, MuzikSeviyesi);
         PlayerPrefs.Save();
         if (textMuzikYuzde != null)
@@ -405,6 +406,7 @@ public partial class OyunYoneticisi
 
         sliderEfekt = AyarSliderSatiriOlustur(kutu.transform, "Efekt", "Efekt", 20f, out textEfektYuzde);
         sliderEfekt.onValueChanged.AddListener(EfektSesiDegisti);
+        SesYoneticisi.EfektSliderOnizlemeBagla(sliderEfekt);
 
         // Tam Ekran aç/kapa
         AyarMetinOlustur(kutu.transform, "Ayar_TamEkran_Etiket", "Tam Ekran",
