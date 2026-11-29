@@ -33,6 +33,7 @@ public partial class OyunYoneticisi : MonoBehaviour
     private TextMeshProUGUI diyalogImlecText;
     private GameObject portreCerceveObjesi;
     private Button portreButonu;
+    private const float PORTRE_TARAMA_ALFA = 0.06f;
     private Image portreSiluetImage;
     private TextMeshProUGUI portreAdText;
     private TextMeshProUGUI portreDetayText;
@@ -1594,8 +1595,8 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (peT == null) peGo.transform.SetParent(portreCerceveObjesi.transform, false);
             RectTransform peRt = peGo.GetComponent<RectTransform>();
             peRt.anchorMin = new Vector2(0.5f, 0.5f); peRt.anchorMax = new Vector2(0.5f, 0.5f); peRt.pivot = new Vector2(0.5f, 0.5f);
-            peRt.anchoredPosition = new Vector2(0f, 54f);
-            peRt.sizeDelta = new Vector2(104f, 12f);
+            peRt.anchoredPosition = new Vector2(0f, 56.5f);
+            peRt.sizeDelta = new Vector2(104f, 11f);
             TextMeshProUGUI peTmp = peGo.GetComponent<TextMeshProUGUI>();
             Tema.MetinStili(peTmp, false);
             peTmp.color = Tema.SolukYazi;
@@ -1609,14 +1610,14 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (psT == null) psGo.transform.SetParent(portreCerceveObjesi.transform, false);
             RectTransform psRt = psGo.GetComponent<RectTransform>();
             psRt.anchorMin = new Vector2(0.5f, 0.5f); psRt.anchorMax = new Vector2(0.5f, 0.5f); psRt.pivot = new Vector2(0.5f, 0.5f);
-            psRt.anchoredPosition = new Vector2(0f, 10f);
-            psRt.sizeDelta = new Vector2(68f, 68f);
+            psRt.anchoredPosition = new Vector2(0f, 7f);
+            psRt.sizeDelta = new Vector2(84f, 84f);
             portreSiluetImage = psGo.GetComponent<Image>();
             portreSiluetImage.type = Image.Type.Simple;
             portreSiluetImage.preserveAspect = true;
             portreSiluetImage.raycastTarget = false;
 
-            // Portre alanı üzerine kırpılmış tarama çizgisi overlay'i (alfa 0.12)
+            // Portre alanı üzerine kırpılmış tarama çizgisi overlay'i (PORTRE_TARAMA_ALFA = 0.06)
             Transform pScanT = psGo.transform.Find("Portre_Tarama");
             GameObject pScanGo = pScanT != null ? pScanT.gameObject : new GameObject("Portre_Tarama", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             if (pScanT == null) pScanGo.transform.SetParent(psGo.transform, false);
@@ -1626,7 +1627,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             Image pScanImg = pScanGo.GetComponent<Image>();
             pScanImg.sprite = TemaSprite.TaramaCizgisiSprite;
             pScanImg.type = Image.Type.Tiled;
-            pScanImg.color = new Color(Tema.AnaYazi.r, Tema.AnaYazi.g, Tema.AnaYazi.b, 0.12f);
+            pScanImg.color = new Color(Tema.AnaYazi.r, Tema.AnaYazi.g, Tema.AnaYazi.b, PORTRE_TARAMA_ALFA);
             pScanImg.raycastTarget = false;
 
             // Gerçek PNG yüklendiğinde de 4 köşe tarama işaretlerini koruyan katman
@@ -1647,8 +1648,8 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (paT == null) paGo.transform.SetParent(portreCerceveObjesi.transform, false);
             RectTransform paRt = paGo.GetComponent<RectTransform>();
             paRt.anchorMin = new Vector2(0.5f, 0.5f); paRt.anchorMax = new Vector2(0.5f, 0.5f); paRt.pivot = new Vector2(0.5f, 0.5f);
-            paRt.anchoredPosition = new Vector2(0f, -34f);
-            paRt.sizeDelta = new Vector2(104f, 16f);
+            paRt.anchoredPosition = new Vector2(0f, -43f);
+            paRt.sizeDelta = new Vector2(104f, 14f);
             portreAdText = paGo.GetComponent<TextMeshProUGUI>();
             Tema.MetinStili(portreAdText, false);
             portreAdText.color = Tema.AnaYazi;
@@ -1663,8 +1664,8 @@ public partial class OyunYoneticisi : MonoBehaviour
             if (pdT == null) pdGo.transform.SetParent(portreCerceveObjesi.transform, false);
             RectTransform pdRt = pdGo.GetComponent<RectTransform>();
             pdRt.anchorMin = new Vector2(0.5f, 0.5f); pdRt.anchorMax = new Vector2(0.5f, 0.5f); pdRt.pivot = new Vector2(0.5f, 0.5f);
-            pdRt.anchoredPosition = new Vector2(0f, -52f);
-            pdRt.sizeDelta = new Vector2(104f, 14f);
+            pdRt.anchoredPosition = new Vector2(0f, -57f);
+            pdRt.sizeDelta = new Vector2(104f, 12f);
             portreDetayText = pdGo.GetComponent<TextMeshProUGUI>();
             Tema.MetinStili(portreDetayText, false);
             portreDetayText.color = Tema.SolukYazi;
@@ -1828,7 +1829,7 @@ public partial class OyunYoneticisi : MonoBehaviour
                     Sprite hedefSp = gercekPortre ? ozelVeyaHavuz : TemaSprite.SiluetSprite;
                     if (portreSiluetImage.sprite != hedefSp) portreSiluetImage.sprite = hedefSp;
                     portreSiluetImage.color = gercekPortre
-                        ? Tema.AnaYazi
+                        ? Color.white
                         : new Color(Tema.AnaYazi.r, Tema.AnaYazi.g, Tema.AnaYazi.b, 0.35f);
                 }
                 if (portreAdText != null)
