@@ -56,6 +56,7 @@ public class OyunKayitVerisi
     public bool ucuncuSeviyeAktif;
     public int suankiGun;
     public int gunIcindeTamamlananKurban;
+    public int gunIcindeBagisSayisi;
     public bool bahaddinUmanAradi;
     public bool bahaddinUmanAnlasmali;
     public int sonMafyaGorusmeGunu;
@@ -341,6 +342,7 @@ public partial class OyunYoneticisi
         v.ucuncuSeviyeAktif = ucuncuSeviyeAktif;
         v.suankiGun = suankiGun;
         v.gunIcindeTamamlananKurban = gunIcindeTamamlananKurban;
+        v.gunIcindeBagisSayisi = gunIcindeBagisSayisi;
         v.bahaddinUmanAradi = bahaddinUmanAradi;
         v.bahaddinUmanAnlasmali = bahaddinUmanAnlasmali;
         v.sonMafyaGorusmeGunu = sonMafyaGorusmeGunu;
@@ -465,6 +467,7 @@ public partial class OyunYoneticisi
         ucuncuSeviyeAktif = v.ucuncuSeviyeAktif;
         suankiGun = v.suankiGun;
         gunIcindeTamamlananKurban = v.gunIcindeTamamlananKurban;
+        gunIcindeBagisSayisi = Mathf.Clamp(v.gunIcindeBagisSayisi, 0, GUNLUK_BAGIS_LIMITI);
         bahaddinUmanAradi = v.bahaddinUmanAradi;
         bahaddinUmanAnlasmali = v.bahaddinUmanAnlasmali;
         sonMafyaGorusmeGunu = v.sonMafyaGorusmeGunu;

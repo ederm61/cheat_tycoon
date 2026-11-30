@@ -11,6 +11,9 @@ public partial class OyunYoneticisi : MonoBehaviour
     public float mutluluk = 100;
     public float riskSeviyesi = 0;
     public int rusvetSayisi = 0;
+    public const int GUNLUK_BAGIS_LIMITI = 2;
+    public int gunIcindeBagisSayisi = 0;
+    private int bagisSifirlamaKurbanSayaci = 0;
 
     [Header("UI Elemanları")]
     public TMP_Text paraText;
@@ -471,12 +474,12 @@ public partial class OyunYoneticisi : MonoBehaviour
                 eRt.anchorMin = new Vector2(0.5f, 0.5f);
                 eRt.anchorMax = new Vector2(0.5f, 0.5f);
                 eRt.pivot = new Vector2(0.5f, 0.5f);
-                eRt.anchoredPosition = new Vector2(280f, 56f);
-                eRt.sizeDelta = new Vector2(198f, 60f);
+                eRt.anchoredPosition = new Vector2(280f, 54f);
+                eRt.sizeDelta = new Vector2(206f, 70f);
             }
             ekipmanDurumText.enableAutoSizing = true;
-            ekipmanDurumText.fontSizeMin = 8.5f;
-            ekipmanDurumText.fontSizeMax = 11.5f;
+            ekipmanDurumText.fontSizeMin = 6.5f;
+            ekipmanDurumText.fontSizeMax = 11f;
             ekipmanDurumText.overflowMode = TextOverflowModes.Truncate;
         }
 
@@ -1227,6 +1230,8 @@ public partial class OyunYoneticisi : MonoBehaviour
         mutluluk = 100f;
         riskSeviyesi = 0f;
         rusvetSayisi = 0;
+        gunIcindeBagisSayisi = 0;
+        bagisSifirlamaKurbanSayaci = 0;
         oyunBittiMi = false;
         vpnAlindi = false;
         sesDegistiriciAlindi = false;
@@ -1305,6 +1310,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         yorgunluk = 0f;
         suankiSeciliSlot = -1;
         AktifSlotlariSifirla();
+        hedefHafizasi = new AktifHedefSlotu[10];
         HedefHafizasiniHazirla();
         kolayKurbanlar = null;
         KolayKurbanlariHazirla();
@@ -2114,13 +2120,32 @@ public partial class OyunYoneticisi : MonoBehaviour
         {
             int bFiyat = besinciSeviyeAktif ? 30000 : 3000;
             if (yedinciSeviyeAktif && secilenCaylakIndex == 2) bFiyat = Mathf.RoundToInt(bFiyat * 0.75f);
-            string bYazi = "Bağış Yap\n(" + bFiyat.ToString("N0") + " TL)";
+            int kalanBagisHakki = Mathf.Max(0, GUNLUK_BAGIS_LIMITI - gunIcindeBagisSayisi);
+            bool bagisHakkiVar = kalanBagisHakki > 0;
+            string bYazi = "Bağış Yap (" + bFiyat.ToString("N0") + " TL)\nHak: " + kalanBagisHakki + "/" + GUNLUK_BAGIS_LIMITI;
             TMP_Text bTmp = bagisButonuObjesi.GetComponentInChildren<TMP_Text>();
-            if (bTmp != null) bTmp.text = bYazi;
+            if (bTmp != null)
+            {
+                bTmp.enableAutoSizing = true;
+                bTmp.fontSizeMin = 7.5f;
+                bTmp.fontSizeMax = 11f;
+                bTmp.text = bYazi;
+                bTmp.color = bagisHakkiVar ? Tema.AnaYazi : Tema.SolukYazi;
+            }
             else
             {
                 Text bLegacy = bagisButonuObjesi.GetComponentInChildren<Text>();
-                if (bLegacy != null) bLegacy.text = bYazi;
+                if (bLegacy != null)
+                {
+                    bLegacy.text = bYazi;
+                    bLegacy.color = bagisHakkiVar ? Tema.AnaYazi : Tema.SolukYazi;
+                }
+            }
+            Transform bCerceve = bagisButonuObjesi.transform.Find("Cerceve");
+            if (bCerceve != null)
+            {
+                Image bCerceveImg = bCerceve.GetComponent<Image>();
+                if (bCerceveImg != null) bCerceveImg.color = bagisHakkiVar ? Tema.AnaYazi : Tema.SolukYazi;
             }
         }
 
@@ -2605,6 +2630,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         gunIcindeTamamlananKurban = 0;
         bugunEnerjiIcecegiBonusEvent = 0; // Enerji içeceği bonusu sadece o gün içindir, ertesi gün normale döner!
         bugunYapilanDefneEventSayisi = 0;
+        gunIcindeBagisSayisi = 0;
         LuksEsyaUcGunlukMutlulukUygula();
         CaylakGunlukEtkiUygula();
         SayginlikGunlukEtkiUygula();
@@ -3514,9 +3540,14 @@ public partial class OyunYoneticisi : MonoBehaviour
         }
 
         string operasyonMesaji = "";
+        bool besAdimliOzelSenaryo = !altinciKurbandaMiyiz && suankiKurban != null && suankiKurban.seviye2Asamalari != null && suankiKurban.seviye2Asamalari.Length > 0;
         if (altinciKurbandaMiyiz)
         {
             operasyonMesaji = "Siber Suçlar ve MASAK Koruma Kararı gereği " + (int)istenenMiktar + " TL devlet emanet havuzuna aktarılmak üzere bloke emrine alınmıştır.";
+        }
+        else if (besAdimliOzelSenaryo)
+        {
+            operasyonMesaji = "Anlaştığımız süreç kapsamında " + ((int)istenenMiktar).ToString("N0") + " TL tutarındaki ödemeyi belirtilen hesaba aktarmanızla birlikte işleminizi hemen tamamlıyoruz.";
         }
         else if (aktifSecilenYontem == 3) // POLİS
         {
@@ -3644,6 +3675,17 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         // Kurban tamamlandı, geliştirmelerin kullanım haklarını 1 düşür (en fazla 3 kurban)
         GelistirmeHaklariniDusur();
+
+        // Sv 1-2 (gün sistemi yok): her 3 tamamlanan kurbanda bir bağış hakkı yenilenir
+        if (!ucuncuSeviyeAktif)
+        {
+            bagisSifirlamaKurbanSayaci++;
+            if (bagisSifirlamaKurbanSayaci >= 3)
+            {
+                bagisSifirlamaKurbanSayaci = 0;
+                gunIcindeBagisSayisi = 0;
+            }
+        }
 
         // 3. Seviye: Gün Mantığı (1 günde 3 kurban bitince "GÜN X BİTTİ" geçişi ve GÜN X+1'e geçiş!)
         // (Tekli hedef: Bahaddin öncesi 2'li seçim VEYA Bahaddin Uman özel görevi)
@@ -4203,6 +4245,7 @@ public partial class OyunYoneticisi : MonoBehaviour
         }
 
         AktifSlotlariSifirla();
+        hedefHafizasi = new AktifHedefSlotu[10];
         HedefHafizasiniHazirla();
         EnvanterGuncelle();
     }
@@ -4842,10 +4885,12 @@ public partial class OyunYoneticisi : MonoBehaviour
                     ? k.seviye2Asamalari[0].kurbanCumlesi
                     : k.baslangicCumlesi;
 
-                // Bahaddin Uman sonrasında zayıf nokta doğrudan yazılmaz; kullanıcı sol üstteki fotoğrafa tıklayıp kendisi analiz eder!
-                string ipucuSatiri = bahaddinUmanAnlasmali
+                // Kurban Fotoğrafı / Detaylı Bilgi sadece Sv 3+ (Bahaddin/Sv 4+) aktifken fotoğraf ipucu gösterilir
+                bool fotoDetayAcik = ucuncuSeviyeAktif && (bahaddinUmanAnlasmali || dorduncuSeviyeAktif);
+                string notMetni = !string.IsNullOrEmpty(k.hikayeNotu) ? k.hikayeNotu : "Profil metnindeki ipuçlarından doğru seçeneği bul.";
+                string ipucuSatiri = fotoDetayAcik
                     ? "<size=11><color=#33FF66><i>[Bilgi almak için sol üstteki Kurban Fotoğrafına tıkla ve istihbarat dosyasını incele]</i></color></size>\n\n"
-                    : "<size=12><color=#2E9E4F><i>" + k.hikayeNotu + "</i></color></size>\n\n";
+                    : "<size=12><color=#2E9E4F><i>" + notMetni + "</i></color></size>\n\n";
 
                 aktifSlotlar[hedefSlot].diyalogMetni =
                     "<b><color=#33FF66>[HAT " + (hedefSlot + 1) + " | ADIM 1/5]</color> <color=#FFB000>" + k.kurbanTanimi + "</color></b>\n" +
@@ -5029,6 +5074,13 @@ public partial class OyunYoneticisi : MonoBehaviour
 
     public void YetersizBakiyeUyarisiGoster(float gerekenMiktar)
     {
+        KisaUyariGoster(
+            "<b>Yetersiz bakiye! Gereken: " + ((int)gerekenMiktar).ToString("N0") +
+            " TL, Mevcut: " + ((int)para).ToString("N0") + " TL</b>");
+    }
+
+    private void KisaUyariGoster(string mesaj)
+    {
         SesYoneticisi.Cal("hata");
         if (oyunIciGrubu == null) return;
 
@@ -5080,9 +5132,7 @@ public partial class OyunYoneticisi : MonoBehaviour
 
         if (yetersizBakiyeUyariText != null)
         {
-            yetersizBakiyeUyariText.text =
-                "<b>Yetersiz bakiye! Gereken: " + ((int)gerekenMiktar).ToString("N0") +
-                " TL, Mevcut: " + ((int)para).ToString("N0") + " TL</b>";
+            yetersizBakiyeUyariText.text = mesaj;
         }
 
         yetersizBakiyeUyariObjesi.SetActive(true);
@@ -5425,6 +5475,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             gunIcindeTamamlananKurban = 0;
             bugunEnerjiIcecegiBonusEvent = 0;
             bugunYapilanDefneEventSayisi = 0;
+            gunIcindeBagisSayisi = 0;
             UIGuncelle(true);
             UcuncuSeviyeAkisiniYonet();
         }
@@ -5746,18 +5797,26 @@ public partial class OyunYoneticisi : MonoBehaviour
 
     public void BagisYap()
     {
+        if (gunIcindeBagisSayisi >= GUNLUK_BAGIS_LIMITI)
+        {
+            KisaUyariGoster("<b>Günlük bağış hakkı doldu (" + GUNLUK_BAGIS_LIMITI + "/" + GUNLUK_BAGIS_LIMITI + ")</b>");
+            return;
+        }
+
         float bagisBedeli = besinciSeviyeAktif ? 30000f : 3000f;
         if (yedinciSeviyeAktif && secilenCaylakIndex == 2) bagisBedeli *= 0.75f; // Tarık: %25 pazarlık indirimi
 
         if (para >= bagisBedeli)
         {
+            float carpan = gunIcindeBagisSayisi == 0 ? 1f : 0.5f;
             para -= bagisBedeli;
-            riskSeviyesi -= besinciSeviyeAktif ? 15f : 30f;
-            mutluluk += besinciSeviyeAktif ? 15f : 20f;
+            gunIcindeBagisSayisi++;
+            riskSeviyesi -= (besinciSeviyeAktif ? 15f : 30f) * carpan;
+            mutluluk += (besinciSeviyeAktif ? 15f : 20f) * carpan;
 
             riskSeviyesi = Mathf.Clamp(riskSeviyesi, 0, 100);
             mutluluk = Mathf.Clamp(mutluluk, 0, 100);
-            SayginlikBagisBonusuUygula();
+            SayginlikBagisBonusuUygula(carpan);
             UIGuncelle(true);
 
             Debug.Log("Bağış yapıldı, imaj tazelendi ve vicdan rahatladı.");
@@ -8529,9 +8588,11 @@ public partial class OyunYoneticisi : MonoBehaviour
             ? "<color=#FF4D4D><b>[BAHADDİN UMAN GÖREVİ | HEDEF: " + (int)mafyaHedefTutar + " TL | PAYIN: %" + mafyaPazarlikYuzdesi + "]</b></color>\n"
             : "<color=#33FF66><b>[3. SEVİYE - GÜN " + suankiGun + " (" + (gunIcindeTamamlananKurban + 1) + "/" + GUNLUK_KURBAN_LIMITI + ") | ADIM 1/5]</b></color>\n";
 
-        string analizSatiri = bahaddinUmanAnlasmali
+        bool fotoDetayAcik = ucuncuSeviyeAktif && (bahaddinUmanAnlasmali || dorduncuSeviyeAktif);
+        string notMetni = !string.IsNullOrEmpty(hedef.hikayeNotu) ? hedef.hikayeNotu : "Profil metnindeki ipuçlarından doğru seçeneği bul.";
+        string analizSatiri = fotoDetayAcik
             ? "<size=11><color=#33FF66><i>[Detaylı istihbarat için sol üstteki Kurban Fotoğrafına tıkla ve zayıf noktayı kendin analiz et!]</i></color></size>\n\n"
-            : "<size=11><color=#2E9E4F><i>" + hedef.hikayeNotu + "</i></color></size>\n\n";
+            : "<size=11><color=#2E9E4F><i>" + notMetni + "</i></color></size>\n\n";
 
         if (diyalogText != null)
         {
@@ -10238,6 +10299,7 @@ public partial class OyunYoneticisi : MonoBehaviour
             gunIcindeTamamlananKurban = 0;
             bugunEnerjiIcecegiBonusEvent = 0;
             bugunYapilanDefneEventSayisi = 0;
+            gunIcindeBagisSayisi = 0;
             LuksEsyaUcGunlukMutlulukUygula();
             CaylakGunlukEtkiUygula();
             UIGuncelle(true);

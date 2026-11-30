@@ -90,7 +90,7 @@ public partial class OyunYoneticisi
     public string SayginlikHudMetni()
     {
         float riskDususu = sayginlik * 0.25f;
-        return "\n<b>" + SayginlikYoluAdi() + " | Saygınlık:</b> <color=#33FF66>%" + (int)sayginlik + " (-" + riskDususu.ToString("0.0") + " Risk)</color>";
+        return "\n<b>" + SayginlikYoluAdi() + " | Saygınlık:</b> <color=#33FF66>%" + (int)sayginlik + " (-" + riskDususu.ToString("0.0") + "R)</color>";
     }
 
     public void SayginlikRiskEtkisiUygula(ref float finalRisk)
@@ -112,11 +112,11 @@ public partial class OyunYoneticisi
         finalRisk = Mathf.Max(0f, finalRisk - sayginlikKoruma);
     }
 
-    public void SayginlikBagisBonusuUygula()
+    public void SayginlikBagisBonusuUygula(float carpan = 1f)
     {
         if (!sayginlikSistemiAktif) return;
 
-        float artis = secilenSayginlikYolu == 1 ? 10f : 5f; // Holding: bağışta +10 Saygınlık, Kulüp: +5 Saygınlık
+        float artis = (secilenSayginlikYolu == 1 ? 10f : 5f) * carpan; // Holding: +10 (+5 2. bağışta), Kulüp: +5 (+2.5 2. bağışta)
         sayginlik = Mathf.Clamp(sayginlik + artis, 0f, 100f);
         riskSeviyesi = Mathf.Clamp(riskSeviyesi - (artis * 0.25f), 0f, 100f);
     }
