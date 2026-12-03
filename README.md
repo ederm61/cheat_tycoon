@@ -4,7 +4,7 @@
 
 Küçük çaplı telefon ve SMS dolandırıcılıklarıyla başlayıp mafya anlaşmaları, kaçak bahis, yatırım fonu, gizli ilişki, emniyet sorguları, çaylak ekibi, holding veya futbol kulübü yönetimi, Ponzi sistemi ve canlı TV yayınlarına uzanan **10 seviyelik** hikâyede yakalanmadan ve akıl sağlığını yitirmeden **14 farklı sondan** (11 erken kaybetme, 3 büyük final) birine ulaşırsın.
 
-- **Oynamak için (itch.io):** [LINK]
+- **Oynamak için (itch.io):** https://varole.itch.io/cheat-tycoon
 
 ## Proje Kurulumu (Unity)
 1. **Unity Hub** üzerinden **Unity `6000.3.12f1`** sürümünü kurun.
